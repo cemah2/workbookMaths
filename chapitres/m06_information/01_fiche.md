@@ -37,7 +37,7 @@
 
 Parcours essentiel : tout sauf M06.Q4, M06.Q6, M06.R3, M06.2, M06.4, M06.7, M06.9 à M06.11, M06.13, M06.14, M06.E1, M06.18 à M06.20 et M06.22 à M06.26. L'inégalité de Jensen (§6) et la fin du §7 (longueur moyenne et entropie) se lisent en survol ; la divergence de Jensen-Shannon et les démonstrations sont hors parcours.
 
-🎞️ **Voir et manipuler.** Un explorateur interactif : [`visuels/entropie.html`](../../visuels/entropie.html) (deux lois p et q à régler : le coût en bits de chaque issue, H(p), H(p, q), KL(p‖q) et sa positivité). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("entropie")`. Sa liste « À observer » se fait après le §4.
+🎞️ **Voir et manipuler.** Le §2 a une animation : l'entropie d'une pièce truquée, de 0 à 1 bit, avec les deux informations pondérées qui la composent. Un explorateur interactif : [`visuels/entropie.html`](../../visuels/entropie.html) (deux lois p et q à régler : le coût en bits de chaque issue, H(p), H(p, q), KL(p‖q) et sa positivité). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("entropie")`. Sa liste « À observer » se fait après le §4.
 
 ## Lecture conseillée : MacKay (facultatif)
 
@@ -137,6 +137,10 @@ $$0 \le H(X) \le \log_2 n.$$
 L'entropie mesure donc ce que l'on **ignore** de l'issue avant de la voir : rien pour une loi certaine, le plus possible pour une loi uniforme. Plus une loi se concentre sur peu d'issues, plus son entropie baisse.
 
 ![Trois lois sur neuf issues : la loi uniforme a l'entropie maximale, log₂ 9 ≈ 3,17 bits ; une loi inégale en a moins ; une loi certaine, aucune](figures/trois_lois.png)
+
+![Animation : pour une pièce de probabilité p de tomber sur pile, p allant de 0 à 1 : à gauche, les deux informations −log₂ p et −log₂ (1 − p) et leur version pondérée par la probabilité ; à droite, la courbe H(p), nulle aux bords et maximale, 1 bit, en p = 1/2](figures/entropie_piece.gif)
+
+🧭 **Image mentale.** L'entropie est le nombre moyen de questions oui/non qu'il faut poser pour connaître l'issue, en posant les bonnes questions. Une pièce équilibrée : une question. Un dé à 8 faces : trois. Une pièce truquée à 99 % : presque aucune, parce qu'on devine presque toujours. L'information d'une issue, −log₂ p, c'est le nombre de questions qu'il a fallu pour arriver jusqu'à elle.
 
 **Des questions à réponse oui ou non.** Pour identifier l'issue, on peut poser des questions dont la réponse est oui ou non. Une réponse est un événement de probabilité $P$ ou $1 - P$ : elle apporte en moyenne $H(P, 1 - P) \le 1$ bit, avec égalité pour $P = \frac{1}{2}$. Quelle que soit la stratégie, il faut donc, en moyenne, au moins $H(X)$ questions ; le §7 montre, avec les codes, qu'on peut s'en approcher (M06.26 en fait un défi).
 

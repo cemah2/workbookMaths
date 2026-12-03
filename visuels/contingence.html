@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de contingence : jointe, marginale, conditionnelle — workbookMaths · M03</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+
+table.ct{border-collapse:collapse;margin:8px auto;font-variant-numeric:tabular-nums}
+table.ct td,table.ct th{border:1px solid #cfcdc6;padding:6px 10px;text-align:center;min-width:86px}
+table.ct th{background:#f3f2ee;font-weight:600}
+table.ct input{width:64px;font:inherit;text-align:center;border:1px solid #cfcdc6;border-radius:6px;padding:3px}
+table.ct td.tot{background:#fafaf7;font-weight:600}
+.view{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.view button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.cell{position:relative}
+.bar{position:absolute;left:0;bottom:0;height:4px;background:var(--blue);opacity:.6}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>Un tableau, trois sortes de probabilités</h1>
+  <p class="lead">Le tableau de contingence de la fiche (appareil × abonnement, 500 utilisateurs), modifiable case par case. Change de vue : les effectifs, la loi jointe (÷ total), les conditionnelles par ligne (÷ total de ligne) ou par colonne (÷ total de colonne), et le tableau attendu si les deux variables étaient indépendantes.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/m03_probabilites_conditionnelles/01_fiche.md">M03 §1 à §4</a> (jointe, marginale, conditionnelle, indépendance, probabilités totales, matrice de confusion) · <a href="../chapitres/m02b_variables_aleatoires/01_fiche.md">M02b §5</a> (couples de variables) · <a href="../chapitres/m08_tests/01_fiche.md">M08</a> (tester l'indépendance) · <a href="../chapitres/m06_information/01_fiche.md">M06 §4</a> (information mutuelle d'un tableau).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas">
+    <div class="view">
+      <button data-v="counts" class="on">effectifs</button>
+      <button data-v="joint">loi jointe P(X, Y)</button>
+      <button data-v="row">P(Y | X) : chaque ligne somme à 1</button>
+      <button data-v="col">P(X | Y) : chaque colonne somme à 1</button>
+      <button data-v="indep">attendu si indépendants</button>
+    </div>
+    <div id="tbl"></div>
+    <canvas id="c" width="700" height="250"></canvas>
+    <p class="hint" id="legend" style="padding:0 10px"></p>
+  </div>
+  <aside class="controls">
+    <div class="ctl"><label>Exemple <span></span></label>
+      <select id="preset">
+        <option value="fiche">appareil × abonnement (la fiche, 500 utilisateurs)</option>
+        <option value="indep">un tableau de variables indépendantes</option>
+        <option value="confusion">une matrice de confusion (réel × prédit)</option>
+      </select></div>
+    <p class="hint">Les cases sont modifiables : tape des effectifs, tout se recalcule.</p>
+    <div class="readout" id="read"></div>
+    <h3 style="font-size:.95rem;margin:12px 0 4px">Le paradoxe de Simpson</h3>
+    <p class="hint">Deux tableaux (groupe 1, groupe 2) : A est meilleur dans chacun, B l'est au total.</p>
+    <div class="row"><button id="simpson">montrer l'exemple</button></div>
+    <div class="readout" id="simp" style="display:none"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Vue « loi jointe » : chaque case divisée par 500. Les marges (dernière ligne, dernière colonne) sont les lois de X et de Y : on <b>marginalise</b> en sommant (M03 §1, la règle de la somme).</li>
+    <li>Vue « P(Y | X) » : chaque ligne devient une loi (somme 1). Vue « P(X | Y) » : chaque colonne. Les deux tableaux ne se ressemblent pas : P(premium | mobile) = 0,10 et P(mobile | premium) = 0,375. <b>Conditionner, c'est choisir par quoi on divise.</b></li>
+    <li>Vue « attendu si indépendants » : le tableau qu'on aurait avec les mêmes marges si X et Y étaient indépendantes (produit des marges × total). Compare case à case : l'écart mesure la dépendance (le χ² de M08 en fait une statistique).</li>
+    <li>Charge « variables indépendantes » : les trois vues P(Y | X) ont des lignes identiques. Savoir l'appareil n'apprend rien sur l'abonnement : c'est la définition de l'indépendance (M03 §2).</li>
+    <li>La matrice de confusion est un tableau de contingence : le <b>recall</b> est un P(prédit positif | réel positif) (vue « par ligne »), la <b>precision</b> un P(réel positif | prédit positif) (vue « par colonne »). Les confondre, c'est confondre les deux conditionnements (M03 §4).</li>
+    <li>Simpson : dans chaque groupe, A fait mieux que B ; au total, B fait mieux. Le groupe est une variable cachée corrélée au traitement et au résultat : c'est pourquoi on stratifie (M03 §3) et pourquoi « corrélation n'est pas causalité ».</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const $=id=>document.getElementById(id);
+const fr=(v,d=3)=>(Math.abs(v)<1e-12?0:v).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d});
+const PRESETS={
+ fiche:{rows:['mobile','ordinateur'], cols:['gratuit','standard','premium'], data:[[180,90,30],[70,80,50]], xn:'appareil', yn:'abonnement'},
+ indep:{rows:['mobile','ordinateur'], cols:['gratuit','standard','premium'], data:[[150,102,48],[100,68,32]], xn:'appareil', yn:'abonnement'},
+ confusion:{rows:['réel : panne','réel : normal'], cols:['prédit : panne','prédit : normal'], data:[[42,18],[30,910]], xn:'réel', yn:'prédit'}
+};
+let P=JSON.parse(JSON.stringify(PRESETS.fiche)), view='counts';
+function totals(){ const r=P.data.map(row=>row.reduce((a,b)=>a+b,0)); const c=P.cols.map((_,j)=>P.data.reduce((a,row)=>a+row[j],0)); const n=r.reduce((a,b)=>a+b,0); return {r,c,n}; }
+function render(){
+  const {r,c,n}=totals(); const t=$('tbl'); let h='<table class="ct"><tr><th></th>'+P.cols.map(x=>`<th>${x}</th>`).join('')+'<th>total</th></tr>';
+  P.data.forEach((row,i)=>{ h+=`<tr><th>${P.rows[i]}</th>`; row.forEach((v,j)=>{ let txt; if(view==='counts') txt=`<input type="number" min="0" data-i="${i}" data-j="${j}" value="${v}">`; else if(view==='joint') txt=fr(v/n,3); else if(view==='row') txt=r[i]?fr(v/r[i],3):'—'; else if(view==='col') txt=c[j]?fr(v/c[j],3):'—'; else txt=fr(r[i]*c[j]/n,1); const bar = view==='counts'?'':`<div class="bar" style="width:${Math.round(100*(view==='joint'?v/n:view==='row'?v/(r[i]||1):view==='col'?v/(c[j]||1):r[i]*c[j]/n/n))}%"></div>`; h+=`<td class="cell">${txt}${bar}</td>`; }); const tot = view==='counts'?r[i]:view==='joint'?fr(r[i]/n,3):view==='row'?'1':view==='col'?fr(r[i]/n,3):fr(r[i],1); h+=`<td class="tot">${tot}</td></tr>`; });
+  h+='<tr><th>total</th>'+P.cols.map((_,j)=>`<td class="tot">${view==='counts'?c[j]:view==='joint'?fr(c[j]/n,3):view==='row'?fr(c[j]/n,3):view==='col'?'1':fr(c[j],1)}</td>`).join('')+`<td class="tot">${view==='counts'?n:view==='joint'?'1':view==='row'?'1':view==='col'?'1':fr(n,1)}</td></tr></table>`;
+  t.innerHTML=h;
+  t.querySelectorAll('input').forEach(inp=>inp.oninput=()=>{ P.data[+inp.dataset.i][+inp.dataset.j]=Math.max(0,+inp.value||0); render(); });
+  const legends={counts:'Les effectifs. Modifie une case, tout suit.', joint:'Chaque case / total : la probabilité jointe P(X = x, Y = y). Les marges sont les lois de X et de Y.', row:'Chaque case / total de sa ligne : P(Y = y | X = x). Une ligne = une loi.', col:'Chaque case / total de sa colonne : P(X = x | Y = y). Une colonne = une loi.', indep:'Effectifs attendus si X et Y étaient indépendantes : (total ligne × total colonne) / total.'};
+  $('legend').textContent=legends[view];
+  drawBars(); readout();
+}
+function drawBars(){
+  const cv=$('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height; const {r,c,n}=totals(); ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  const cols=['#2a78d6','#eb6834','#1baf7a','#eda100'];
+  ctx.fillStyle='#52514e'; ctx.font='12.5px system-ui'; ctx.fillText(`P(${P.yn} | ${P.xn}) : la loi de Y dans chaque ligne, et la loi de Y sans condition (dernière barre)`, 14, 18);
+  const groups=[...P.rows.map((name,i)=>({name,vals:P.data[i].map(v=>r[i]?v/r[i]:0)})), {name:'sans condition', vals:c.map(v=>n?v/n:0)}];
+  const gw=(W-40)/groups.length;
+  groups.forEach((g,gi)=>{ let x=20+gi*gw+10; const bw=(gw-20); let acc=0; g.vals.forEach((v,j)=>{ ctx.fillStyle=cols[j%4]; ctx.fillRect(x+acc*bw, 40, v*bw, 60); if(v>0.08){ ctx.fillStyle='#fff'; ctx.font='11.5px system-ui'; ctx.fillText(fr(v,2), x+acc*bw+4, 76); } acc+=v; }); ctx.fillStyle='#0b0b0b'; ctx.font='12px system-ui'; ctx.fillText(g.name, x, 118); });
+  P.cols.forEach((name,j)=>{ ctx.fillStyle=cols[j%4]; ctx.fillRect(20+j*150, 150, 12, 12); ctx.fillStyle='#0b0b0b'; ctx.font='12px system-ui'; ctx.fillText(name, 38+j*150, 161); });
+  // dependence : chi-square-like distance
+  let chi=0; P.data.forEach((row,i)=>row.forEach((v,j)=>{ const e=r[i]*c[j]/n; if(e>0) chi+=(v-e)*(v-e)/e; }));
+  ctx.fillStyle='#52514e'; ctx.font='12.5px system-ui'; ctx.fillText(`écart à l'indépendance : Σ (observé − attendu)² / attendu = ${fr(chi,2)}`, 14, 200); ctx.fillText('(0 quand les lignes sont identiques, c\'est-à-dire indépendance ; M08 en fera un test, le χ²)', 14, 218);
+  ctx.fillText(`${n} individus`, 14, 240);
+}
+function readout(){
+  const {r,c,n}=totals(); const i=0,j=P.cols.length-1;
+  $('read').innerHTML=`P(${P.rows[i]}, ${P.cols[j]}) = ${P.data[i][j]}/${n} = <b>${fr(P.data[i][j]/n,3)}</b><br>P(${P.cols[j]} | ${P.rows[i]}) = ${P.data[i][j]}/${r[i]} = <b>${fr(r[i]?P.data[i][j]/r[i]:0,3)}</b><br>P(${P.rows[i]} | ${P.cols[j]}) = ${P.data[i][j]}/${c[j]} = <b>${fr(c[j]?P.data[i][j]/c[j]:0,3)}</b><br><span class="hint">même case, trois dénominateurs, trois probabilités</span>`;
+}
+document.querySelectorAll('.view button').forEach(b=>b.onclick=()=>{ view=b.dataset.v; document.querySelectorAll('.view button').forEach(x=>x.classList.toggle('on',x===b)); render(); });
+$('preset').onchange=e=>{ P=JSON.parse(JSON.stringify(PRESETS[e.target.value])); render(); };
+$('simpson').onclick=()=>{ const el=$('simp'); el.style.display=''; const g1={A:[81,87],B:[234,270]}, g2={A:[192,263],B:[55,80]};
+  const rate=(x)=>x[0]/x[1];
+  el.innerHTML=`<b>groupe 1</b> : A ${g1.A[0]}/${g1.A[1]} = ${fr(rate(g1.A),3)} > B ${g1.B[0]}/${g1.B[1]} = ${fr(rate(g1.B),3)}<br><b>groupe 2</b> : A ${g2.A[0]}/${g2.A[1]} = ${fr(rate(g2.A),3)} > B ${g2.B[0]}/${g2.B[1]} = ${fr(rate(g2.B),3)}<br><b>total</b> : A ${g1.A[0]+g2.A[0]}/${g1.A[1]+g2.A[1]} = ${fr((g1.A[0]+g2.A[0])/(g1.A[1]+g2.A[1]),3)} <b>&lt;</b> B ${g1.B[0]+g2.B[0]}/${g1.B[1]+g2.B[1]} = ${fr((g1.B[0]+g2.B[0])/(g1.B[1]+g2.B[1]),3)}<br><span class="hint">A a surtout été appliqué dans le groupe 2, le plus facile ; B dans le groupe 1, le plus dur. Le total mélange deux populations différentes. (Chiffres de l'exemple classique des calculs rénaux.)</span>`; };
+render();
+})();
+</script>
+</body>
+</html>

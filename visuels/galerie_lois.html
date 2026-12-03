@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galerie de lois : Bernoulli, binomiale, géométrique, Poisson, uniforme, exponentielle, normale — workbookMaths · M02b</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>La galerie des lois usuelles, paramètres en main</h1>
+  <p class="lead">Sept lois, discrètes (des bâtons) ou continues (une courbe dont l'aire vaut 1). Règle les paramètres et regarde bouger la forme, l'espérance μ (trait violet) et l'intervalle μ ± σ. Coche la simulation pour voir des tirages se ranger sous la loi.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/m02b_variables_aleatoires/01_fiche.md">M02b §2 à §4</a> (lois discrètes et continues, espérance, variance) · <a href="../chapitres/r8_probabilites/01_fiche.md">R8</a> (variable aléatoire discrète) · <a href="../chapitres/m02c_echantillons_estimation/01_fiche.md">M02c</a> (pourquoi la binomiale devient une cloche) · <a href="../chapitres/m13a_vraisemblance_logistique/01_fiche.md">M13a</a> (ajuster ces paramètres aux données : la vraisemblance).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="500"></canvas></div>
+  <aside class="controls">
+    <div class="ctl"><label>Loi <span></span></label>
+      <select id="law">
+        <optgroup label="discrètes">
+          <option value="bern">Bernoulli(p)</option>
+          <option value="binom">binomiale B(n ; p)</option>
+          <option value="geom">géométrique (p) : le rang du premier succès</option>
+          <option value="pois">Poisson(λ)</option>
+        </optgroup>
+        <optgroup label="continues">
+          <option value="unif">uniforme sur [a ; b]</option>
+          <option value="expo">exponentielle (λ)</option>
+          <option value="norm">normale N(μ, σ²)</option>
+        </optgroup>
+      </select></div>
+    <div id="params"></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="sd" checked> marquer μ et l'intervalle μ ± σ</label></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="sample"> superposer 2 000 tirages simulés</label></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Bernoulli : deux bâtons, p et 1 − p. Sa variance p(1 − p) est maximale pour p = 1/2 : la pièce équilibrée est la plus imprévisible (M06 dira la même chose avec l'entropie).</li>
+    <li>Binomiale : une somme de n Bernoulli. Monte n à 50 avec p = 0,2 : la forme devient une cloche centrée en np = 10, de largeur √(np(1 − p)) = 2,83. (Pourquoi une cloche ? M02c.) Compare B(100 ; 0,03) et Poisson(3) : presque les mêmes bâtons (fiche §2).</li>
+    <li>Géométrique : les bâtons décroissent d'un facteur 1 − p à chaque rang ; la moyenne vaut 1/p (six lancers en moyenne pour un 6). Sa version continue est l'exponentielle : même décroissance, même « absence de mémoire ».</li>
+    <li>Normale : μ déplace la cloche sans la déformer, σ l'élargit ; l'intervalle μ ± σ contient toujours 68 % de l'aire, μ ± 2σ en contient 95 %. Toutes les normales sont la même courbe, décalée et étirée (R3, l'explorateur <code>transformer_courbe</code>).</li>
+    <li>Coche « tirages simulés » : l'histogramme colle à la loi, avec un peu de bruit. Change la graine en re-cochant : le bruit change, pas la loi. C'est la loi des grands nombres (M02c).</li>
+    <li>Exponentielle : la moyenne 1/λ est à droite de la médiane ln 2/λ ; la queue est longue. Pour une durée de vie, la moitié des composants meurt avant la durée de vie moyenne.</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=3)=>(Math.abs(v)<1e-12?0:v).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d});
+const lg=x=>{ let s=0; for(let i=2;i<x;i++) s+=Math.log(i); return s; };  // ln((x-1)!) for integer x
+function comb(n,k){ if(k<0||k>n) return 0; return Math.exp(lg(n+1)-lg(k+1)-lg(n-k+1)); }
+const LAWS={
+ bern:{params:[['p',0.01,0.99,0.01,0.3]], discrete:true, pmf:(k,[p])=>k===0?1-p:k===1?p:0, support:()=>[0,1], mean:([p])=>p, vari:([p])=>p*(1-p), name:([p])=>`Bernoulli(${fr(p,2)})`, formula:'P(X = 1) = p, P(X = 0) = 1 − p', draw:([p],r)=>r()<p?1:0},
+ binom:{params:[['n',1,100,1,10],['p',0.01,0.99,0.01,0.2]], discrete:true, pmf:(k,[n,p])=>comb(n,k)*Math.pow(p,k)*Math.pow(1-p,n-k), support:([n])=>[0,n], mean:([n,p])=>n*p, vari:([n,p])=>n*p*(1-p), name:([n,p])=>`B(${n} ; ${fr(p,2)})`, formula:'P(X = k) = C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ', draw:([n,p],r)=>{let s=0; for(let i=0;i<n;i++) s+=r()<p?1:0; return s;}},
+ geom:{params:[['p',0.02,0.95,0.01,0.1667]], discrete:true, pmf:(k,[p])=>k<1?0:Math.pow(1-p,k-1)*p, support:([p])=>[1,Math.min(60,Math.ceil(5/p))], mean:([p])=>1/p, vari:([p])=>(1-p)/(p*p), name:([p])=>`géométrique(${fr(p,3)})`, formula:'P(X = k) = (1 − p)ᵏ⁻¹ p, k ≥ 1', draw:([p],r)=>{let k=1; while(r()>=p&&k<500) k++; return k;}},
+ pois:{params:[['λ',0.1,30,0.1,3]], discrete:true, pmf:(k,[l])=>Math.exp(-l+k*Math.log(l)-lg(k+1)), support:([l])=>[0,Math.ceil(l+5*Math.sqrt(l)+3)], mean:([l])=>l, vari:([l])=>l, name:([l])=>`Poisson(${fr(l,2)})`, formula:'P(X = k) = e⁻ᵏ… e⁻λ λᵏ / k!', draw:([l],r)=>{const L=Math.exp(-l); let k=0,p=1; do{k++; p*=r();}while(p>L); return k-1;}},
+ unif:{params:[['a',-5,5,0.5,0],['b',0.5,15,0.5,12]], discrete:false, pdf:(x,[a,b])=>(x>=a&&x<=b&&b>a)?1/(b-a):0, support:([a,b])=>[a-(b-a)*0.15,b+(b-a)*0.15], mean:([a,b])=>(a+b)/2, vari:([a,b])=>(b-a)*(b-a)/12, name:([a,b])=>`uniforme sur [${fr(a,1)} ; ${fr(b,1)}]`, formula:'f(x) = 1 / (b − a) sur [a ; b]', draw:([a,b],r)=>a+(b-a)*r()},
+ expo:{params:[['λ',0.1,5,0.1,3]], discrete:false, pdf:(x,[l])=>x<0?0:l*Math.exp(-l*x), support:([l])=>[-0.2/l,5/l], mean:([l])=>1/l, vari:([l])=>1/(l*l), name:([l])=>`exponentielle(${fr(l,2)})`, formula:'f(x) = λ e^(−λx) pour x ≥ 0', draw:([l],r)=>-Math.log(1-r())/l},
+ norm:{params:[['μ',-5,10,0.1,0],['σ',0.2,4,0.1,1]], discrete:false, pdf:(x,[m,s])=>Math.exp(-0.5*((x-m)/s)**2)/(s*Math.sqrt(2*Math.PI)), support:([m,s])=>[m-4.5*s,m+4.5*s], mean:([m])=>m, vari:([m,s])=>s*s, name:([m,s])=>`N(${fr(m,1)} ; ${fr(s,1)}²)`, formula:'f(x) = e^(−(x−μ)²/2σ²) / (σ√(2π))', draw:([m,s],r)=>m+s*Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r())}
+};
+LAWS.pois.formula='P(X = k) = e^(−λ) λᵏ / k!';
+let key='binom', vals=[];
+let rs=99; const rnd=()=>{ rs=(rs*1664525+1013904223)>>>0; return rs/4294967296; };
+function buildParams(){ const L=LAWS[key]; vals=L.params.map(p=>p[4]); const box=$('params'); box.innerHTML=''; L.params.forEach((p,i)=>{ const div=document.createElement('div'); div.className='ctl'; div.innerHTML=`<label>${p[0]} <output id="po${i}">${fr(p[4],3)}</output></label><input type="range" id="pr${i}" min="${p[1]}" max="${p[2]}" step="${p[3]}" value="${p[4]}">`; box.appendChild(div); div.querySelector('input').oninput=e=>{ vals[i]=+e.target.value; $('po'+i).textContent=fr(vals[i],3); draw(); }; }); }
+function draw(){
+  const L=LAWS[key]; const mean=L.mean(vals), vari=L.vari(vals), sd=Math.sqrt(Math.max(0,vari));
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  const left=50,right=W-20,top=40,bottom=H-50;
+  const [lo,hi]=L.support(vals); const X=x=>left+(x-lo+(L.discrete?0.5:0))/(hi-lo+(L.discrete?1:0))*(right-left);
+  let ymax=0; let pts=[];
+  if(L.discrete){ for(let k=Math.floor(lo);k<=hi;k++){ const p=L.pmf(k,vals); pts.push([k,p]); ymax=Math.max(ymax,p);} }
+  else { for(let i=0;i<=600;i++){ const x=lo+i/600*(hi-lo); const y=L.pdf(x,vals); pts.push([x,y]); ymax=Math.max(ymax,y);} }
+  ymax*=1.15; const Y=y=>bottom-y/ymax*(bottom-top);
+  ctx.strokeStyle='#eeede9'; ctx.fillStyle='#8a8884'; ctx.font='11px system-ui';
+  const ystep=niceStep(ymax); for(let y=0;y<=ymax;y+=ystep){ ctx.beginPath(); ctx.moveTo(left,Y(y)); ctx.lineTo(right,Y(y)); ctx.stroke(); ctx.fillText(fr(y,3), 6, Y(y)+4); }
+  const xstep=L.discrete?Math.max(1,Math.round((hi-lo)/12)):niceStep(hi-lo);
+  for(let x=Math.ceil(lo/xstep)*xstep;x<=hi+1e-9;x+=xstep){ ctx.fillText(fr(x,1), X(x)-6, bottom+16); }
+  ctx.strokeStyle='#9a9893'; ctx.beginPath(); ctx.moveTo(left,bottom); ctx.lineTo(right,bottom); ctx.stroke();
+  // simulation
+  if($('sample').checked){ rs=99; const N=2000; const xs=Array.from({length:N},()=>L.draw(vals,rnd));
+    if(L.discrete){ const cnt={}; xs.forEach(v=>cnt[v]=(cnt[v]||0)+1); Object.entries(cnt).forEach(([k,c])=>{ const kk=+k; if(kk<lo||kk>hi) return; const h=c/N; ctx.fillStyle='rgba(235,104,52,.45)'; const bw=(right-left)/(hi-lo+1); ctx.fillRect(X(kk)-bw*0.45, Y(h), bw*0.9, bottom-Y(h)); }); }
+    else { const nb=40, bw=(hi-lo)/nb; const cnt=new Array(nb).fill(0); xs.forEach(v=>{ const b=Math.floor((v-lo)/bw); if(b>=0&&b<nb) cnt[b]++; }); cnt.forEach((c,i)=>{ const h=c/N/bw; ctx.fillStyle='rgba(235,104,52,.35)'; ctx.fillRect(X(lo+i*bw), Y(Math.min(h,ymax)), X(lo+bw)-X(lo)-1, bottom-Y(Math.min(h,ymax))); }); }
+    ctx.fillStyle='#eb6834'; ctx.font='12px system-ui'; ctx.fillText('■ 2 000 tirages simulés', right-170, top+14); }
+  // law
+  if(L.discrete){ const bw=(right-left)/(hi-lo+1); pts.forEach(([k,p])=>{ ctx.fillStyle='#2a78d6'; ctx.fillRect(X(k)-bw*0.3, Y(p), bw*0.6, bottom-Y(p)); if(pts.length<=15) { ctx.fillStyle='#0b0b0b'; ctx.font='11px system-ui'; ctx.fillText(fr(p,3), X(k)-12, Y(p)-4);} }); }
+  else { ctx.strokeStyle='#2a78d6'; ctx.lineWidth=2.4; ctx.fillStyle='rgba(42,120,214,.15)'; ctx.beginPath(); ctx.moveTo(X(lo),bottom); pts.forEach(([x,y])=>ctx.lineTo(X(x),Y(y))); ctx.lineTo(X(hi),bottom); ctx.closePath(); ctx.fill(); ctx.beginPath(); pts.forEach(([x,y],i)=>{ i?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y)); }); ctx.stroke(); }
+  if($('sd').checked){ ctx.strokeStyle='#4a3aa7'; ctx.lineWidth=1.5; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(X(mean),top); ctx.lineTo(X(mean),bottom); ctx.stroke(); ctx.setLineDash([]); ctx.strokeStyle='#4a3aa7'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(X(mean-sd),bottom-6); ctx.lineTo(X(mean+sd),bottom-6); ctx.stroke(); ctx.fillStyle='#4a3aa7'; ctx.font='12px system-ui'; ctx.fillText(`μ = ${fr(mean,2)}`, X(mean)+5, top+14); ctx.fillText(`μ ± σ, σ = ${fr(sd,2)}`, X(mean+sd)+6, bottom-22); }
+  ctx.fillStyle='#0b0b0b'; ctx.font='bold 13px system-ui'; ctx.fillText(`${L.name(vals)} — ${L.formula}`, left, 22);
+  $('read').innerHTML=`espérance μ = <b>${fr(mean,3)}</b><br>variance = <b>${fr(vari,3)}</b>, écart type σ = <b>${fr(sd,3)}</b><br>${L.discrete?'somme des bâtons':'aire sous la courbe'} = <b>1</b>`+(key==='binom'?`<br><span class="hint">np = ${fr(vals[0]*vals[1],2)}, np(1 − p) = ${fr(vals[0]*vals[1]*(1-vals[1]),2)}</span>`:'')+(key==='norm'?`<br><span class="hint">P(μ − σ ≤ X ≤ μ + σ) ≈ 0,683 ; μ ± 2σ ≈ 0,954</span>`:'');
+}
+function niceStep(span){ const raw=span/8, p=Math.pow(10,Math.floor(Math.log10(raw))); const c=raw/p; return (c<1.5?1:c<3.5?2:c<7.5?5:10)*p; }
+$('law').onchange=e=>{ key=e.target.value; buildParams(); draw(); };
+$('sd').onchange=draw; $('sample').onchange=draw;
+$('law').value=key; buildParams(); draw();
+})();
+</script>
+</body>
+</html>

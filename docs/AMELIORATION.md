@@ -51,7 +51,9 @@ C'est là que la fluidité compte le plus : le lecteur est le moins armé et les
 - **R9** : fait (produit scalaire) ; GIF *cercle trigonométrique* (le point qui tourne, cos et sin qui se déroulent en courbes).
 - Transversal : ✅ la **carte du chapitre** en tête de chaque fiche (ce qu'il réutilise, ses sections, où il resservira), générée depuis le syllabus pour les 49 chapitres.
 
-### Tranche 3 · Partie I (M02a à M06)
+### Tranche 3 · Partie I (M02a à M06) — ✅ faite (session 80, suite)
+
+**Fait** : 6 animations (M02a sommes de Riemann ; M02b Poisson selon λ et binomiale selon n ; M04 Bayes en effectifs sur 1 000 roulements ; M05b plan tangent en 3D ; M06 entropie d'une pièce), 5 explorateurs (densité et fonction de répartition, galerie de lois, tableau de contingence avec Simpson, choix du pas h, dérivée directionnelle), encadrés 🎞️ dans M02a, M02b, M03 (nouveaux) et M04, M05a, M05b, M06 (étendus), 🧭 dans M02a, M02b, M03, M04, M06. Reliquats : le bootstrap (M02c), le code préfixe animé (M06).
 
 - **M02a** : GIF *sommes de Riemann* (les rectangles qui s'affinent) ; explorateur *densité et fonction de répartition* (on déplace un intervalle, l'aire et la probabilité se lisent).
 - **M02b** : explorateur *galerie de lois* (Bernoulli, binomiale, Poisson, uniforme, exponentielle, normale ; curseurs sur les paramètres, espérance et variance affichées) ; GIF « somme de deux dés = convolution » (pont vers M21).

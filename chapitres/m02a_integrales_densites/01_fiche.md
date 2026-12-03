@@ -37,6 +37,8 @@
 
 Parcours essentiel : tout sauf M02a.Q3, M02a.R3, M02a.4, M02a.5, M02a.7, M02a.11, M02a.12, M02a.14, M02a.17, M02a.21, M02a.23, M02a.24 et M02a.25. Le §3 (intégration par parties et changement de variable) se lit quand même : la fiche s'en sert ensuite, mais workbookIA 2 n'en a pas besoin.
 
+🎞️ **Voir et manipuler.** Le §1 a une animation : les sommes de Riemann de x² quand le nombre de rectangles grandit. Deux explorateurs interactifs : [`visuels/densite_repartition.html`](../../visuels/densite_repartition.html) et [`visuels/somme_sigma.html`](../../visuels/somme_sigma.html) (une densité, l'aire d'un intervalle, la fonction de répartition et les quantiles, curseurs en main; une somme finie construite terme après terme : ce dont une intégrale est la limite). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("densite_repartition")`, `wbm.visuel("somme_sigma")`. La liste « À observer » de la densité se fait après le §7.
+
 ## Guide de lecture de MML
 
 *Mathematics for Machine Learning* (MML) ne traite pas l'intégrale : il la suppose connue, comme un livre de première année d'université. **Cette fiche est donc le cours** des §1 à §5. Le livre n'intervient qu'aux §6 et §7, quand l'intégrale sert les probabilités : lis la partie de **MML §6.2** sur les probabilités continues (la densité, la fonction de répartition, puis la comparaison d'une loi discrète et d'une loi continue) **après** le §7 de la fiche, avec l'exercice M02a.14. Survole la partie discrète de §6.2 : M02b la lira en entier, avec §6.1.
@@ -92,6 +94,10 @@ Exemple : $f(x) = x^2$ sur $[0 ; 2]$, avec $n = 4$ rectangles. Le pas vaut $h = 
 - Au milieu (en $0{,}25$ ; $0{,}75$ ; $1{,}25$ ; $1{,}75$) : $M_4 = 0{,}5 \times (0{,}0625 + 0{,}5625 + 1{,}5625 + 3{,}0625) = 0{,}5 \times 5{,}25 = 2{,}625$.
 
 ![Les trois sommes de Riemann de x² sur [0 ; 2] avec 4 rectangles](figures/riemann.png)
+
+![Animation : les sommes de Riemann de x² sur [0 ; 2] à gauche, au milieu et à droite, avec n = 2, 3, 4, …, 128 rectangles ; les trois valeurs Lₙ, Mₙ, Rₙ se resserrent sur 8/3 ≈ 2,667, et le quatrième panneau les suit en fonction de n](figures/riemann_n.gif)
+
+🧭 **Image mentale.** Une intégrale est une somme de tranches si fines que la hauteur ne varie plus à l'intérieur d'une tranche. Le symbole ∫ est un S allongé, celui d'une somme ; dx est la largeur d'une tranche. Tout ce que tu sais des Σ (R4) passe aux ∫ : la linéarité, le découpage en morceaux, le signe.
 
 La fonction $x^2$ est croissante sur $[0 ; 2]$ : chaque rectangle à gauche est **sous** la courbe, chaque rectangle à droite **au-dessus**. L'aire cherchée est donc entre les deux : $1{,}75 \le \text{aire} \le 3{,}75$. Le point milieu, lui, compense : il dépasse un peu d'un côté du rectangle et manque un peu de l'autre. Tu verras au §2 que l'aire exacte vaut $\frac{8}{3} \approx 2{,}667$.
 

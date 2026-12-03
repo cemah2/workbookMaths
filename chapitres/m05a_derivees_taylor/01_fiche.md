@@ -37,7 +37,7 @@
 
 Parcours essentiel : tout sauf M05a.Q4, M05a.R3, M05a.3, M05a.5, M05a.8, M05a.11 à M05a.13, M05a.16, M05a.20, M05a.21, M05a.23 à M05a.25 et M05a.27 à M05a.29. Le reste de Taylor (fin du §3), la convergence de Newton (fin du §4) et la représentation binaire des flottants (début du §6) se lisent en survol.
 
-🎞️ **Voir et manipuler.** Deux animations : les polynômes de Taylor d'ordre croissant (§3) et les pas de Newton (§4). Un explorateur interactif : [`visuels/derivee.html`](../../visuels/derivee.html) (le taux d'accroissement pour un petit h, qui est exactement la différence finie du §5). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("derivee")`. Reviens-y au §5 et au §7, quand il s'agit de choisir h.
+🎞️ **Voir et manipuler.** Deux animations : les polynômes de Taylor d'ordre croissant (§3) et les pas de Newton (§4). Deux explorateurs interactifs : [`visuels/derivee.html`](../../visuels/derivee.html) (le taux d'accroissement pour un petit h, qui est exactement la différence finie du §5) et [`visuels/pas_h.html`](../../visuels/pas_h.html) (l'erreur d'une différence finie en fonction de h, avec un bruit δ réglable : le V du §7, ses deux branches et le meilleur pas). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("derivee")`, `wbm.visuel("pas_h")`. La liste « À observer » du pas h se fait après le §7.
 
 ## Guide de lecture de MML
 

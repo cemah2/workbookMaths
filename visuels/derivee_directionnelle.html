@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dérivée directionnelle : la pente dans une direction — workbookMaths · M05b</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>La pente dans une direction : D_u f = ∇f · u</h1>
+  <p class="lead">Une carte de lignes de niveau, un point p (clique pour le déplacer) et une direction unitaire u (le curseur la tourne). La pente de f quand on part de p dans la direction u est le produit scalaire du gradient et de u : elle est maximale dans la direction du gradient, nulle le long de la ligne de niveau. En haut à droite, la tranche ; en bas à droite, la pente selon l'angle : un cosinus.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/m05b_gradient/01_fiche.md">M05b §2 à §4</a> (dérivées partielles, gradient, dérivée directionnelle, plus grande pente) · <a href="../chapitres/r9_geometrie_vecteurs/01_fiche.md">R9 §5</a> (produit scalaire et cosinus) · <a href="../chapitres/m17_jacobienne/01_fiche.md">M17</a> (la même idée pour une fonction à valeurs vectorielles).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="560"></canvas></div>
+  <aside class="controls">
+    <div class="ctl"><label>Fonction <span></span></label>
+      <select id="fn">
+        <option value="fiche">f(x, y) = x³y + 2y² (la fiche, §2 et §3)</option>
+        <option value="dome">T(x, y) = 100 − x² − 2y² (le dôme, §4)</option>
+        <option value="bowl">f(x, y) = 2x² + y² (§1)</option>
+      </select></div>
+    <p class="hint">Clique sur la carte pour déplacer le point p. Le curseur tourne la direction u (unitaire).</p>
+    <div class="ctl"><label>direction u : angle θ₀ par rapport à l'axe des x <output id="th-out">0°</output></label><input type="range" id="th" min="0" max="360" step="1" value="0"></div>
+    <div class="row"><button id="togradient">u = direction du gradient</button><button id="tolevel">u ⟂ gradient (le long de la ligne de niveau)</button><button id="opposite">u = −gradient</button></div>
+    <div class="ctl" style="margin-top:8px"><label class="chk"><input type="checkbox" id="field" checked> montrer le champ de gradient</label></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Au point (1 ; 2) de la fiche : ∇f = (6 ; 9). Mets θ₀ = 0° : D_u f = 6, la dérivée partielle en x ; θ₀ = 90° : 9, celle en y. Une dérivée partielle est une dérivée directionnelle le long d'un axe.</li>
+    <li>Tourne θ₀ d'un tour complet et regarde le graphe du bas : la pente D_u f décrit un <b>cosinus</b> en fonction de l'angle entre u et le gradient, d'amplitude ‖∇f‖ = √117 ≈ 10,82 (M05b §4).</li>
+    <li>« u = direction du gradient » : la pente est maximale et vaut ‖∇f‖. « u ⟂ gradient » : la pente est nulle, la tranche est plate au premier ordre : tu marches le long de la ligne de niveau. « u = −gradient » : la plus forte descente.</li>
+    <li>Déplace p sur le dôme : le gradient pointe vers le sommet (0 ; 0) seulement sur les axes. Ailleurs, il vise la montée la plus raide <i>sur le moment</i>, pas le sommet (la ⚠️ de M05b §4).</li>
+    <li>Regarde la tranche (en haut à droite) : la courbe t ↦ f(p + t u) et sa tangente en t = 0. Changer u change la tranche, mais toutes les tranches par p partagent le même plan tangent (§5).</li>
+    <li>Près d'un point critique (le sommet du dôme, le fond de la cuvette), le gradient devient minuscule et toutes les pentes tendent vers 0 : il n'y a plus de direction de plus grande pente, ce que <code>steepest_ascent_direction</code> (M05b.19) signale par une erreur.</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=3)=>(Math.abs(v)<1e-12?0:v).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d});
+const FUN={
+ fiche:{f:(x,y)=>x*x*x*y+2*y*y, g:(x,y)=>[3*x*x*y, x*x*x+4*y], xl:[-2,2.5], yl:[-1,3], p0:[1,2], levels:[-4,-2,0,2,5,8,11,15,20,26,34,44]},
+ dome:{f:(x,y)=>100-x*x-2*y*y, g:(x,y)=>[-2*x,-4*y], xl:[-4.5,4.5], yl:[-3.3,3.3], p0:[3,1], levels:[76,80,84,88,92,96,99]},
+ bowl:{f:(x,y)=>2*x*x+y*y, g:(x,y)=>[4*x,2*y], xl:[-2.5,2.5], yl:[-2.5,2.5], p0:[1,1], levels:[0.5,1,2,3,5,7,9,12]}
+};
+let key='fiche', p=[1,2];
+const MAP={x0:0,y0:0,w:430,h:400}; // map area
+function toPx(x,y){ const F=FUN[key]; return [MAP.x0+(x-F.xl[0])/(F.xl[1]-F.xl[0])*MAP.w, MAP.y0+MAP.h-(y-F.yl[0])/(F.yl[1]-F.yl[0])*MAP.h]; }
+function toXY(px,py){ const F=FUN[key]; return [F.xl[0]+(px-MAP.x0)/MAP.w*(F.xl[1]-F.xl[0]), F.yl[0]+(MAP.y0+MAP.h-py)/MAP.h*(F.yl[1]-F.yl[0])]; }
+function contours(){ const F=FUN[key], N=90, M=80; const v=new Float64Array((N+1)*(M+1)); for(let j=0;j<=M;j++) for(let i=0;i<=N;i++){ v[j*(N+1)+i]=F.f(F.xl[0]+i/N*(F.xl[1]-F.xl[0]), F.yl[0]+j/M*(F.yl[1]-F.yl[0])); }
+  ctx.lineWidth=1; F.levels.forEach((c,li)=>{ ctx.strokeStyle=`hsl(${210+li*12},60%,${35+li*4}%)`; ctx.beginPath(); for(let j=0;j<M;j++) for(let i=0;i<N;i++){ const a=v[j*(N+1)+i]-c,b=v[j*(N+1)+i+1]-c,cc=v[(j+1)*(N+1)+i+1]-c,d=v[(j+1)*(N+1)+i]-c; const x0=F.xl[0]+i/N*(F.xl[1]-F.xl[0]),x1=F.xl[0]+(i+1)/N*(F.xl[1]-F.xl[0]),y0=F.yl[0]+j/M*(F.yl[1]-F.yl[0]),y1=F.yl[0]+(j+1)/M*(F.yl[1]-F.yl[0]); const pts=[]; const ip=(P,Q,vp,vq)=>{const s=vp/(vp-vq); return [P[0]+s*(Q[0]-P[0]),P[1]+s*(Q[1]-P[1])];}; if((a<0)!==(b<0)) pts.push(ip([x0,y0],[x1,y0],a,b)); if((b<0)!==(cc<0)) pts.push(ip([x1,y0],[x1,y1],b,cc)); if((cc<0)!==(d<0)) pts.push(ip([x1,y1],[x0,y1],cc,d)); if((d<0)!==(a<0)) pts.push(ip([x0,y1],[x0,y0],d,a)); if(pts.length>=2){ const P=toPx(...pts[0]),Q=toPx(...pts[1]); ctx.moveTo(...P); ctx.lineTo(...Q);} } ctx.stroke(); }); }
+function arrow(x0,y0,x1,y1,color,w=2){ ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=w; ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1); ctx.stroke(); const a=Math.atan2(y1-y0,x1-x0); ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x1-8*Math.cos(a-0.4),y1-8*Math.sin(a-0.4)); ctx.lineTo(x1-8*Math.cos(a+0.4),y1-8*Math.sin(a+0.4)); ctx.closePath(); ctx.fill(); }
+function draw(){
+  const F=FUN[key], th=(+$('th').value)*Math.PI/180, u=[Math.cos(th),Math.sin(th)]; $('th-out').textContent=$('th').value+'°';
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  ctx.save(); ctx.beginPath(); ctx.rect(MAP.x0,MAP.y0,MAP.w,MAP.h); ctx.clip(); contours();
+  if($('field').checked){ for(let i=0;i<10;i++) for(let j=0;j<9;j++){ const x=F.xl[0]+(i+0.5)/10*(F.xl[1]-F.xl[0]), y=F.yl[0]+(j+0.5)/9*(F.yl[1]-F.yl[0]); const g=F.g(x,y); const n=Math.hypot(...g)||1; const [px,py]=toPx(x,y); arrow(px,py,px+g[0]/n*14,py-g[1]/n*14,'rgba(82,81,78,.45)',1); } }
+  const g=F.g(...p), ng=Math.hypot(...g), D=g[0]*u[0]+g[1]*u[1]; const [px,py]=toPx(...p);
+  // level line through p is already among contours? draw the local tangent to the level line
+  if(ng>1e-9){ const t=[-g[1]/ng,g[0]/ng]; ctx.strokeStyle='#1baf7a'; ctx.setLineDash([5,4]); ctx.lineWidth=1.3; ctx.beginPath(); ctx.moveTo(px-t[0]*60,py+t[1]*60); ctx.lineTo(px+t[0]*60,py-t[1]*60); ctx.stroke(); ctx.setLineDash([]); arrow(px,py,px+g[0]/ng*55,py-g[1]/ng*55,'#eb6834',2.5); }
+  arrow(px,py,px+u[0]*45,py-u[1]*45,'#2a78d6',3);
+  ctx.fillStyle='#0b0b0b'; ctx.beginPath(); ctx.arc(px,py,5,0,7); ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle='#cfcdc6'; ctx.strokeRect(MAP.x0,MAP.y0,MAP.w,MAP.h);
+  ctx.fillStyle='#8a8884'; ctx.font='10.5px system-ui'; for(let x=Math.ceil(F.xl[0]);x<=F.xl[1];x++){ const [tx]=toPx(x,0); ctx.fillText(fr(x,0), tx-3, MAP.y0+MAP.h-4); } for(let y=Math.ceil(F.yl[0]);y<=F.yl[1];y++){ const [,ty]=toPx(0,y); ctx.fillText(fr(y,0), MAP.x0+4, ty+4); }
+  ctx.fillStyle='rgba(255,255,255,.85)'; ctx.fillRect(4,2,230,52);
+  ctx.fillStyle='#eb6834'; ctx.font='12px system-ui'; ctx.fillText('∇f (direction)', 8, 16); ctx.fillStyle='#2a78d6'; ctx.fillText('u (direction choisie)', 8, 32); ctx.fillStyle='#1baf7a'; ctx.fillText('- - tangente à la ligne de niveau en p', 8, 48);
+  ctx.fillStyle='#0b0b0b'; ctx.font='12px system-ui'; ctx.fillText(`p = (${fr(p[0],2)} ; ${fr(p[1],2)})`, px+8, py-8);
+  // slice panel (top right)
+  const S={x0:460,y0:20,w:250,h:170}; ctx.fillStyle='#52514e'; ctx.font='12px system-ui'; ctx.fillText('la tranche t ↦ f(p + t u) et sa tangente en 0', S.x0, S.y0-6);
+  const ts=[]; for(let i=0;i<=60;i++){ const t=-1+i/30; ts.push([t,F.f(p[0]+t*u[0],p[1]+t*u[1])]); } const f0=F.f(...p); const vals=ts.map(a=>a[1]); let lo=Math.min(...vals,f0-Math.abs(D)-1), hi=Math.max(...vals,f0+Math.abs(D)+1); const SX=t=>S.x0+(t+1)/2*S.w, SY=v=>S.y0+S.h-(v-lo)/(hi-lo)*S.h;
+  ctx.strokeStyle='#eeede9'; ctx.strokeRect(S.x0,S.y0,S.w,S.h); ctx.beginPath(); ctx.moveTo(SX(0),S.y0); ctx.lineTo(SX(0),S.y0+S.h); ctx.stroke();
+  ctx.strokeStyle='#2a78d6'; ctx.lineWidth=2; ctx.beginPath(); ts.forEach(([t,v],i)=>{ i?ctx.lineTo(SX(t),SY(v)):ctx.moveTo(SX(t),SY(v)); }); ctx.stroke();
+  ctx.strokeStyle='#0b0b0b'; ctx.lineWidth=1.3; ctx.setLineDash([6,4]); ctx.beginPath(); ctx.moveTo(SX(-1),SY(f0-D)); ctx.lineTo(SX(1),SY(f0+D)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='#0b0b0b'; ctx.beginPath(); ctx.arc(SX(0),SY(f0),4,0,7); ctx.fill(); ctx.font='11.5px system-ui'; ctx.fillText(`pente = D_u f = ${fr(D,2)}`, S.x0+6, S.y0+S.h-6); ctx.fillStyle='#8a8884'; ctx.fillText('t = −1', S.x0, S.y0+S.h+14); ctx.fillText('t = 1', S.x0+S.w-30, S.y0+S.h+14);
+  // cosine panel (bottom right)
+  const Cp={x0:460,y0:250,w:250,h:140}; ctx.fillStyle='#52514e'; ctx.font='12px system-ui'; ctx.fillText('D_u f selon θ₀ : un cosinus d\'amplitude ‖∇f‖', S.x0, Cp.y0-6);
+  const CX=a=>Cp.x0+a/360*Cp.w, CY=v=>Cp.y0+Cp.h/2-(ng?v/ng:0)*Cp.h/2*0.9; ctx.strokeStyle='#eeede9'; ctx.strokeRect(Cp.x0,Cp.y0,Cp.w,Cp.h); ctx.beginPath(); ctx.moveTo(Cp.x0,CY(0)); ctx.lineTo(Cp.x0+Cp.w,CY(0)); ctx.stroke();
+  ctx.strokeStyle='#4a3aa7'; ctx.lineWidth=2; ctx.beginPath(); for(let a=0;a<=360;a+=3){ const uu=[Math.cos(a*Math.PI/180),Math.sin(a*Math.PI/180)]; const v=g[0]*uu[0]+g[1]*uu[1]; a?ctx.lineTo(CX(a),CY(v)):ctx.moveTo(CX(a),CY(v)); } ctx.stroke();
+  ctx.fillStyle='#2a78d6'; ctx.beginPath(); ctx.arc(CX(+$('th').value),CY(D),5,0,7); ctx.fill(); ctx.fillStyle='#8a8884'; ctx.font='11px system-ui'; ['0°','90°','180°','270°','360°'].forEach((l,i)=>ctx.fillText(l, CX(i*90)-8, Cp.y0+Cp.h+14));
+  ctx.fillStyle='#4a3aa7'; ctx.fillText(`+‖∇f‖ = ${fr(ng,2)}`, Cp.x0+Cp.w-78, Cp.y0+14); ctx.fillText(`−‖∇f‖`, Cp.x0+Cp.w-50, Cp.y0+Cp.h-6);
+  // bottom text
+  const ang=Math.atan2(g[1],g[0])*180/Math.PI; const dth=((+$('th').value)-ang+540)%360-180;
+  ctx.fillStyle='#0b0b0b'; ctx.font='13px system-ui'; ctx.fillText(`∇f(p) = (${fr(g[0],2)} ; ${fr(g[1],2)}),  ‖∇f‖ = ${fr(ng,2)},  u = (${fr(u[0],3)} ; ${fr(u[1],3)})`, 10, MAP.h+34);
+  ctx.fillText(`D_u f = ∇f · u = ${fr(g[0],2)} × ${fr(u[0],3)} + ${fr(g[1],2)} × ${fr(u[1],3)} = ${fr(D,3)} = ‖∇f‖ cos(${fr(Math.abs(dth),0)}°)`, 10, MAP.h+58);
+  const what = Math.abs(dth)<2?'la montée la plus raide':Math.abs(Math.abs(dth)-180)<2?'la descente la plus raide':Math.abs(Math.abs(dth)-90)<2?'le long de la ligne de niveau : pente nulle':(Math.abs(dth)<90?'ça monte':'ça descend');
+  ctx.fillStyle='#52514e'; ctx.fillText(`angle entre u et ∇f : ${fr(Math.abs(dth),1)}° — ${what}`, 10, MAP.h+82);
+  $('read').innerHTML=`f(p) = <b>${fr(F.f(...p),3)}</b><br>∂f/∂x = <b>${fr(g[0],3)}</b>, ∂f/∂y = <b>${fr(g[1],3)}</b><br>D_u f(p) = <b>${fr(D,3)}</b><br>‖∇f‖ = <b>${fr(ng,3)}</b> (la pente maximale)`;
+}
+cv.addEventListener('click',e=>{ const r=cv.getBoundingClientRect(); const px=(e.clientX-r.left)*W/r.width, py=(e.clientY-r.top)*H/r.height; if(px>MAP.x0+MAP.w||py>MAP.y0+MAP.h) return; p=toXY(px,py); draw(); });
+$('fn').onchange=e=>{ key=e.target.value; p=FUN[key].p0.slice(); draw(); };
+$('th').oninput=draw; $('field').onchange=draw;
+function setAngle(a){ $('th').value=((Math.round(a)%360)+360)%360; draw(); }
+$('togradient').onclick=()=>{ const g=FUN[key].g(...p); setAngle(Math.atan2(g[1],g[0])*180/Math.PI); };
+$('tolevel').onclick=()=>{ const g=FUN[key].g(...p); setAngle(Math.atan2(g[1],g[0])*180/Math.PI+90); };
+$('opposite').onclick=()=>{ const g=FUN[key].g(...p); setAngle(Math.atan2(g[1],g[0])*180/Math.PI+180); };
+draw();
+})();
+</script>
+</body>
+</html>

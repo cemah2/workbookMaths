@@ -37,7 +37,7 @@
 
 Parcours essentiel : tout sauf M05b.Q4, M05b.Q5, M05b.R3, M05b.6, M05b.7, M05b.10 à M05b.13, M05b.16, M05b.20, M05b.23 et M05b.25 à M05b.27. Le plan tangent (§5) et les dérivées secondes (§6) se lisent en survol ; le test du second ordre (§7) se lit en entier.
 
-🎞️ **Voir et manipuler.** Le §8 a une animation : les pas de descente pour deux tailles de pas. Un explorateur interactif : [`visuels/descente_gradient.html`](../../visuels/descente_gradient.html) (une carte de lignes de niveau, le point de départ au clic, le pas η, le champ −∇f). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("descente_gradient")`. Sa liste « À observer » se fait après le §8 ; les points 3 et 6 anticipent M19.
+🎞️ **Voir et manipuler.** Deux animations : le plan tangent qui touche la surface, la caméra tournant autour (§5), et les pas de descente pour deux tailles de pas (§8). Deux explorateurs interactifs : [`visuels/derivee_directionnelle.html`](../../visuels/derivee_directionnelle.html) (un point, une direction que l'on tourne, la tranche et sa pente ∇f · u, le cosinus de l'angle avec le gradient : §3 et §4) et [`visuels/descente_gradient.html`](../../visuels/descente_gradient.html) (une carte de lignes de niveau, le point de départ au clic, le pas η, le champ −∇f : §8). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("derivee_directionnelle")`, `wbm.visuel("descente_gradient")`. Les listes « À observer » se font après le §4 et après le §8 ; les points 3 et 6 de la descente anticipent M19.
 
 ## Guide de lecture de MML
 
@@ -222,6 +222,8 @@ $$\boxed{z = f(a, b) + \frac{\partial f}{\partial x}(a, b)\thinspace(x - a) + \f
 Coupé par le plan $y = b$, il donne la tangente de la tranche $x \mapsto f(x, b)$ ; coupé par $x = a$, celle de l'autre tranche. Développé, il s'écrit $z = A\thinspace x + B\thinspace y + C$, avec $A = f_x(a, b)$, $B = f_y(a, b)$ et $C = f(a, b) - A\thinspace a - B\thinspace b$ (`tangent_plane`, M05b.20).
 
 ![La surface z = 2x² + y² et son plan tangent au point (0,5 ; 1)](figures/plan_tangent.png)
+
+![Animation : la surface z = 2x² + y² et son plan tangent en (0,5 ; 1), z = 1,5 + 2(x − 0,5) + 2(y − 1), vus sous tous les angles pendant que la caméra fait le tour : le plan ne touche la surface qu'en un point et y épouse ses deux pentes](figures/plan_tangent_3d.gif)
 
 ### L'approximation linéaire
 

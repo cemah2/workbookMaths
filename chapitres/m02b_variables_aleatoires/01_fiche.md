@@ -37,6 +37,8 @@
 
 Parcours essentiel : tout sauf M02b.Q7, M02b.R3, M02b.3, M02b.9, M02b.10, M02b.12, M02b.13, M02b.15, M02b.16, M02b.17, M02b.20, M02b.23, M02b.24, M02b.25, M02b.26 et M02b.27. Le §7 se survole ; lis le §8 en entier quand même : workbookIA 2 tire des valeurs dans une loi discrète par la méthode qu'il décrit.
 
+🎞️ **Voir et manipuler.** Deux animations au §2 : la loi de Poisson quand λ grandit, et la loi binomiale quand n grandit, qui devient une cloche. Deux explorateurs interactifs : [`visuels/galerie_lois.html`](../../visuels/galerie_lois.html) et [`visuels/convolution.html`](../../visuels/convolution.html) (sept lois usuelles, leurs paramètres en curseurs, μ et σ, des tirages simulés; la somme de deux variables discrètes indépendantes est une convolution de leurs lois (§5 et §6) : la même fenêtre qui glisse). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("galerie_lois")`, `wbm.visuel("convolution")`. La liste « À observer » de la galerie se fait après le §4.
+
 ## Guide de lecture de MML
 
 *Mathematics for Machine Learning* (MML) consacre son chapitre 6 aux probabilités. Ce chapitre en lit quatre sections, dans cet ordre :
@@ -113,6 +115,10 @@ Exemple : pour le numéro $X$ d'un dé équilibré à 6 faces, $F(x) = 0$ pour $
 ## §2 · Lois discrètes : Bernoulli, binomiale, catégorielle, géométrique, Poisson
 
 ![Trois lois discrètes : binomiale B(6 ; 0,2), géométrique de paramètre 1/6, Poisson de paramètre 3](figures/lois_discretes.png)
+
+![Animation : la loi de Poisson pendant que λ glisse de 0,5 à 12 : les bâtons se déplacent vers la droite et s'étalent, l'espérance λ et la variance λ grandissent ensemble, et la forme devient symétrique](figures/poisson_lambda.gif)
+
+🧭 **Image mentale.** Une loi usuelle est une **machine à un ou deux réglages** : Bernoulli (p), binomiale (n, p), Poisson (λ), normale (μ, σ). Connaître la loi, c'est connaître la machine ; estimer, c'est retrouver le réglage à partir de ce qu'elle a produit (M02c, M13a). La galerie te laisse tourner les boutons.
 
 ### Bernoulli : succès ou échec
 
@@ -195,6 +201,8 @@ $$P(N \le 2) = e^{-3}\left(1 + 3 + \frac{3^2}{2}\right) = 8{,}5\thinspace e^{-3}
 | $\mathcal{P}(3)$ | 0,04979 | 0,14936 | 0,22404 | 0,22404 | 0,16803 | 0,10082 |
 
 ![La loi binomiale B(100 ; 0,03) et la loi de Poisson de paramètre 3 : presque les mêmes bâtons](figures/poisson_binomiale.png)
+
+![Animation : la loi binomiale B(n ; 0,2) pour n de 1 à 100 : deux bâtons pour n = 1, puis une bosse de plus en plus symétrique ; à partir de n = 10, la loi normale de même espérance np et de même variance np(1 − p) est tracée par-dessus et colle de mieux en mieux](figures/binomiale_n.gif)
 
 C'est un théorème : quand $n \to +\infty$ avec $p = \frac{\lambda}{n}$, $P(X = k)$ tend vers $e^{-\lambda}\frac{\lambda^k}{k!}$ pour chaque $k$ (M02b.13 le démontre). Pratique : la loi de Poisson n'a qu'un paramètre, et elle évite les grands coefficients binomiaux.
 

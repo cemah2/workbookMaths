@@ -31,6 +31,16 @@ CATALOGUE: dict[str, tuple[str, tuple[str, ...], str]] = {
                "u₀, q et r ; arithmétique, géométrique, point fixe ; sommes partielles et toile d'araignée"),
     "echelle_log": ("Échelle logarithmique : voir le petit et le grand ensemble", ("R6", "R5", "M05a"),
                     "les mêmes données en axe linéaire ou logarithmique, la base, la pente d'une croissance géométrique"),
+    "densite_repartition": ("Densité, aire et fonction de répartition", ("M02a", "M02b", "M04"),
+                            "une densité au choix, l'aire d'un intervalle, F(x), les quantiles, la moyenne et la médiane"),
+    "galerie_lois": ("La galerie des lois usuelles, paramètres en main", ("M02b", "R8", "M02c", "M13a"),
+                     "Bernoulli, binomiale, géométrique, Poisson, uniforme, exponentielle, normale : curseurs, μ ± σ, tirages"),
+    "contingence": ("Tableau de contingence : jointe, marginale, conditionnelle", ("M03", "M02b", "M08", "M06"),
+                    "le tableau de la fiche modifiable, cinq vues (effectifs, jointe, par ligne, par colonne, indépendance), Simpson"),
+    "pas_h": ("Le choix du pas h : troncature contre arrondi", ("M05a", "R7", "M05b", "M18"),
+              "l'erreur d'une différence finie selon h, un bruit δ réglable, le V en log-log et le meilleur pas"),
+    "derivee_directionnelle": ("La pente dans une direction : D_u f = ∇f · u", ("M05b", "R9", "M17"),
+                               "un point au clic, une direction que l'on tourne, la tranche, le gradient, le cosinus de l'angle"),
     "derivee": ("La dérivée : de la sécante à la tangente", ("R7", "M05a"),
                 "une sécante qui pivote quand h → 0 ; la courbe de f' se construit en déplaçant le point"),
     "arbre_probas": ("Arbre pondéré : multiplier le long d'un chemin, additionner entre les chemins", ("R8", "M03", "M04"),
@@ -66,9 +76,11 @@ def path(name: str) -> Path:
 
 
 def liste() -> None:
-    """Print the catalogue."""
-    for name, (title, chaps, _) in CATALOGUE.items():
-        print(f"{name:20s} {title}  ({', '.join(chaps)})")
+    """Print the catalogue, in the study order of each explorer's first chapter."""
+    from wbm import chapters
+
+    for name, (title, chaps, _) in sorted(CATALOGUE.items(), key=lambda kv: chapters.CHAPTER_ORDER.index(kv[1][1][0])):
+        print(f"{name:24s} {title}  ({', '.join(chaps)})")
 
 
 def visuel(name: str, height: int = 760):

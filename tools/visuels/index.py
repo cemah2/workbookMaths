@@ -56,7 +56,8 @@ def build() -> str:
              "dans un notebook `wbm.visuel(\"nom\")`. Chaque page finit par une liste « À observer » : fais-la crayon "
              "en main, c'est un exercice.", "",
              "| Visuel | Ce qu'on manipule | Chapitres |", "|---|---|---|"]
-    for name, (title, chaps, what) in CATALOGUE.items():
+    ordered = sorted(CATALOGUE.items(), key=lambda kv: chapters.CHAPTER_ORDER.index(kv[1][1][0]))
+    for name, (title, chaps, what) in ordered:
         links = ", ".join(f"[{c}](../chapitres/{folder_of(c)}/01_fiche.md)" for c in chaps)
         lines.append(f"| [`{name}.html`]({name}.html) · **{title}** | {what} | {links} |")
     lines += ["", "## Animations des fiches", "",

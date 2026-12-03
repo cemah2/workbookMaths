@@ -37,7 +37,7 @@
 
 Parcours essentiel : tout sauf M04.Q6, M04.Q7, M04.R3, M04.7, M04.9, M04.11, M04.12, M04.13, M04.15, M04.16, M04.20 à M04.23 et M04.25 à M04.27. La famille exponentielle (§7) et l'échantillonnage de Thompson (§8) se lisent en survol.
 
-🎞️ **Voir et manipuler.** Le §6 a une animation : l'a posteriori Beta mis à jour impression après impression. Un explorateur interactif : [`visuels/bayes_beta.html`](../../visuels/bayes_beta.html) (l'a priori Beta(a, b), des tirages un par un ou par cent, l'a posteriori, l'intervalle de crédibilité). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("bayes_beta")`. Sa liste « À observer » se fait après le §6.
+🎞️ **Voir et manipuler.** Deux animations : les 1 000 roulements du §1, dont on ne garde que ceux qui ont sonné (la formule de Bayes en effectifs), et l'a posteriori Beta du §6 mis à jour impression après impression. Un explorateur interactif : [`visuels/bayes_beta.html`](../../visuels/bayes_beta.html) (l'a priori Beta(a, b), des tirages un par un ou par cent, l'a posteriori, l'intervalle de crédibilité). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("bayes_beta")`. Sa liste « À observer » se fait après le §6.
 
 ## Guide de lecture de MML
 
@@ -88,6 +88,10 @@ L'historique du parc dit que 2 % des roulements sont usés à un moment donné :
 Avec des effectifs, sur les 1 000 roulements : 20 sont usés, dont $0{,}9 \times 20 = 18$ donnent une alerte ; 980 sont sains, dont $0{,}05 \times 980 = 49$ donnent une alerte. Sur les 67 alertes, 18 viennent d'un roulement usé : $P(\text{usé} \mid \text{alerte}) = \frac{18}{67} \approx 0{,}27$. Moins d'une alerte sur trois est justifiée, alors que le capteur détecte 90 % des roulements usés.
 
 ![La règle de Bayes en aires : la largeur de chaque bande est l'a priori, la hauteur colorée la vraisemblance](figures/bayes_aires.png)
+
+![Animation : les 1 000 roulements en points ; 20 deviennent orange (usés) ; puis les alertes se remplissent, 18 parmi les usés et 49 parmi les sains ; puis tout ce qui n'a pas sonné s'efface : sur les 67 points restants, 18 sont orange, P(usé | alerte) = 18/67 ≈ 0,27](figures/bayes_frequences.gif)
+
+🧭 **Image mentale.** Bayes, c'est **filtrer puis compter** : garde seulement les cas compatibles avec ce que tu as observé (l'alerte), et compte parmi eux la part de l'hypothèse (usé). Les 49 fausses alertes gagnent contre les 18 vraies parce que les roulements sains sont 49 fois plus nombreux : l'a priori se venge toujours d'un test imparfait sur un événement rare.
 
 ### La formule et ses quatre termes
 

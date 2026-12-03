@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Densité, aire et fonction de répartition — workbookMaths · M02a</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>Une densité : la probabilité est une aire</h1>
+  <p class="lead">Une loi continue se décrit par sa densité f : la probabilité que X tombe entre a et b est l'<b>aire</b> sous f entre a et b. La fonction de répartition F(x) accumule cette aire depuis la gauche ; un quantile est l'endroit où F atteint un niveau donné. Déplace a, b et le niveau q.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/m02a_integrales_densites/01_fiche.md">M02a §6 et §7</a> (densité, fonction de répartition, quantiles) · <a href="../chapitres/m02b_variables_aleatoires/01_fiche.md">M02b §3</a> (lois continues usuelles) · <a href="../chapitres/m04_bayes_beta/01_fiche.md">M04 §6</a> (intervalle de crédibilité : deux quantiles).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="560"></canvas></div>
+  <aside class="controls">
+    <div class="ctl"><label>Densité f <span></span></label>
+      <select id="law">
+        <option value="expo">exponentielle de paramètre λ = 3 (la fiche)</option>
+        <option value="unif">uniforme sur [0 ; 12]</option>
+        <option value="normal">normale N(0, 1)</option>
+        <option value="tri">triangulaire sur [0 ; 2], sommet en 1</option>
+        <option value="quad">f(x) = 3x² sur [0 ; 1]</option>
+      </select></div>
+    <div class="ctl"><label>borne a de l'intervalle <output id="a-out"></output></label><input type="range" id="a" min="0" max="1" step="0.005" value="0.1"></div>
+    <div class="ctl"><label>borne b de l'intervalle <output id="b-out"></output></label><input type="range" id="b" min="0" max="1" step="0.005" value="0.5"></div>
+    <div class="ctl"><label>quantile : niveau q <output id="q-out">0,50</output></label><input type="range" id="q" min="0.01" max="0.99" step="0.01" value="0.5"></div>
+    <div class="row"><button id="median">médiane</button><button id="q90">90ᵉ percentile</button><button id="full">tout l'intervalle</button></div>
+    <div class="ctl" style="margin-top:8px"><label class="chk"><input type="checkbox" id="showcdf" checked> tracer la fonction de répartition F (en bas)</label></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Exponentielle, λ = 3 : la densité vaut 3 en 0, plus que 1. Une densité n'est pas une probabilité : c'est une <b>densité</b> de probabilité, une probabilité par unité de longueur. Seule l'aire compte (M02a §6).</li>
+    <li>Rapproche a de b : l'aire tend vers 0. La probabilité d'une valeur exacte est nulle pour une loi continue ; on ne parle que d'intervalles.</li>
+    <li>La fonction de répartition F(x) = P(X ≤ x) est l'aire accumulée depuis la gauche : elle monte de 0 à 1, et P(a &lt; X ≤ b) = F(b) − F(a), le saut de F entre a et b (lis-le sur la courbe du bas).</li>
+    <li>Le quantile d'ordre q est l'endroit où F atteint q : la médiane de l'exponentielle (ln 2 / 3 ≈ 0,231) est à gauche de la moyenne (1/3) : la queue tire la moyenne. Pour la normale, les deux coïncident.</li>
+    <li>Uniforme sur [0 ; 12] : la densité vaut 1/12 partout : « toutes les valeurs sont également probables », et F est une rampe. La probabilité d'un intervalle est sa longueur divisée par 12.</li>
+    <li>f(x) = 3x² sur [0 ; 1] : vérifie que l'aire totale vaut 1 (une primitive : x³). Une densité, c'est n'importe quelle fonction positive d'aire 1.</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=3)=>(Math.abs(v)<1e-12?0:v).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d});
+function erf(x){ const s=Math.sign(x); x=Math.abs(x); const t=1/(1+0.3275911*x); const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x); return s*y; }
+const L={
+ expo:{pdf:x=>x<0?0:3*Math.exp(-3*x), cdf:x=>x<0?0:1-Math.exp(-3*x), inv:q=>-Math.log(1-q)/3, range:[0,2], mean:1/3, name:'exponentielle, λ = 3'},
+ unif:{pdf:x=>(x>=0&&x<=12)?1/12:0, cdf:x=>x<0?0:x>12?1:x/12, inv:q=>12*q, range:[-1,13], mean:6, name:'uniforme sur [0 ; 12]'},
+ normal:{pdf:x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI), cdf:x=>0.5*(1+erf(x/Math.SQRT2)), inv:q=>{let lo=-6,hi=6; for(let i=0;i<60;i++){const m=(lo+hi)/2; if(0.5*(1+erf(m/Math.SQRT2))<q) lo=m; else hi=m;} return (lo+hi)/2;}, range:[-4,4], mean:0, name:'normale N(0, 1)'},
+ tri:{pdf:x=>(x<0||x>2)?0:(x<=1?x:2-x), cdf:x=>x<0?0:x>2?1:(x<=1?x*x/2:1-(2-x)*(2-x)/2), inv:q=>q<=0.5?Math.sqrt(2*q):2-Math.sqrt(2*(1-q)), range:[-0.3,2.3], mean:1, name:'triangulaire sur [0 ; 2]'},
+ quad:{pdf:x=>(x<0||x>1)?0:3*x*x, cdf:x=>x<0?0:x>1?1:x*x*x, inv:q=>Math.cbrt(q), range:[-0.1,1.1], mean:0.75, name:'3x² sur [0 ; 1]'}
+};
+let key='expo';
+function bounds(){ const d=L[key]; const a=d.range[0]+(+$('a').value)*(d.range[1]-d.range[0]), b=d.range[0]+(+$('b').value)*(d.range[1]-d.range[0]); return [Math.min(a,b),Math.max(a,b)]; }
+function draw(){
+  const d=L[key], [a,b]=bounds(), q=+$('q').value; ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  const showcdf=$('showcdf').checked; const top={y0:30,h:showcdf?300:480}, bot={y0:370,h:160};
+  const xl=d.range; const X=x=>50+(x-xl[0])/(xl[1]-xl[0])*(W-70);
+  const pmax=Math.max(...Array.from({length:400},(_,i)=>d.pdf(xl[0]+i/399*(xl[1]-xl[0]))))*1.1;
+  const Y=y=>top.y0+top.h-y/pmax*(top.h-20);
+  // grid & axes
+  ctx.strokeStyle='#eeede9'; ctx.fillStyle='#8a8884'; ctx.font='11px system-ui';
+  const step=niceStep(xl[1]-xl[0]); for(let x=Math.ceil(xl[0]/step)*step;x<=xl[1]+1e-9;x+=step){ ctx.beginPath(); ctx.moveTo(X(x),top.y0); ctx.lineTo(X(x),top.y0+top.h); ctx.stroke(); ctx.fillText(fr(x,2), X(x)-6, top.y0+top.h+14); }
+  const ystep=niceStep(pmax); for(let y=0;y<=pmax;y+=ystep){ ctx.beginPath(); ctx.moveTo(50,Y(y)); ctx.lineTo(W-20,Y(y)); ctx.stroke(); ctx.fillText(fr(y,2), 8, Y(y)+4); }
+  ctx.strokeStyle='#9a9893'; ctx.beginPath(); ctx.moveTo(50,Y(0)); ctx.lineTo(W-20,Y(0)); ctx.stroke();
+  // area
+  ctx.fillStyle='rgba(42,120,214,.3)'; ctx.beginPath(); ctx.moveTo(X(a),Y(0)); for(let i=0;i<=200;i++){ const x=a+i/200*(b-a); ctx.lineTo(X(x),Y(d.pdf(x))); } ctx.lineTo(X(b),Y(0)); ctx.closePath(); ctx.fill();
+  // left area (cdf at quantile)
+  const xq=d.inv(q); ctx.fillStyle='rgba(235,104,52,.12)'; ctx.beginPath(); ctx.moveTo(X(xl[0]),Y(0)); for(let i=0;i<=200;i++){ const x=xl[0]+i/200*(xq-xl[0]); ctx.lineTo(X(x),Y(d.pdf(x))); } ctx.lineTo(X(xq),Y(0)); ctx.closePath(); ctx.fill();
+  // pdf curve
+  ctx.strokeStyle='#2a78d6'; ctx.lineWidth=2.4; ctx.beginPath(); let pen=false; for(let i=0;i<=600;i++){ const x=xl[0]+i/600*(xl[1]-xl[0]); const y=d.pdf(x); const jump = i>0 && Math.abs(y-d.pdf(xl[0]+(i-1)/600*(xl[1]-xl[0])))>pmax*0.3; if(jump) pen=false; pen?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y)); pen=true; } ctx.stroke();
+  // markers
+  ctx.strokeStyle='#eb6834'; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(X(xq),top.y0); ctx.lineTo(X(xq),Y(0)); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle='#eb6834'; ctx.font='12px system-ui'; ctx.fillText(`quantile d'ordre ${fr(q,2)} : x = ${fr(xq,3)}`, X(xq)+6, top.y0+14);
+  ctx.strokeStyle='#4a3aa7'; ctx.setLineDash([2,3]); ctx.beginPath(); ctx.moveTo(X(d.mean),top.y0+20); ctx.lineTo(X(d.mean),Y(0)); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle='#4a3aa7'; ctx.fillText(`moyenne ${fr(d.mean,3)}`, X(d.mean)+6, top.y0+32);
+  const prob=d.cdf(b)-d.cdf(a); ctx.fillStyle='#2a78d6'; ctx.font='bold 13px system-ui'; ctx.fillText(`P(${fr(a,2)} ≤ X ≤ ${fr(b,2)}) = aire bleue = ${fr(prob,4)}`, 60, top.y0+top.h-8);
+  ctx.fillStyle='#52514e'; ctx.font='12.5px system-ui'; ctx.fillText(`densité f : ${d.name}`, 60, top.y0-10);
+  if(showcdf){
+    const Yc=y=>bot.y0+bot.h-y*(bot.h-10);
+    ctx.fillStyle='#52514e'; ctx.fillText('fonction de répartition F(x) = P(X ≤ x) : l\'aire accumulée depuis la gauche', 60, bot.y0-8);
+    ctx.strokeStyle='#eeede9'; [0,0.25,0.5,0.75,1].forEach(v=>{ ctx.beginPath(); ctx.moveTo(50,Yc(v)); ctx.lineTo(W-20,Yc(v)); ctx.stroke(); ctx.fillStyle='#8a8884'; ctx.font='11px system-ui'; ctx.fillText(fr(v,2), 14, Yc(v)+4); });
+    ctx.strokeStyle='#eb6834'; ctx.lineWidth=2.2; ctx.beginPath(); for(let i=0;i<=600;i++){ const x=xl[0]+i/600*(xl[1]-xl[0]); i?ctx.lineTo(X(x),Yc(d.cdf(x))):ctx.moveTo(X(x),Yc(d.cdf(x))); } ctx.stroke();
+    // F(b)-F(a) bracket
+    ctx.strokeStyle='#2a78d6'; ctx.lineWidth=1.5; ctx.setLineDash([4,3]); ctx.beginPath(); ctx.moveTo(X(a),Yc(0)); ctx.lineTo(X(a),Yc(d.cdf(a))); ctx.lineTo(X(b),Yc(d.cdf(a))); ctx.moveTo(X(b),Yc(0)); ctx.lineTo(X(b),Yc(d.cdf(b))); ctx.stroke(); ctx.setLineDash([]);
+    ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(X(b),Yc(d.cdf(a))); ctx.lineTo(X(b),Yc(d.cdf(b))); ctx.stroke();
+    ctx.fillStyle='#2a78d6'; ctx.font='12px system-ui'; ctx.fillText(`F(b) − F(a) = ${fr(d.cdf(b),3)} − ${fr(d.cdf(a),3)} = ${fr(prob,4)}`, X(b)+8, Yc((d.cdf(a)+d.cdf(b))/2)+4);
+    ctx.strokeStyle='#eb6834'; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(X(xq),Yc(0)); ctx.lineTo(X(xq),Yc(q)); ctx.lineTo(50,Yc(q)); ctx.stroke(); ctx.setLineDash([]);
+  }
+  $('a-out').textContent=fr(a,3); $('b-out').textContent=fr(b,3); $('q-out').textContent=fr(q,2);
+  $('read').innerHTML=`P(a ≤ X ≤ b) = <b>${fr(prob,4)}</b><br>F(a) = ${fr(d.cdf(a),4)}, F(b) = ${fr(d.cdf(b),4)}<br>quantile d'ordre ${fr(q,2)} : <b>${fr(xq,4)}</b> (F y vaut ${fr(q,2)})<br>densité maximale : ${fr(pmax/1.1,3)} ${pmax/1.1>1?'<span class="hint">(plus que 1 : une densité n\'est pas une probabilité)</span>':''}<br>aire totale sous f : <b>1</b>`;
+}
+function niceStep(span){ const raw=span/8, p=Math.pow(10,Math.floor(Math.log10(raw))); const c=raw/p; return (c<1.5?1:c<3.5?2:c<7.5?5:10)*p; }
+$('law').onchange=e=>{key=e.target.value; draw();};
+['a','b','q'].forEach(id=>$(id).oninput=draw); $('showcdf').onchange=draw;
+$('median').onclick=()=>{$('q').value=0.5; draw();}; $('q90').onclick=()=>{$('q').value=0.9; draw();}; $('full').onclick=()=>{$('a').value=0; $('b').value=1; draw();};
+draw();
+})();
+</script>
+</body>
+</html>

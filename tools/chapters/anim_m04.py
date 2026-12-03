@@ -5,6 +5,9 @@
 
 Writes into chapitres/m04_bayes_beta/figures/:
 
+* ``bayes_frequences.gif`` : the thousand bearings of §1 drawn as a grid of dots : 20 worn (orange), 980 sound ; then
+  the alerts light up (18 among the worn, 49 among the sound) ; then everything without an alert fades : among the
+  67 alerts, 18 come from a worn bearing, P(usé | alerte) = 18/67 ≈ 0,27. Bayes' rule in natural frequencies.
 * ``beta_mise_a_jour.gif`` : the printer of the fiche. The belief on its failure rate θ starts at Beta(2, 8) and is
   updated print after print (a fixed sequence of 48 prints with 8 failures, drawn once with a seed): a failure adds 1
   to a, a success adds 1 to b. The curve narrows and settles near the observed rate; the ticks below the axis show
@@ -63,8 +66,54 @@ def updates() -> None:
             hold_first_ms=1500)
 
 
+def frequencies() -> None:
+    import matplotlib.patches as mpatches
+
+    cols, rows = 40, 25
+    worn = set(range(20))                                    # the first 20 dots (two rows' start) are worn
+    rng = np.random.default_rng(4)
+    alert_worn = set(rng.choice(sorted(worn), 18, replace=False))
+    sound = [i for i in range(1000) if i not in worn]
+    alert_sound = set(rng.choice(sound, 49, replace=False))
+    stages = ["all", "worn", "alerts", "only_alerts", "only_alerts", "ratio"]
+    titles = {"all": "1 000 roulements surveillés par un capteur",
+              "worn": "2 % sont usés : 20 roulements (en orange)",
+              "alerts": "Le capteur sonne pour 90 % des usés (18) et 5 % des sains (49) : les points pleins",
+              "only_alerts": "Une alerte arrive : on ne garde que les 67 roulements qui ont sonné",
+              "ratio": "Parmi ces 67 alertes, 18 viennent d'un roulement usé : P(usé | alerte) = 18/67 ≈ 0,27"}
+
+    def draw(fig, k):
+        stage = stages[k]
+        ax = fig.subplots()
+        ax.set_axis_off()
+        ax.set(xlim=(-1, cols), ylim=(-1, rows + 0.5), aspect="equal")
+        for i in range(1000):
+            x, y = i % cols, rows - 1 - i // cols
+            is_worn, alert = i in worn, (i in alert_worn or i in alert_sound)
+            if stage == "all":
+                fc, ec, alpha = "white", "0.5", 1
+            elif stage == "worn":
+                fc, ec, alpha = (C[1] if is_worn else "white"), (C[1] if is_worn else "0.6"), 1
+            else:
+                colour = C[1] if is_worn else C[0]
+                fc = colour if alert else "white"
+                ec = colour if (is_worn or alert) else "0.75"
+                alpha = 1 if (alert or stage == "alerts") else 0.12
+                if stage == "alerts" and not alert and not is_worn:
+                    ec = "0.75"
+            ax.add_patch(mpatches.Circle((x, y), 0.36, fc=fc, ec=ec, lw=1, alpha=alpha))
+        ax.set_title(titles[stage], fontsize=11)
+        if stage == "ratio":
+            ax.text(cols / 2, -0.9, "18 / (18 + 49) : les 49 fausses alertes des sains l'emportent, parce que les sains sont "
+                    "49 fois plus nombreux", ha="center", fontsize=10, color="0.3")
+        fig.tight_layout()
+
+    animate(OUT / "bayes_frequences.gif", (9.5, 6.2), draw, len(stages), duration_ms=2200, hold_last_ms=4000)
+
+
 def main() -> int:
     print("M04 animations →", OUT.relative_to(Path.cwd()) if OUT.is_relative_to(Path.cwd()) else OUT)
+    frequencies()
     updates()
     return 0
 

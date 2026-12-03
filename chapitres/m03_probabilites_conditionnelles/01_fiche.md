@@ -37,6 +37,8 @@
 
 Parcours essentiel : tout sauf M03.Q5, M03.Q7, M03.R3, M03.5, M03.6, M03.10, M03.11, M03.12, M03.13, M03.15, M03.16, M03.17, M03.E1, M03.20, M03.22, M03.24 à M03.28. Lis quand même les §5 et §8 en survol : workbookIA 3 emploie toutes ces mesures.
 
+🎞️ **Voir et manipuler.** Deux explorateurs interactifs : [`visuels/contingence.html`](../../visuels/contingence.html) et [`visuels/arbre_probas.html`](../../visuels/arbre_probas.html) (le tableau de la fiche, modifiable : effectifs, loi jointe, conditionnelles par ligne et par colonne, tableau attendu sous indépendance, paradoxe de Simpson; les probabilités totales lues sur un arbre à deux étages). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("contingence")`, `wbm.visuel("arbre_probas")`. La liste « À observer » du tableau se fait après le §4 (le point sur la matrice de confusion y renvoie).
+
 ## Guide de lecture de MML
 
 *Mathematics for Machine Learning* (MML) consacre son §6.3 aux règles de calcul des probabilités. Ce chapitre en lit la **première moitié** :
@@ -136,6 +138,8 @@ Avec $A$ = « premium » et $B$ = « mobile » : $P(A \mid B) = \frac{0{,}06}{0{
 En faisant varier la valeur de $Y$, on obtient toute la **loi conditionnelle** de $Y$ sachant $X = \text{mobile}$ : la ligne mobile divisée par son total, $(0{,}6 ;\ 0{,}3 ;\ 0{,}1)$. Sachant « ordinateur » : $(0{,}35 ;\ 0{,}4 ;\ 0{,}25)$. Chacune a une somme de 1 : c'est une loi.
 
 ![La loi de l'abonnement sachant l'appareil, et sans condition : chaque ligne est une loi](figures/conditionnement.png)
+
+🧭 **Image mentale.** Le tableau de contingence est **une** pièce de monnaie à trois faces : la même case (30 utilisateurs) vaut 30/500 (jointe), 30/300 (sachant la ligne) ou 30/80 (sachant la colonne). Conditionner, c'est choisir par quoi on divise, c'est-à-dire quel sous-ensemble devient tout l'univers. Devant une probabilité conditionnelle, demande toujours : « sachant quoi ? »
 
 ### La règle du produit
 
