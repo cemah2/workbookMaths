@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La gaussienne à deux dimensions : covariance, ellipses, conditionnement — workbookMaths · M25a</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>N(μ, Σ) en deux dimensions : l'ellipse, et ce qu'une observation en fait</h1>
+  <p class="lead">Les retards d'un bus à deux arrêts, (x₂, x₃), suivent une loi normale à deux dimensions. Règle la covariance et regarde les ellipses de niveau, les axes propres, les tirages ; observe x₂ et lis la loi conditionnelle de x₃ : décalée, et plus étroite.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/m25a_gaussienne/01_fiche.md">M25a §1, §3 et §4</a> (densité et Mahalanobis, ellipses de niveau, lois marginales et conditionnelles) · <a href="../chapitres/m12c_valeurs_propres/01_fiche.md">M12c §8</a> (matrice de covariance) · <a href="../chapitres/m09b_moindres_carres/01_fiche.md">M09b</a> (la droite des moyennes conditionnelles est une régression).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="560"></canvas></div>
+  <aside class="controls">
+    <p class="hint">Les retards du bus de la fiche, (x₂, x₃) ~ N(μ, Σ) avec μ = (3, 5) et Σ de lignes (2, 2) et (2, 4). Règle la covariance par les deux écarts-types et la corrélation ; conditionne sur une valeur de x₂.</p>
+    <div class="ctl"><label>σ₂ (écart-type de x₂) <output id="s1-out"></output></label><input type="range" id="s1" min="0.3" max="4" step="0.0001" value="1.41421356"></div>
+    <div class="ctl"><label>σ₃ (écart-type de x₃) <output id="s2-out"></output></label><input type="range" id="s2" min="0.3" max="4" step="0.05" value="2"></div>
+    <div class="ctl"><label>corrélation ρ <output id="rho-out"></output></label><input type="range" id="rho" min="-0.98" max="0.98" step="0.0001" value="0.70710678"></div>
+    <div class="ctl"><label>on observe x₂ = <output id="c-out"></output></label><input type="range" id="cval" min="-3" max="9" step="0.1" value="5"></div>
+    <div class="row"><button class="primary" id="fiche">la fiche : Σ = (2 2 ; 2 4), x₂ = 5</button><button id="indep">ρ = 0 (indépendance)</button><button id="strong">ρ = 0,95</button></div>
+    <div class="ctl" style="margin-top:8px"><label class="chk"><input type="checkbox" id="axes" checked> les axes propres de Σ (longueurs 2√λ)</label></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="pts" checked> 600 tirages</label></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Les ellipses de niveau ont pour axes les vecteurs propres de Σ et pour demi-axes c√λᵢ : tourne ρ, elles s'inclinent ; ρ = 0, elles sont alignées sur les axes et x₂, x₃ sont indépendantes (M25a §3). L'ellipse à 80 % contient 80 % des tirages : compte-les, le cadre le fait.</li>
+    <li>Conditionner sur x₂ = 5 (la fiche, §4) : la loi de x₃ sachant x₂ devient N(7 ; 2), décalée de la marginale N(5 ; 4) et plus étroite. La moyenne conditionnelle 5 + (Σ₂₃/Σ₂₂)(x₂ − 3) est une droite, la droite des moyennes conditionnelles : fais glisser x₂, elle la suit.</li>
+    <li>La variance conditionnelle Σ₃₃ − Σ₂₃²/Σ₂₂ ne dépend pas de la valeur observée : la coupe a la même largeur partout. Elle vaut Σ₃₃ (1 − ρ²) : avec ρ = 0,95, observer x₂ dit presque tout de x₃ ; avec ρ = 0, rien.</li>
+    <li>La marginale de x₃ (à droite, en pointillés) ne change pas quand on change ρ : la corrélation ne concerne que la forme jointe. Seule la conditionnelle bouge : c'est elle que l'observation resserre.</li>
+    <li>La droite des moyennes conditionnelles n'est pas le grand axe de l'ellipse : elle est moins pentue (le facteur ρ σ₃/σ₂ contre la direction propre). Deux droites différentes pour deux questions différentes : prédire x₃ à partir de x₂ (régression), ou décrire l'étalement du nuage (ACP, M12d).</li>
+    <li>Pousse ρ vers 0,98 : Σ devient presque singulière, l'ellipse s'aplatit en segment et la distance de Mahalanobis explose hors de l'axe (§1). Un déterminant minuscule, c'est une loi qui vit presque dans un sous-espace.</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=3)=>(Math.abs(v)<1e-9?0:v).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d});
+const MU=[3,5]; let rs=3; const rnd=()=>{ rs=(rs*1664525+1013904223)>>>0; return rs/4294967296; }; const gauss=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd());
+const EPS=[]; rs=3; for(let i=0;i<600;i++) EPS.push([gauss(),gauss()]);
+const PW=440, L1=50, TOP=30, PH=H-70; const xl=[-4,10], yl=[-3,13]; const X=x=>L1+(x-xl[0])/(xl[1]-xl[0])*PW, Y=y=>TOP+PH-(y-yl[0])/(yl[1]-yl[0])*PH;
+const RX=W-200, RW=180;
+function draw(){
+  const s1=+$('s1').value, s2=+$('s2').value, rho=+$('rho').value, c=+$('cval').value; $('s1-out').textContent=fr(s1,2); $('s2-out').textContent=fr(s2,2); $('rho-out').textContent=fr(rho,2); $('c-out').textContent=fr(c,1);
+  const S=[[s1*s1,rho*s1*s2],[rho*s1*s2,s2*s2]]; const det=S[0][0]*S[1][1]-S[0][1]*S[0][1];
+  // eigen
+  const tr=S[0][0]+S[1][1], disc=Math.sqrt(Math.max(0,tr*tr/4-det)); const l1=tr/2+disc, l2=tr/2-disc; const v1=Math.abs(S[0][1])>1e-9?[S[0][1],l1-S[0][0]]:(S[0][0]>=S[1][1]?[1,0]:[0,1]); const n1=Math.hypot(...v1); const u1=[v1[0]/n1,v1[1]/n1], u2=[-u1[1],u1[0]];
+  // Cholesky
+  const a=s1, b=rho*s2, d=s2*Math.sqrt(1-rho*rho);
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#eeede9'; ctx.fillStyle='#8a8884'; ctx.font='11px system-ui'; for(let x=xl[0];x<=xl[1];x+=2){ ctx.beginPath(); ctx.moveTo(X(x),TOP); ctx.lineTo(X(x),TOP+PH); ctx.stroke(); ctx.fillText(x,X(x)-3,TOP+PH+14); } for(let y=yl[0]+1;y<=yl[1];y+=2){ ctx.beginPath(); ctx.moveTo(L1,Y(y)); ctx.lineTo(L1+PW,Y(y)); ctx.stroke(); ctx.fillText(y,L1-22,Y(y)+4); }
+  ctx.fillStyle='#52514e'; ctx.font='12px system-ui'; ctx.fillText('x₂ (retard au 2ᵉ arrêt, min)', L1+PW-170, TOP+PH+30); ctx.save(); ctx.translate(14,TOP+PH/2); ctx.rotate(-Math.PI/2); ctx.fillText('x₃ (retard au 3ᵉ arrêt, min)',-80,0); ctx.restore();
+  // samples
+  let inside80=0; const c80=Math.sqrt(-2*Math.log(0.2));
+  const pts=EPS.map(([e1,e2])=>[MU[0]+a*e1, MU[1]+b*e1+d*e2]);
+  if($('pts').checked){ pts.forEach(p=>{ const dx=p[0]-MU[0], dy=p[1]-MU[1]; const m2=(S[1][1]*dx*dx-2*S[0][1]*dx*dy+S[0][0]*dy*dy)/det; if(m2<=c80*c80) inside80++; ctx.fillStyle=m2<=c80*c80?'rgba(42,120,214,.45)':'rgba(42,120,214,.2)'; ctx.beginPath(); ctx.arc(X(p[0]),Y(p[1]),2.5,0,7); ctx.fill(); }); }
+  // ellipses
+  [[c80,'#eb6834','80 %'],[Math.sqrt(-2*Math.log(0.02)),'#eda100','98 %']].forEach(([cc,col,lab])=>{ ctx.strokeStyle=col; ctx.lineWidth=2; ctx.beginPath(); for(let i=0;i<=120;i++){ const t=i/120*2*Math.PI; const e1=cc*Math.cos(t), e2=cc*Math.sin(t); const px=MU[0]+a*e1, py=MU[1]+b*e1+d*e2; i?ctx.lineTo(X(px),Y(py)):ctx.moveTo(X(px),Y(py)); } ctx.closePath(); ctx.stroke(); ctx.fillStyle=col; ctx.font='11px system-ui'; const px=MU[0]+a*cc, py=MU[1]+b*cc; ctx.fillText(lab, X(px)+4, Y(py)); });
+  if($('axes').checked){ [[u1,l1,'#0b0b0b'],[u2,l2,'#52514e']].forEach(([u,l,col])=>{ const len=2*Math.sqrt(Math.max(l,0)); ctx.strokeStyle=col; ctx.lineWidth=1.8; ctx.beginPath(); ctx.moveTo(X(MU[0]-len*u[0]),Y(MU[1]-len*u[1])); ctx.lineTo(X(MU[0]+len*u[0]),Y(MU[1]+len*u[1])); ctx.stroke(); }); }
+  // conditional line and cut
+  const beta=S[0][1]/S[0][0]; const mc=MU[1]+beta*(c-MU[0]); const vc=S[1][1]-S[0][1]*S[0][1]/S[0][0];
+  ctx.strokeStyle='#1baf7a'; ctx.setLineDash([6,4]); ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(X(xl[0]),Y(MU[1]+beta*(xl[0]-MU[0]))); ctx.lineTo(X(xl[1]),Y(MU[1]+beta*(xl[1]-MU[0]))); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='#1baf7a'; ctx.font='11px system-ui'; ctx.fillText('droite des moyennes conditionnelles', X(xl[0])+6, Y(MU[1]+beta*(xl[0]-MU[0]))-6);
+  ctx.strokeStyle='#4a3aa7'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(X(c),TOP); ctx.lineTo(X(c),TOP+PH); ctx.stroke(); ctx.fillStyle='#4a3aa7'; ctx.beginPath(); ctx.arc(X(c),Y(mc),5,0,7); ctx.fill(); ctx.font='12px system-ui'; ctx.fillText(`x₂ = ${fr(c,1)}`, X(c)+6, TOP+14);
+  ctx.fillStyle='#0b0b0b'; ctx.beginPath(); ctx.arc(X(MU[0]),Y(MU[1]),4,0,7); ctx.fill(); ctx.fillText('μ', X(MU[0])+6, Y(MU[1])+14);
+  // right panel : marginal and conditional of x3 (vertical orientation)
+  ctx.fillStyle='#52514e'; ctx.font='12px system-ui'; ctx.fillText('la loi de x₃', RX+10, TOP+14);
+  const dens=(y,m,v)=>Math.exp(-((y-m)**2)/(2*v))/Math.sqrt(2*Math.PI*v); const dmax=Math.max(dens(0,0,vc),dens(0,0,S[1][1]));
+  const curve=(m,v,col,dash)=>{ ctx.strokeStyle=col; ctx.setLineDash(dash||[]); ctx.lineWidth=2; ctx.beginPath(); for(let i=0;i<=160;i++){ const y=yl[0]+(yl[1]-yl[0])*i/160; const px=RX+10+dens(y,m,v)/dmax*(RW-20); i?ctx.lineTo(px,Y(y)):ctx.moveTo(px,Y(y)); } ctx.stroke(); ctx.setLineDash([]); };
+  curve(MU[1],S[1][1],'#9a9893',[5,4]); curve(mc,vc,'#4a3aa7');
+  ctx.strokeStyle='#d8d6d1'; ctx.beginPath(); ctx.moveTo(RX+10,TOP+20); ctx.lineTo(RX+10,TOP+PH); ctx.stroke();
+  ctx.fillStyle='#9a9893'; ctx.font='11px system-ui'; ctx.fillText(`- - marginale N(${fr(MU[1],0)} ; ${fr(S[1][1],2)})`, RX+10, TOP+PH+16); ctx.fillStyle='#4a3aa7'; ctx.fillText(`— sachant x₂ : N(${fr(mc,2)} ; ${fr(vc,2)})`, RX+10, TOP+PH+30);
+  $('read').innerHTML=`Σ = [ ${fr(S[0][0],2)} ; ${fr(S[0][1],2)} ]<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ ${fr(S[1][0],2)} ; ${fr(S[1][1],2)} ], det Σ = ${fr(det,3)}<br>valeurs propres ${fr(l1,3)} et ${fr(l2,3)}<br>E[x₃ | x₂ = ${fr(c,1)}] = 5 + ${fr(beta,3)} (x₂ − 3) = <b>${fr(mc,3)}</b><br>Var(x₃ | x₂) = Σ₃₃ − Σ₂₃²/Σ₂₂ = <b>${fr(vc,3)}</b> = Σ₃₃ (1 − ρ²)<br>${$('pts').checked?`tirages dans l'ellipse à 80 % : ${inside80}/600 = ${fr(inside80/6,1)} %`:''}`;
+}
+['s1','s2','rho','cval'].forEach(id=>$(id).oninput=draw); ['axes','pts'].forEach(id=>$(id).onchange=draw);
+$('fiche').onclick=()=>{ $('s1').value=Math.SQRT2; $('s2').value=2; $('rho').value=1/Math.SQRT2; $('cval').value=5; draw(); };
+$('indep').onclick=()=>{ $('rho').value=0; draw(); }; $('strong').onclick=()=>{ $('rho').value=0.95; draw(); };
+draw();
+})();
+</script>
+</body>
+</html>

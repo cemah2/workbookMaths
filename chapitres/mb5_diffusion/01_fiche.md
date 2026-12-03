@@ -41,6 +41,8 @@ Le chapitre a trois blocs. Les §1 à §3 décrivent des processus qui atténuen
 
 Parcours essentiel : tout sauf MB5.3, MB5.12, MB5.13, MB5.E1, MB5.19, MB5.22, MB5.24 et MB5.25 (les énoncés de Tweedie et de l'ELBO d'une chaîne en font partie ; leurs démonstrations, ∂ MB5.12 et ∂ MB5.13, non).
 
+🎞️ **Voir et manipuler.** Le §1 a une animation : 400 trajectoires de xₜ = 0,8 xₜ₋₁ + 0,6 εₜ depuis x₀ = 8, leur histogramme à chaque pas et la loi exacte, qui oublie le départ et se stabilise sur N(0 ; 1). Deux explorateurs interactifs : [`visuels/suites.html`](../../visuels/suites.html) et [`visuels/galerie_lois.html`](../../visuels/galerie_lois.html) (la même récurrence sans le bruit : u ↦ 0,8 u, la moyenne de la chaîne; la loi normale et ses deux réglages : ce qui bouge à chaque pas de la chaîne). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("suites")`, `wbm.visuel("galerie_lois")`. Reviens aux suites au §1 : la moyenne suit une récurrence affine, la variance une autre.
+
 ## Guide de lecture de MML
 
 MML §6.5 (*Gaussian Distribution*) a été lu en entier en M25a. MB5 n'en demande qu'une **relecture**, en deux fois.
@@ -136,6 +138,10 @@ Pour le voilier : $v_\infty = \frac{1}{0{,}51} \approx 1{,}96$, un écart-type d
 C'est une **chaîne de Markov à états continus** (*continuous-state Markov chain*) : demain ne dépend que d'aujourd'hui (M26 §1), sa loi stationnaire joue le rôle de $\boldsymbol{\pi}$ (M26 §2), et $\lvert a\rvert$ celui de $\lvert\lambda_2\rvert$, la vitesse de l'oubli ; la condition $\lvert a\rvert < 1$ est celle de M22 §3 en dimension 1 ($a^t \to 0$).
 
 ![À gauche, des trajectoires simulées de l'écart de cap (a = 0,7, b = 1) depuis 6° et depuis −4°, avec leur moyenne et une bande de deux écarts-types : elles oublient leur départ et se mêlent dans la bande stationnaire ±2 × 1,40°. Au milieu, la variance v_t depuis v₀ = 0 et depuis v₀ = 5, qui tend vers 1,96 de part et d'autre, et celle de la marche aléatoire (a = 1), qui croît en droite. À droite, la survie de la course étape par étape, entre ses deux bornes exponentielles](figures/recurrence.png)
+
+![Animation : 400 trajectoires de xₜ = 0,8 xₜ₋₁ + 0,6 εₜ depuis x₀ = 8, en points, avec la moyenne 8 · 0,8ᵗ et la bande à deux écarts-types ; à droite, l'histogramme de xₜ et la loi exacte N(8 · 0,8ᵗ ; 1 − 0,64ᵗ), qui glisse vers la loi stationnaire N(0 ; 1) en pointillés : au bout d'une quinzaine de pas, le départ est oublié](figures/recurrence_gaussienne.gif)
+
+🧭 **Image mentale.** Une récurrence linéaire gaussienne, c'est **un signal qui s'estompe sous un bruit qui s'accumule** : à chaque pas on garde une fraction a du passé et l'on ajoute un bruit neuf. La moyenne suit a^t vers 0, la variance monte vers b²/(1 − a²) : passé assez de pas, la loi ne se souvient plus de rien, et c'est exactement ce qu'un processus de diffusion fait d'une donnée (§3 : le rapport signal sur bruit descend pas à pas).
 
 💻 **Aujourd'hui en pratique** — `linear_gaussian_recursion` (🔨 MB5.16) propage les deux moments pas à pas, sans jamais former un produit de $t$ facteurs à part : c'est la récurrence $m_t$, $v_t$ ci-dessus. Un filtre de Kalman alterne ce pas de prédiction et le conditionnement de M25a §5 à chaque mesure ; les bibliothèques de séries temporelles estiment $a$ et $b$ sur des données (Shumway et Stoffer, ch. 3).
 

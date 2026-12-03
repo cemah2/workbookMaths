@@ -39,6 +39,8 @@ Le chapitre a deux moitiés. Les §1 à §4 traitent les jeux : le §2 s'appuie 
 
 Parcours essentiel : tout sauf M27.13, M27.14, M27.17, M27.E2, M27.21, M27.23, M27.24, M27.25, M27.27, M27.28 et M27.29.
 
+🎞️ **Voir et manipuler.** Deux explorateurs interactifs : [`visuels/distances_lois.html`](../../visuels/distances_lois.html) et [`visuels/entropie.html`](../../visuels/entropie.html) (deux lois sur huit valeurs à sculpter à la souris : KL dans les deux sens (et son +∞), Jensen-Shannon et son plafond ln 2, la variation totale, et W₁ comme l'aire entre les deux fonctions de répartition; la divergence KL de M06, dont tout le reste part). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("distances_lois")`, `wbm.visuel("entropie")`. La liste « À observer » des écarts entre lois se fait après le §8 ; son dernier point attend le §10.
+
 ## Guide de lecture de MML
 
 MML ne touche qu'un point de ce chapitre : l'inégalité minimax, qu'il emploie pour la dualité de Lagrange. Tu as lu son **§7.2** en M13b, en pensant aux contraintes ; relis-le **après le §1** de la fiche, en pensant aux jeux. Le §1 donne l'inégalité sur une matrice, avec des nombres ; le livre l'énonce pour une fonction quelconque de deux variables, en deux lignes de preuve qu'on suit mieux avec une matrice en tête, et en tire la dualité faible, que la fin du §1 relit comme un jeu.
@@ -409,6 +411,8 @@ $$W_1 = 0{,}5 + 0{,}1 + 0{,}2 + 0{,}4 = 1{,}2 ,$$
 le coût de $\boldsymbol{\Gamma}^\star$. Ce plan est le couplage des quantiles : pour $u \in\ ]0 ; 0{,}5]$, $F^{-1}(u) = 0$ et $G^{-1}(u) = 1$ ; pour $u \in\ ]0{,}5 ; 0{,}6]$, 2 et 1 ; pour $u \in\ ]0{,}6 ; 0{,}8]$, 2 et 4 ; pour $u \in\ ]0{,}8 ; 1]$, 3 et 4 : les masses 0,5, 0,1, 0,2 et 0,2 de $\boldsymbol{\Gamma}^\star$. Il est donc optimal pour tout $p$, et $W_2^2 = 1{,}6$. Ce plan se construit aussi par la **règle du coin nord-ouest** (*north-west corner rule*) : les points rangés dans l'ordre croissant, on remplit la matrice depuis la case en haut à gauche, en mettant chaque fois la plus grande masse possible, puis en descendant si la ligne est vide ou en allant à droite si la colonne est pleine.
 
 ![À gauche, les fonctions de répartition en escalier des tas (F) et des trous (G) sur [−0,5 ; 4,5], et l'aire entre elles, hachurée par tranches : 0,5 + 0,1 + 0,2 + 0,4 = 1,2 = W₁. À droite, les fonctions quantiles F⁻¹ et G⁻¹ sur ]0 ; 1], en escalier, et la même aire entre elles, par tranches de u de largeurs 0,5, 0,1, 0,2 et 0,2](figures/repartition_quantiles.png)
+
+🧭 **Image mentale.** Comparer deux lois, c'est choisir **ce que l'on accepte de ne pas voir** : la KL lit les rapports de probabilités case par case et devient infinie dès qu'une case est vide d'un côté ; Jensen-Shannon plafonne et ne distingue plus deux supports disjoints, proches ou lointains ; W₁ fait voyager la masse et sait de combien. Sur un axe, W₁ est l'aire entre les deux fonctions de répartition : déplacer une loi d'un cran déplace cette aire d'exactement un cran.
 
 ### Deux gaussiennes, une translation
 

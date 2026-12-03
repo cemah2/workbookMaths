@@ -43,6 +43,8 @@ Parcours essentiel : tout sauf MB8.9, MB8.18, MB8.20 et MB8.21 (l'énoncé de la
 
 Vocabulaire anglais de ce chapitre : *score function*, *support*, *log-likelihood*, *likelihood equation*, *Fisher information*, *score function estimator*, *likelihood ratio method*, *pathwise derivative*, *reparameterization*, *Monte Carlo estimator*, *control variate*, *variance reduction*, *baseline*, *optimal baseline*, *leave-one-out baseline*, *tabular softmax policy*, *logit*, *value function*, *action value*, *advantage*, *discounted state-visitation distribution*, *policy gradient theorem*, *finite differences*, *k-step return*, *bootstrapping*, *λ-return*, *temporal-difference (TD) error*, *importance sampling*, *target distribution*, *proposal distribution*, *importance weight*, *heavy tail*, *self-normalized importance sampling*, *consistent estimator*, *effective sample size*, *truncated importance weights*, *KL estimator*, *paired comparisons*, *Bradley-Terry model*, *strength*, *round-robin tournament*, *identifiability*, *strongly connected graph*, *MM algorithm (minorization-maximization)*, *Elo rating*, *expected score*, *K-factor*, *stochastic gradient*, *Gibbs variational principle*, *reference distribution*, *partition function*.
 
+🎞️ **Voir et manipuler.** Le §1 a une animation : des tirages de N(5 ; 2²) qui tombent un à un avec leur score (x − μ)/σ², la moyenne des scores qui va vers 0 et celle de leurs carrés vers l'information de Fisher 1/σ². Deux explorateurs interactifs : [`visuels/tcl.html`](../../visuels/tcl.html) et [`visuels/bandits.html`](../../visuels/bandits.html) (pourquoi la moyenne de n scores se resserre en 1/√n : la loi des grands nombres, sur des variables de moyenne nulle; le dilemme explorer / exploiter et le regret, le problème que le gradient de politique attaquera avec des actions continues). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("tcl")`, `wbm.visuel("bandits")`. Reviens au TCL après le §3 : réduire la variance, c'est resserrer cette cloche.
+
 ## Objectifs d'apprentissage
 
 À la fin du chapitre, tu sais :
@@ -124,6 +126,10 @@ Deux lectures : la **variance** de la pente de la log-vraisemblance, et sa **cou
 La binomiale compte les succès de 4 tirages de Bernoulli : $4 \times \frac{1}{0{,}8 \times 0{,}2} = 4 \times 6{,}25 = 25$. Une grande information veut dire une loi qui change vite avec $\theta$ : les observations en disent long sur lui.
 
 ![À gauche, la loi B(4 ; 0,8) de l'archère, avec le score de chaque issue (de −20 à 5) : pondérés par les probabilités, ils ont une somme nulle, et leurs carrés pondérés valent I(0,8) = 25. À droite, les log-vraisemblances θ ↦ ln p_θ(x) pour x = 2, 3 et 4, avec leurs tangentes en θ₀ = 0,8, de pentes −7,5, −1,25 et 5 ; leur moyenne sous θ₀ a une tangente horizontale en θ₀ et y épouse la parabole de courbure −25](figures/score_fisher.png)
+
+![Animation : la densité de N(5 ; 2²) et, en face, la droite du score s(x) = (x − 5)/4 ; des tirages tombent un à un, verts à droite de μ (score positif), jaunes à gauche (score négatif) ; à droite, la moyenne des scores se rapproche de 0 et la moyenne de leurs carrés de 0,25 = 1/σ², l'information de Fisher, pendant que n va de 1 à 400 en échelle log](figures/score_moyenne_nulle.gif)
+
+🧭 **Image mentale.** Le score dit **dans quel sens bouger le paramètre pour rendre ce tirage plus probable** : un tirage à droite de μ pousse μ vers la droite, un tirage à gauche le pousse à gauche, et sous la vraie loi les deux se compensent en moyenne : c'est l'espérance nulle. La variance de ces poussées, l'information de Fisher, dit combien un tirage renseigne sur le paramètre, et le gradient de politique (§2, §4) n'est qu'une moyenne de scores pondérés par des gains.
 
 ### La KL de deux lois voisines
 

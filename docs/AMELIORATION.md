@@ -99,14 +99,16 @@ C'est là que la fluidité compte le plus : le lecteur est le moins armé et les
 - **M21** : fait (glisser, lissage) ; explorateur *convolution 2D* (altitudes 12 × 12, noyau 3 × 3 éditable, presets, retournement, « same » / « valid », fenêtre au survol).
 - **M22** : GIF *puissances d'une matrice* (ρ = √2, 1, 0,87) ; explorateur *récurrence linéaire* (trace et déterminant, valeurs propres dans le plan complexe, triangle de stabilité, directions propres, départ au clic).
 
-### Tranche 7 · Parties VI et VII (M25a à MB8)
+### Tranche 7 · Parties VI et VII (M25a à MB8) — ✅ faite (session 80, suite)
 
-- **M25a** : explorateur *gaussienne 2D* (la matrice de covariance en curseurs, l'ellipse, le conditionnement sur x₁) ; GIF *échantillonner par Cholesky* (le disque de bruit blanc qui devient ellipse).
-- **M25b** : GIF *EM sur un mélange de deux gaussiennes* (les responsabilités puis les paramètres, alternés).
-- **M26** : fait (oubli) ; GIF *itération de Bellman* (les valeurs qui convergent sur le graphe de la boutique).
-- **M27** : explorateur *distances entre deux lois* (deux histogrammes à déformer, KL dans les deux sens, JS, Wasserstein en aire déplacée).
-- **M28** : fait (softmax) ; GIF *montée sur l'entrée* (une image qui se transforme pas à pas).
-- **MB2** : explorateur *PMI sur un petit corpus* ; **MB3** : GIF *rotation 2D des positions* (les horloges) et explorateur *attention* (une requête, des clés, les poids de la softmax) ; **MB4** : fait (rang faible) ; **MB5** : GIF *bruitage progressif d'une image et débruitage* ; **MB6** : explorateur *valeur de Shapley à trois joueurs* ; **MB8** : GIF *gradient de politique* (une loi sur deux actions qui se déplace).
+**Fait** : 7 animations (M25a échantillonner par Cholesky, le nuage rond qui devient ellipse ; M25b l'EM sur 80 températures, pas E et pas M alternés, ℓ qui monte ; M26 l'itération de Bellman sur la boutique, l'erreur sous 0,85ᵏ ; M28 la montée projetée du drone, quatre coins ; MB3 trois horloges de périodes 12, 6 et 4 ; MB5 une récurrence linéaire gaussienne qui oublie son départ ; MB8 le score d'espérance nulle et l'information de Fisher), 5 explorateurs (gaussienne 2D et conditionnement, quatre écarts entre deux lois, PMI d'une table jointe, Nadaraya-Watson, Shapley à trois joueurs), encadrés 🎞️ dans M25a, M25b, M27, MB2, MB5, MB6, MB8 (nouveaux) et M26, M28, MB3 (étendus), 🧭 dans les dix fiches. Reliquats et décisions (règle de partage) : pas d'explorateur « attention : une requête, des clés » (B3.1 et B3.2 sont des frontières) : Nadaraya-Watson, qui est dans la fiche, le porte ; pas de PMI sur un corpus par fenêtre (B2.6) : la PMI d'une table jointe ; pas de bruitage d'image (MB5 travaille en 1D) ; pas de loi sur deux actions qui se déplace (∂ B8.7) : le score d'une gaussienne ; MB4 reste servi par le GIF de rang faible de M12d.
+
+- **M25a** : explorateur *gaussienne 2D* (les retards du bus : σ₂, σ₃, ρ, ellipses, axes propres, la conditionnelle de x₃ sachant x₂, 600 tirages comptés) ; GIF *échantillonner par Cholesky*.
+- **M25b** : GIF *EM sur un mélange* (80 températures du modèle de la station, départ large, ℓ monotone).
+- **M26** : fait (oubli) ; GIF *itération de Bellman* (le graphe avec les valeurs courantes, les trois courbes, l'erreur en échelle log).
+- **M27** : explorateur *distances entre deux lois* (huit valeurs, barres à tirer, KL dans les deux sens, JS, TV, W₁ en aire entre les répartitions, ε pour les cases vides).
+- **M28** : fait (softmax) ; GIF *montée projetée* (le hangar, quatre départs, quatre coins).
+- **MB2** : explorateur *PMI d'une table* (la pompe, cinq vues, −∞ hachuré, lissage α) ; **MB3** : GIF *horloges* et explorateur *Nadaraya-Watson* (le vélo, h de 0,3 à 20) ; **MB5** : GIF *récurrence gaussienne* ; **MB6** : explorateur *Shapley à trois joueurs* (le concert, six ordres, jeux tout faits) ; **MB8** : GIF *score et information de Fisher*.
 
 ### Transversal, à toute tranche
 

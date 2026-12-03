@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La valeur de Shapley à trois joueurs : ordres d'arrivée et contributions marginales — workbookMaths · MB6</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>Shapley à trois joueurs : six ordres d'arrivée, une moyenne</h1>
+  <p class="lead">Un gain créé ensemble, le concert de la fiche. Dans chaque ordre d'arrivée, chaque joueur apporte sa contribution marginale ; la valeur de Shapley est la moyenne de ces contributions sur tous les ordres. Édite le jeu : additif, joueur nul, vote pondéré, et regarde ce que la moyenne en fait.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/mb6_shapley_equite/01_fiche.md">MB6 §1 et §2</a> (contributions marginales, ordres d'arrivée, poids des coalitions, les quatre axiomes) · <a href="../chapitres/r4_logique_ensembles/01_fiche.md">R4</a> (les sommes télescopiques) · <a href="../chapitres/r8_probabilites/01_fiche.md">R8</a> (compter les ordres : n!).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="560"></canvas></div>
+  <aside class="controls">
+    <p class="hint">Le concert de jazz de la fiche MB6 §1 : le pianiste P, le contrebassiste C et la batteuse B. v(S) est le nombre d'entrées vendues selon qui joue (20 sans musicien, 108 au complet). Édite les huit valeurs ; les six ordres d'arrivée, les contributions marginales et les valeurs de Shapley se recalculent.</p>
+    <div id="vgrid" class="ctl"></div>
+    <div class="row"><button class="primary" id="fiche">le concert de la fiche</button><button id="add">jeu additif (pas d'interaction)</button><button id="dummy">B ne change rien</button><button id="vote">vote pondéré [5 ; 3, 2, 2]</button></div>
+    <div class="ctl" style="margin-top:8px"><label>Surligner un ordre d'arrivée <span></span></label><select id="order"><option value="-1">aucun</option><option value="0">P, C, B</option><option value="1">P, B, C</option><option value="2">C, P, B</option><option value="3">C, B, P</option><option value="4">B, P, C</option><option value="5">B, C, P</option></select></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Dans chaque ordre d'arrivée, les trois contributions marginales se télescopent : leur somme vaut v(PCB) − v(∅) = 88 quel que soit l'ordre (MB6 §1). La valeur de Shapley de chacun est la moyenne de ses contributions sur les six ordres : elle partage donc exactement les 88 entrées (efficacité).</li>
+    <li>Le pianiste vaut φ_P = 46 entrées : lis ses six contributions, 30 quand il arrive premier, 45 ou 55 quand il arrive deuxième, 58 quand il arrive après C et B (qui ensemble ne faisaient que 50) : sa valeur dépend de ce que font les autres sans lui, et dépasse ce qu'il attire seul, 30.</li>
+    <li>Jeu additif : v(S) est la somme des apports individuels, chaque contribution marginale est la même dans tous les ordres, et φᵢ = v({i}) − v(∅). Shapley ne devient subtil que lorsqu'il y a des interactions, des complémentarités ou des redondances.</li>
+    <li>« B ne change rien » : toutes ses contributions marginales sont nulles, φ_B = 0 (le joueur nul, axiome 3). Mets deux joueurs dans des rôles identiques (mêmes valeurs quand on les échange) : ils reçoivent la même part (symétrie, axiome 2).</li>
+    <li>Le vote pondéré [5 ; 3, 2, 2] : v(S) = 1 si les poids de S atteignent 5. Le joueur de poids 3 est pivot dans quatre ordres sur six, chacun des deux autres dans un seul : indices de Shapley-Shubik 2/3, 1/6, 1/6, loin des poids 3/7, 2/7, 2/7. Le pouvoir n'est pas le poids.</li>
+    <li>Trois joueurs : six ordres, huit coalitions. À trente joueurs, 30! ≈ 2,65 × 10³² ordres (§1) : on tire des ordres au hasard, et la moyenne reste sans biais ; chaque ordre tiré se télescope encore exactement.</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=2)=>(Math.abs(v)<1e-9?0:v).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d});
+const NAMES=['P','C','B'], FULL=['pianiste P','contrebassiste C','batteuse B'], COLS=['#2a78d6','#eb6834','#1baf7a'];
+const KEYS=['','P','C','B','PC','PB','CB','PCB']; const FICHE={'' :20,P:50,C:30,B:35,PC:75,PB:90,CB:50,PCB:108}; let v=Object.assign({},FICHE);
+const ORDERS=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+const key=set=>NAMES.filter((_,i)=>set.includes(i)).join('');
+function contributions(){ return ORDERS.map(o=>{ const so=[]; return o.map(i=>{ const before=v[key(so)]; so.push(i); const after=v[key(so)]; return [i, after-before]; }); }); }
+function draw(){
+  const contr=contributions(); const phi=[0,0,0]; contr.forEach(row=>row.forEach(([i,c])=>phi[i]+=c/6)); const hl=+$('order').value;
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#0b0b0b'; ctx.font='bold 13px system-ui'; ctx.fillText('les six ordres d\'arrivée et les contributions marginales', 20, 24);
+  const L=20, TOP=40, RH=40;
+  ctx.font='11px system-ui'; ctx.fillStyle='#52514e'; ctx.fillText('ordre', L, TOP+2); ctx.fillText('1ᵉʳ arrivé', L+90, TOP+2); ctx.fillText('2ᵉ', L+220, TOP+2); ctx.fillText('3ᵉ', L+340, TOP+2); ctx.fillText('somme', L+475, TOP+2);
+  contr.forEach((row,r)=>{ const y=TOP+16+r*RH; if(r===hl){ ctx.fillStyle='rgba(237,161,0,.15)'; ctx.fillRect(L-6,y-4,540,RH-4); }
+    ctx.fillStyle='#0b0b0b'; ctx.font='12px system-ui'; ctx.fillText(ORDERS[r].map(i=>NAMES[i]).join(' → '), L, y+14);
+    let acc=v['']; row.forEach(([i,c],k)=>{ const x=L+90+k*125; ctx.fillStyle=COLS[i]; ctx.fillRect(x,y,110,26); ctx.fillStyle='#fff'; ctx.font='bold 12px system-ui'; ctx.fillText(`${NAMES[i]} : +${fr(c,0)}`, x+6, y+17); acc+=c; ctx.fillStyle='#52514e'; ctx.font='9px system-ui'; ctx.fillText(`v = ${fr(acc,0)}`, x+6, y+34); });
+    ctx.fillStyle='#0b0b0b'; ctx.font='12px system-ui'; ctx.fillText(fr(row.reduce((a,[,c])=>a+c,0),0), L+475, y+17); });
+  // Shapley bars
+  const BX=L, BY=TOP+16+6*RH+30; ctx.fillStyle='#0b0b0b'; ctx.font='bold 13px system-ui'; ctx.fillText(`valeurs de Shapley : la moyenne des six contributions de chacun (total ${fr(phi[0]+phi[1]+phi[2],2)} = v(PCB) − v(∅))`, BX, BY-8);
+  const total=v.PCB-v['']||1; let x=BX; phi.forEach((f,i)=>{ const w=Math.max(0,f)/Math.abs(total)*560; ctx.fillStyle=COLS[i]; ctx.fillRect(x,BY,w,30); ctx.fillStyle='#fff'; ctx.font='bold 12px system-ui'; if(w>60) ctx.fillText(`${NAMES[i]} : ${fr(f,2)}`, x+6, BY+20); x+=w; });
+  phi.forEach((f,i)=>{ ctx.fillStyle=COLS[i]; ctx.font='12px system-ui'; ctx.fillText(`φ_${NAMES[i]} = ${fr(f,3)} (${fr(100*f/total,1)} %) · seul : ${fr(v[NAMES[i]]-v[''],0)}`, BX, BY+54+i*18); });
+  // coalition weights
+  ctx.fillStyle='#52514e'; ctx.font='11px system-ui'; ctx.fillText('poids des coalitions (sans i) : taille 0 → 1/3, taille 1 → 1/6, taille 2 → 1/3 : φᵢ = Σ w(|S|) [v(S ∪ {i}) − v(S)]', BX, H-14);
+  const sym=(phi[0]===phi[1])||(phi[1]===phi[2])||(phi[0]===phi[2]);
+  $('read').innerHTML=`v(∅) = ${v['']}, v(PCB) = ${v.PCB} : ${fr(total,0)} à partager<br>φ = (<b>${phi.map(f=>fr(f,3)).join(' ; ')}</b>)<br>contributions de P selon l'ordre : ${contr.map(row=>row.find(([i])=>i===0)[1]).map(c=>fr(c,0)).join(', ')}<br><span class="hint">${sym?'deux joueurs ont la même valeur : symétrie ?':'efficacité : Σ φᵢ = v(PCB) − v(∅) exactement'}</span>`;
+}
+function buildV(){ const g=$('vgrid'); g.innerHTML='<label>v(S) pour les huit coalitions</label><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px">'+KEYS.map(k=>`<label class="hint" style="display:flex;flex-direction:column;gap:2px">${k||'∅'}<input type="number" step="1" value="${v[k]}" data-k="${k}" style="width:100%;padding:4px;border:1px solid #d8d6d1;border-radius:6px;font:inherit"></label>`).join('')+'</div>'; g.querySelectorAll('input').forEach(inp=>inp.oninput=e=>{ v[e.target.dataset.k]=+e.target.value||0; draw(); }); }
+$('fiche').onclick=()=>{ v=Object.assign({},FICHE); buildV(); draw(); };
+$('add').onclick=()=>{ v={'':20,P:50,C:30,B:35,PC:60,PB:65,CB:45,PCB:75}; buildV(); draw(); };
+$('dummy').onclick=()=>{ v={'':20,P:50,C:30,B:20,PC:75,PB:50,CB:30,PCB:75}; buildV(); draw(); };
+$('vote').onclick=()=>{ v={'':0,P:0,C:0,B:0,PC:1,PB:1,CB:0,PCB:1}; buildV(); draw(); };
+$('order').onchange=draw;
+buildV(); draw();
+})();
+</script>
+</body>
+</html>

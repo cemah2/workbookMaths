@@ -39,7 +39,7 @@ Le chapitre a deux moitiés. Les §1 à §4 (les rotations) se lisent dans l'ord
 
 Parcours essentiel : tout sauf MB3.9, MB3.12, MB3.18, MB3.21 et MB3.22 (l'énoncé de l'équivariance, au §6, en fait partie ; sa démonstration, ∂ MB3.9, non).
 
-🎞️ **Voir et manipuler.** Un explorateur interactif : [`visuels/softmax.html`](../../visuels/softmax.html) (la saturation d'une softmax quand les scores s'écartent, et le rôle d'une température, donc du 1/√d). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("softmax")`. Point 6 de sa liste « À observer », après le §7.
+🎞️ **Voir et manipuler.** Le §4 a une animation : trois horloges de périodes 12, 6 et 4 mois qui tournent chacune à sa vitesse, et l'encodage qui ne revient à lui-même qu'aux multiples de 12. Deux explorateurs interactifs : [`visuels/nadaraya_watson.html`](../../visuels/nadaraya_watson.html) (l'autonomie du vélo du §5 : une température demandée, les poids softmax de chaque essai, la courbe de prévision et la largeur de bande h, de l'escalier du plus proche voisin à la moyenne globale) et [`visuels/softmax.html`](../../visuels/softmax.html) (la saturation d'une softmax quand les scores s'écartent, et le rôle d'une température, donc du 1/√d). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("nadaraya_watson")`, `wbm.visuel("softmax")`. La liste « À observer » de Nadaraya-Watson se fait après le §5 ; point 6 de celle de la softmax, après le §7.
 
 ## Guide de lecture de MML
 
@@ -315,6 +315,10 @@ une fonction du seul écart ; et un décalage $\delta$ tourne chaque horloge de 
 **Exemple : une horloge à deux aiguilles.** Pour un instant $t$ compté en minutes, l'aiguille des minutes a la période 60 min et celle des heures 720 min (12 h) : $\omega_1 = \frac{2\pi}{60}$ et $\omega_2 = \frac{2\pi}{720}$ par minute. L'aiguille des minutes seule ne distingue pas 3 h 10 de 4 h 10. Avec les deux, le produit scalaire de deux encodages distants d'une heure vaut $\cos 2\pi + \cos\frac\pi6 = 1 + \frac{\sqrt3}{2} \approx 1{,}866$, contre 2 pour deux instants égaux ; il revient à 2 pour un écart de 12 h, le premier multiple commun des deux périodes : les deux aiguilles ne distinguent pas le matin du soir.
 
 ![À gauche, les douze mois sur le cercle unité : décembre et janvier à la distance 0,52, décembre et juin à la distance 2 ; le vecteur moyen des quatre mois de panne, de longueur ≈ 0,683, pointe vers décembre. À droite, le produit scalaire de deux encodages à deux aiguilles selon l'écart δ : une oscillation rapide autour de l'onde lente de l'aiguille des heures, de retour à 2 à 12 h](figures/horloges.png)
+
+![Animation : un compteur de mois t va de 0 à 36 ; trois horloges de périodes 12, 6 et 4 mois tournent, chacune de son angle 2πt/τ, et leurs (cos, sin) s'affichent ; en bas, la distance ‖E(t) − E(0)‖ de l'encodage à six coordonnées : elle ne revient à zéro qu'en t = 12, 24 et 36, quand toutes les aiguilles sont revenues ensemble](figures/horloges.gif)
+
+🧭 **Image mentale.** Encoder une variable cyclique, c'est **la lire sur un cadran** : la position de l'aiguille (cos, sin) met décembre tout près de janvier, et un décalage dans le temps est une rotation du cadran, la même quel que soit le mois de départ. Plusieurs cadrans de périodes différentes, c'est une montre à plusieurs aiguilles : l'ensemble ne se répète que lorsque toutes reviennent à la fois.
 
 ### La direction moyenne
 

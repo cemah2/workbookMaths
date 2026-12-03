@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quatre écarts entre deux lois : KL dans les deux sens, JS, variation totale, W₁ — workbookMaths · M27</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mesurer l'écart entre deux lois : KL, Jensen-Shannon, variation totale, Wasserstein</h1>
+  <p class="lead">Deux lois sur huit valeurs, que tu sculptes à la souris. La KL n'est pas symétrique et peut valoir +∞, Jensen-Shannon est bornée par ln 2 et aveugle aux supports disjoints, la variation totale compte la masse qui diffère, W₁ compte la masse fois la distance qu'il faut lui faire parcourir : l'aire entre les deux fonctions de répartition.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/m27_jeux_distances/01_fiche.md">M27 §6 à §8 et §10</a> (Jensen-Shannon, transport et Wasserstein, W₁ en dimension 1, mesurer une dérive) · <a href="../chapitres/m06_information/01_fiche.md">M06</a> (la divergence KL) · <a href="../chapitres/m02a_integrales_densites/01_fiche.md">M02a</a> (fonction de répartition et quantiles).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="560"></canvas></div>
+  <aside class="controls">
+    <p class="hint">Deux lois p et q sur huit valeurs (les relevés d'un capteur, en classes). Fais glisser les barres (p en haut, q en bas) ; les quatre mesures d'écart se recalculent, et le panneau du bas montre les fonctions de répartition dont l'aire entre elles est W₁.</p>
+    <div class="row"><button class="primary" data-p="same">p = q</button><button data-p="shift1">q décalée d'une case</button><button data-p="shift4">q décalée de quatre cases (tronquée)</button><button data-p="disjoint">supports disjoints</button><button data-p="wide">q plus étalée</button></div>
+    <div class="ctl" style="margin-top:8px"><label class="chk"><input type="checkbox" id="eps"> remplacer les cases vides par ε = 0,001 (puis renormaliser)</label></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Décale q d'une case, puis de quatre : KL, JS et la variation totale ne voient pas la différence quand les supports ne se recouvrent plus (JS plafonne à ln 2, M27 §6), alors que W₁ grandit avec la distance : elle sait de combien il faudrait déplacer la masse (§7, §8).</li>
+    <li>KL(p ‖ q) et KL(q ‖ p) ne sont pas égales : la première punit les cases où p a de la masse et q presque pas (le « trou » de q coûte ln(p/q), énorme). Une case vide dans q et pleine dans p : KL(p ‖ q) = +∞. Coche ε : elle redevient finie, mais énorme, et dépend de ε.</li>
+    <li>JS = ½ KL(p ‖ m) + ½ KL(q ‖ m) avec m la moyenne des deux : symétrique, toujours finie, bornée par ln 2 ≈ 0,693. Elle est à son plafond dès que les supports sont disjoints, que q soit à une case ou à cent : aveugle à la géométrie des valeurs.</li>
+    <li>W₁ en dimension 1, c'est l'aire entre les deux fonctions de répartition (§8), c'est-à-dire le coût du transport trié : la première unité de p va sur la première de q, et ainsi de suite. Déplace une barre de p vers la droite : l'aire bouge exactement de la masse déplacée fois la distance.</li>
+    <li>La variation totale TV = ½ Σ |pᵢ − qᵢ| est la plus grande différence de probabilité d'un même événement : elle vaut 1 pour des supports disjoints et ne distingue pas non plus les décalages. Sur des cases espacées de 1, TV ≤ W₁ ≤ 7 TV : la masse qui diffère doit parcourir au moins une case, au plus sept. Vérifie-le sur les presets.</li>
+    <li>Pour détecter une dérive (§10), le choix de la mesure est un choix de ce que l'on veut voir : un capteur qui dérive lentement se repère à W₁ ou à Kolmogorov-Smirnov ; un capteur qui tombe sur une valeur jamais vue fait exploser la KL. Aucune mesure ne les remplace toutes.</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=3)=>(v===Infinity?'+∞':(Math.abs(v)<1e-9?0:v).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d}));
+const K=8; let p=[0.05,0.15,0.3,0.25,0.15,0.07,0.03,0], q=[0.05,0.15,0.3,0.25,0.15,0.07,0.03,0];
+const PRESETS={ same:()=>q=p.slice(), shift1:()=>q=[0].concat(p.slice(0,7)), shift4:()=>q=[0,0,0,0].concat(p.slice(0,4)), disjoint:()=>{ p=[0.3,0.4,0.3,0,0,0,0,0]; q=[0,0,0,0,0,0.3,0.4,0.3]; }, wide:()=>{ p=[0,0.1,0.3,0.3,0.2,0.1,0,0]; q=[0.12,0.13,0.13,0.12,0.13,0.12,0.13,0.12]; } };
+const L=60, R=W-30, BW=(R-L)/K; const TOPP=40, HB=120, TOPQ=TOPP+HB+30, TOPC=TOPQ+HB+50, HC=130;
+const norm=v=>{ const s=v.reduce((a,b)=>a+b,0)||1; return v.map(x=>x/s); };
+function measures(pp,qq){ let klpq=0,klqp=0,js=0,tv=0; const m=pp.map((x,i)=>(x+qq[i])/2);
+  for(let i=0;i<K;i++){ if(pp[i]>0){ klpq+= qq[i]>0? pp[i]*Math.log(pp[i]/qq[i]) : Infinity; js+=0.5*pp[i]*Math.log(pp[i]/m[i]); } if(qq[i]>0){ klqp+= pp[i]>0? qq[i]*Math.log(qq[i]/pp[i]) : Infinity; js+=0.5*qq[i]*Math.log(qq[i]/m[i]); } tv+=0.5*Math.abs(pp[i]-qq[i]); }
+  let Fp=0,Fq=0,w1=0; for(let i=0;i<K-1;i++){ Fp+=pp[i]; Fq+=qq[i]; w1+=Math.abs(Fp-Fq); } return {klpq,klqp,js,tv,w1}; }
+function draw(){
+  let pp=norm(p), qq=norm(q); if($('eps').checked){ pp=norm(pp.map(x=>x>0?x:0.001)); qq=norm(qq.map(x=>x>0?x:0.001)); }
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  const bars=(v,top,col,name)=>{ ctx.fillStyle='#52514e'; ctx.font='12px system-ui'; ctx.fillText(name, 10, top-8); ctx.strokeStyle='#eeede9'; ctx.beginPath(); ctx.moveTo(L,top+HB); ctx.lineTo(R,top+HB); ctx.stroke(); v.forEach((x,i)=>{ const h=x/0.5*HB; ctx.fillStyle=col; ctx.fillRect(L+i*BW+6,top+HB-h,BW-12,h); ctx.fillStyle='#0b0b0b'; ctx.font='10px system-ui'; ctx.textAlign='center'; ctx.fillText(fr(x,2),L+i*BW+BW/2,top+HB-h-3); ctx.fillStyle='#8a8884'; ctx.fillText('v'+(i+1),L+i*BW+BW/2,top+HB+12); ctx.textAlign='left'; }); };
+  bars(pp,TOPP,'#2a78d6','p (fais glisser les barres)'); bars(qq,TOPQ,'#eb6834','q');
+  // cumulative panel
+  ctx.fillStyle='#52514e'; ctx.font='12px system-ui'; ctx.fillText('fonctions de répartition : l\'aire entre elles est W₁ (en nombre de cases)', 10, TOPC-8);
+  ctx.strokeStyle='#eeede9'; ctx.beginPath(); ctx.moveTo(L,TOPC+HC); ctx.lineTo(R,TOPC+HC); ctx.moveTo(L,TOPC); ctx.lineTo(R,TOPC); ctx.stroke();
+  let Fp=0,Fq=0; const Yc=f=>TOPC+HC-f*HC;
+  for(let i=0;i<K;i++){ const x0=L+i*BW, x1=L+(i+1)*BW; const np_=Fp+pp[i], nq=Fq+qq[i]; ctx.fillStyle='rgba(74,58,167,.18)'; ctx.fillRect(x0,Math.min(Yc(np_),Yc(nq)),x1-x0,Math.abs(Yc(np_)-Yc(nq))); Fp=np_; Fq=nq; }
+  const step=(v,col)=>{ let F=0; ctx.strokeStyle=col; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(L,Yc(0)); for(let i=0;i<K;i++){ F+=v[i]; ctx.lineTo(L+i*BW,Yc(F)); ctx.lineTo(L+(i+1)*BW,Yc(F)); } ctx.stroke(); };
+  step(pp,'#2a78d6'); step(qq,'#eb6834');
+  const m=measures(pp,qq);
+  $('read').innerHTML=`KL(p ‖ q) = <b>${fr(m.klpq,4)}</b> nat · KL(q ‖ p) = <b>${fr(m.klqp,4)}</b> nat<br>JS(p, q) = <b>${fr(m.js,4)}</b> nat (plafond ln 2 ≈ 0,693)<br>variation totale ½ Σ |pᵢ − qᵢ| = <b>${fr(m.tv,4)}</b><br>W₁(p, q) = Σ |F_p − F_q| = <b>${fr(m.w1,4)}</b> cases<br><span class="hint">supports : p sur ${pp.filter(x=>x>0).length} cases, q sur ${qq.filter(x=>x>0).length} cases</span>`;
+}
+let drag=null;
+function pos(e){ const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]; }
+cv.addEventListener('mousedown',e=>{ const [x,y]=pos(e); const i=Math.floor((x-L)/BW); if(i<0||i>=K) return; if(y>=TOPP-10&&y<=TOPP+HB+10) drag=['p',i]; else if(y>=TOPQ-10&&y<=TOPQ+HB+10) drag=['q',i]; if(drag) move(e); });
+function move(e){ const [x,y]=pos(e); const [which,i]=drag; const top=which==='p'?TOPP:TOPQ; const v=Math.max(0,Math.min(0.5,(top+HB-y)/HB*0.5)); (which==='p'?p:q)[i]=Math.round(v*100)/100; draw(); }
+window.addEventListener('mousemove',e=>{ if(drag) move(e); }); window.addEventListener('mouseup',()=>drag=null);
+document.querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>{ PRESETS[b.dataset.p](); draw(); });
+$('eps').onchange=draw;
+draw();
+})();
+</script>
+</body>
+</html>

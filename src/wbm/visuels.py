@@ -85,6 +85,16 @@ CATALOGUE: dict[str, tuple[str, tuple[str, ...], str]] = {
                        "une grille d'altitudes, un noyau à éditer (moyenne, gradients, laplacien, relief), le retournement, « same » et « valid »"),
     "recurrence_lineaire": ("Récurrence linéaire du plan : trace, déterminant, rayon spectral", ("M22", "M19", "M12c"),
                             "xₜ₊₁ = A xₜ pour une matrice réglée par (tr, det) : spirales, orbites, directions propres, le triangle de stabilité"),
+    "gaussienne_2d": ("La gaussienne à deux dimensions : covariance, ellipses, conditionnement", ("M25a", "M12c", "M09b"),
+                      "les retards du bus : σ₂, σ₃ et ρ, les ellipses à 80 % et 98 %, les axes propres, la loi de x₃ sachant x₂"),
+    "distances_lois": ("Quatre écarts entre deux lois : KL dans les deux sens, JS, variation totale, W₁", ("M27", "M06", "M02a"),
+                       "deux lois sur huit valeurs à sculpter, KL(p‖q) et KL(q‖p), JS et son plafond, TV, W₁ comme aire entre les répartitions"),
+    "pmi_table": ("La PMI d'une table jointe : signe, −∞, PPMI, lissage", ("MB2", "M03", "M06"),
+                  "la table de la pompe éditable, PMI, lift, PPMI, effectifs attendus, information mutuelle, lissage α d'une marge"),
+    "nadaraya_watson": ("Une moyenne pondérée par une softmax : Nadaraya-Watson et la largeur de bande", ("MB3", "M13a", "M28"),
+                        "les cinq essais du vélo, une température demandée, les poids softmax, la courbe de prévision selon h"),
+    "shapley": ("La valeur de Shapley à trois joueurs : ordres d'arrivée et contributions marginales", ("MB6", "R4", "R8"),
+                "le concert de la fiche, v(S) éditable, les six ordres, le télescopage, φ, jeu additif, joueur nul, vote pondéré"),
 }
 
 

@@ -48,6 +48,8 @@ Parcours essentiel : tout sauf MB2.9, MB2.E1, MB2.15, MB2.16, MB2.18 et MB2.19.
 
 Vocabulaire anglais de ce chapitre : *binary*, *hexadecimal*, *bit*, *byte*, *bit field*, *bit mask*, *shift*, *pointwise mutual information (PMI)*, *positive PMI (PPMI)*, *lift*, *association rule*, *normalized PMI*, *mutual information*, *smoothing*, *tempered distribution*, *truncated SVD*, *compact SVD*, *low-rank approximation*, *sparse matrix*, *dense matrix*, *centering*, *odds*, *log-odds*, *intercept*, *case-control study*, *subsampling*, *prior correction*, *cosine similarity*, *dot product*, *unit vector*, *nearest neighbor*, *analogy*, *parallelogram*, *query*, *orthogonal complement*, *allometry*, *condition factor*, *padding*, *mask*, *masked mean*, *pairwise comparisons*.
 
+🎞️ **Voir et manipuler.** Deux explorateurs interactifs : [`visuels/pmi_table.html`](../../visuels/pmi_table.html) et [`visuels/contingence.html`](../../visuels/contingence.html) (la table de la pompe du §2, éditable : PMI, lift, PPMI, effectifs attendus sous indépendance, information mutuelle, la case vide à −∞, la borne ln N d'un événement rare, et le lissage α d'une marge du §3; la même table lue comme en M03 : jointe, marginales, conditionnelles). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("pmi_table")`, `wbm.visuel("contingence")`. La liste « À observer » de la PMI se fait après le §3.
+
 ## Objectifs d'apprentissage
 
 À la fin du chapitre, tu sais :
@@ -170,6 +172,8 @@ En régime lent, une alerte arrive quatre fois moins souvent que par hasard ($2 
 Pour la pompe, les sept termes sont, en nats, $-0{,}028$ et $0{,}071$ (lent), $0{,}030$ et $-0{,}021$ (normal), $0{,}019$, $0{,}055$ et $-0{,}036$ (rapide) : $I(X ; Y) \approx 0{,}0906$ nat (0,090 avec les termes arrondis), soit $\approx 0{,}131$ bit. La case de l'arrêt a la plus grande PMI, mais elle ne pèse que $\frac{1}{98}$ dans la moyenne. `mutual_information(joint)` de M06 rend des **bits** par défaut ; en nats, c'est `mutual_information(joint, base=math.e)`.
 
 ![À gauche, la table des PMI de la pompe en carte de couleurs, avec la valeur de chaque case : en rouge les cases positives, dont 1,877 pour (rapide, arrêt) et 0,896 pour (rapide, alerte) ; en bleu les négatives, dont −1,386 pour (lent, alerte) ; en gris hachuré les deux cases vides, à −∞. À droite, chaque case non vide placée selon la plus grande de ses deux marges, en abscisse logarithmique, et sa PMI ; la courbe −ln p trace la borne : tous les points sont sous la courbe, sauf (rapide, arrêt), qui est sur la courbe, à 1,877 ; les trois cases de la colonne RAS restent sous 0,191, la borne d'une colonne fréquente](figures/pmi_borne.png)
+
+🧭 **Image mentale.** La PMI est **la surprise d'une rencontre** : on compare la fréquence de la case (x, y) à celle qu'auraient deux variables qui s'ignorent, et l'on prend le logarithme. Positive, les deux valeurs se cherchent ; négative, elles s'évitent ; −∞, elles ne se croisent jamais. Elle récompense les coïncidences rares (une case à 1 peut dominer la table), d'où la PPMI et le lissage des marges, qui tempèrent sans supprimer.
 
 ### La borne des événements rares
 

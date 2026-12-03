@@ -46,7 +46,7 @@ Parcours essentiel : tout sauf M26.3, M26.9, M26.10, M26.13, M26.E1, M26.20, M26
 
 Vocabulaire anglais de ce chapitre : *Markov chain*, *Markov property*, *transition matrix*, *stochastic matrix*, *substochastic matrix*, *transition graph*, *Chapman-Kolmogorov equations*, *stationary distribution*, *Perron-Frobenius theorem*, *irreducible*, *aperiodic*, *ergodic theorem*, *spectral gap*, *random surfer*, *damping factor*, *tower property*, *absorbing state*, *transient state*, *first-step analysis*, *fundamental matrix*, *discounted return*, *discount factor*, *value*, *Markov decision process (MDP)*, *policy*, *action value*, *Bellman equation*, *policy evaluation*, *Neumann series*, *discounted state-visitation distribution*, *terminal state*, *Bellman operator*, *contraction*, *Banach fixed-point theorem*, *synchronous update*, *in-place update*, *stopping criterion*, *optimal stopping*, *continuation value*, *threshold rule*, *Bellman optimality equation*, *value iteration*, *greedy policy*, *step size*, *Robbins-Monro conditions*, *stochastic approximation*, *temporal-difference (TD) error*, *Bellman residual*, *reward shaping*, *maximization bias*, *winner's curse*, *double estimator*.
 
-🎞️ **Voir et manipuler.** Le §2 a une animation : la loi de la boutique, depuis deux départs opposés, qui converge vers la loi stationnaire.
+🎞️ **Voir et manipuler.** Deux animations : la loi de la boutique, depuis deux départs opposés, qui converge vers la loi stationnaire (§2), et l'itération de Bellman V ← r + γ P V sur la même boutique, les trois valeurs qui montent vers V* et l'erreur qui fond comme 0,85ᵏ (§6).
 
 ## Objectifs d'apprentissage
 
@@ -420,6 +420,10 @@ Après trois pas synchrones, $\lVert\mathbf{V}_3 - \mathbf{V} _2\rVert _\infty \
 **Combien d'itérations pour un centime ?** Depuis $\mathbf{V}_0 = \mathbf{0}$, $\lVert\mathbf{V} _0 - \mathbf{V}\rVert _\infty = 33{,}48$ ; la borne a priori garantit $0{,}01$ dès que $0{,}85^k \times 33{,}48 \le 0{,}01$, soit $k \ge \frac{\ln(0{,}01/33{,}48)}{\ln 0{,}85} \approx 49{,}9$ (R6) : 50 itérations. Ici, la borne est presque atteinte : l'écart $\mathbf{V} - \mathbf{V}_k = \gamma^k\mathbf{P}^k\mathbf{V}$ garde une composante le long de $\mathbf{1}$, que $\gamma\mathbf{P}$ multiplie exactement par $\gamma$ ($\mathbf{P}\mathbf{1} = \mathbf{1}$), et il faut bien 50 itérations synchrones. En place, 27 balayages suffisent.
 
 ![À gauche, les trois valeurs de la boutique au fil des itérations, synchrones (traits pleins) et en place (pointillés), depuis 0, qui montent vers 23,46, 28,13 et 33,48. À droite, en échelle logarithmique, l'erreur en norme infinie : la synchrone suit presque la borne a priori 33,48 × 0,85ᵏ et passe sous 0,01 à la 50ᵉ itération ; l'itération en place décroît plus vite, d'un facteur proche de 0,73 par balayage, et passe sous 0,01 au 27ᵉ ; la borne a posteriori des itérations synchrones est tracée aussi](figures/iteres_bellman.png)
+
+![Animation : l'itération V ← r + γ P V sur la boutique, γ = 0,85, depuis V = 0 ; à gauche, le graphe avec la valeur courante de chaque état et sa récompense moyenne ; au milieu, les trois valeurs qui montent vers 23,46, 28,13 et 33,48 ; à droite, l'erreur ‖Vₖ − V*‖∞ en échelle logarithmique, sous la borne ‖V*‖∞ · 0,85ᵏ](figures/bellman_iteres.gif)
+
+🧭 **Image mentale.** L'opérateur de Bellman est **une contraction** : chaque application rapproche toute table de valeurs de la vraie d'un facteur au moins γ, comme une photocopie réduite à 85 % à chaque passage. D'où tout le reste : un seul point fixe, la convergence depuis n'importe quel départ, et une borne d'erreur que l'on connaît avant même de commencer (§6).
 
 ### Le théorème du point fixe de Banach
 

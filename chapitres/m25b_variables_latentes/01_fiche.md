@@ -37,6 +37,8 @@ Le §6 ne demande que le §1 et M25a ; les §7 et §8 s'appuient sur le §5, et 
 
 Parcours essentiel : tout sauf M25b.12, M25b.16, M25b.17, M25b.18, M25b.25, M25b.27, M25b.29 et M25b.30.
 
+🎞️ **Voir et manipuler.** Le §4 a une animation : l'algorithme EM sur 80 températures du modèle de la station, pas E (les responsabilités colorent les points) puis pas M (les deux composantes se déplacent), la log-vraisemblance qui ne descend jamais. Deux explorateurs interactifs : [`visuels/kmeans.html`](../../visuels/kmeans.html) et [`visuels/bayes_beta.html`](../../visuels/bayes_beta.html) (le cas limite du §4 : des responsabilités 0 ou 1, et des centres qui vont au barycentre; un posterior qui se met à jour : le pas E est un calcul de posterior, pour chaque point). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("kmeans")`, `wbm.visuel("bayes_beta")`. Reviens à k-means après le §4, pour voir ce que l'EM rend « doux ».
+
 ## Guide de lecture de MML
 
 Ici, chaque bloc du livre se lit **avant** la partie de la fiche qu'il prépare ; la fiche reprend tout et va plus loin là où il s'arrête.
@@ -211,6 +213,10 @@ Le même tableau $(a _{ik})$, de forme $(n, K)$, donne les deux.
 **Pourquoi le log est indispensable.** Une sonde défectueuse renvoie 250 °C. Les deux densités valent $e^{-7140}$ et $e^{-3389}$ à des facteurs près : en flottants, deux zéros, et le rapport donne $0/0$, `nan`. En log, $a_1 - a_2 \approx -3751$ : $r_2 = 1$ en flottants, et $\ln p(250) \approx a_2 \approx -3392$ est un nombre ordinaire.
 
 ![En haut, les deux composantes pondérées (1/4) N(11, 4) et (3/4) N(3, 9) et leur somme, la densité du mélange, sur un histogramme de 4 000 températures tirées par tirage ancestral, et la température 8 °C ; en bas, les responsabilités r₁(x) de la nuit couverte et r₂(x) de la nuit dégagée, qui se croisent deux fois : vers 8,3 °C (r₁(8) ≈ 0,394) et vers 26,5 °C, où la composante la plus large reprend le dessus](figures/melange_responsabilites.png)
+
+![Animation : 80 températures tirées du mélange, et deux composantes parties de N(9 ; 4²) et N(3 ; 4²) à poids égaux ; à chaque pas E, chaque température est colorée selon sa responsabilité r₁(x), du bleu (composante 1) à l'orange (composante 2) ; à chaque pas M, les poids, moyennes et variances se recalculent, pondérés par ces responsabilités ; à droite, la log-vraisemblance monte, marche après marche, sans jamais redescendre](figures/em_melange.gif)
+
+🧭 **Image mentale.** L'EM est **un va-et-vient entre deux questions faciles** : si je connaissais les paramètres, à qui appartiendrait chaque point (pas E, un posterior) ? si je savais à qui appartient chaque point, quels seraient les paramètres (pas M, des moyennes pondérées) ? Ni l'une ni l'autre n'est la vraie question, mais les alterner monte toujours la vraisemblance, et k-means est ce qu'il en reste quand les réponses du pas E sont tranchées à 0 ou 1.
 
 La figure montre un fait moins attendu : $r_1$ ne tend pas vers 1 aux grandes températures. Le logarithme de $r_1/r_2$ vaut $a_1 - a_2$, un polynôme du second degré en $x$ de coefficient dominant $-\frac18 + \frac{1}{18} < 0$ : très loin, d'un côté comme de l'autre, la composante la plus **large** explique le mieux une valeur extrême.
 

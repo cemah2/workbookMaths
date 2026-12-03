@@ -37,6 +37,8 @@ Le §8 (l'interpolation sphérique) ne demande que R9, M07, M12b et M22 : il peu
 
 Parcours essentiel : tout sauf M25a.Q6, M25a.R3, M25a.6, M25a.12, M25a.17, M25a.18, M25a.E1, M25a.23, M25a.26, M25a.29 et M25a.30.
 
+🎞️ **Voir et manipuler.** Le §2 a une animation : un nuage rond de bruit blanc que la transformation x = μ + L ε étire en nuage elliptique, les cercles à 80 % et 98 % devenant les ellipses de N(μ, Σ). Deux explorateurs interactifs : [`visuels/gaussienne_2d.html`](../../visuels/gaussienne_2d.html) et [`visuels/matrice_2x2.html`](../../visuels/matrice_2x2.html) (les retards du bus du §4 : σ₂, σ₃ et ρ en curseurs, les ellipses et les axes propres, et la loi de x₃ sachant x₂, décalée et plus étroite; ce que la matrice L fait au disque unité : la même géométrie, sans le hasard). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("gaussienne_2d")`, `wbm.visuel("matrice_2x2")`. La liste « À observer » de la gaussienne se fait après le §4.
+
 ## Guide de lecture de MML
 
 MML admet la plupart des formules de §6.5 ; la fiche les démontre ou dit d'où elles viennent. Lis chaque morceau **après** la partie de la fiche qui le prépare.
@@ -122,6 +124,10 @@ $$\Delta^2(\mathbf{x}_A) = \frac{10 \times 16 - 2 \times 4 \times 4 \times 2 + 1
 $\mathbf{x}_A$ est à la distance de Mahalanobis $1{,}054$, dans une direction où le récepteur se trompe beaucoup ; $\mathbf{x}_B$ à $1{,}581$, dans une direction où il se trompe peu. Les densités, $p(\mathbf{x}_A) = \frac{1}{24\pi}e^{-5/9} \approx 0{,}00761$ et $p(\mathbf{x}_B) = \frac{1}{24\pi}e^{-5/4} \approx 0{,}00380$, valent 57 % et 29 % du pic.
 
 ![À gauche, 1 500 erreurs tirées de N(μ, Σ) (μ = (2, −4), Σ de lignes (16, 4) et (4, 10)), les ellipses à 80 % et à 98 %, les axes propres q₁ et q₂ (flèches c₈₀√18 et c₈₀√8, c₈₀ étant le niveau de l'ellipse à 80 %), le cercle de rayon √20 autour de μ, et les points x_A (Δ² = 10/9) et x_B (Δ² = 5/2) ; à droite, les mêmes tirages blanchis par L⁻¹ : un nuage rond, des cercles de rayons 1,79 et 2,80, et les images de x_A et de x_B, de normes 1,054 et 1,581](figures/ellipses_cholesky.png)
+
+![Animation : 1 500 tirages de ε ~ N(0, I), un nuage rond avec ses cercles à 80 % et 98 %, emportés par x = tμ + Lₜ ε pendant que Lₜ va de I au facteur de Cholesky L de Σ ; le nuage s'étire et se décale, les cercles deviennent les ellipses de N(μ, Σ), et la covariance Lₜ Lₜᵀ écrite à côté finit à Σ = (16 4 ; 4 10)](figures/cholesky_echantillon.gif)
+
+🧭 **Image mentale.** Toute gaussienne est **une boule de bruit blanc déformée** : on tire des coordonnées indépendantes N(0, 1), on applique une matrice L, on décale de μ. Σ = LLᵀ n'est que la trace de cette déformation, et les ellipses de niveau sont les images des cercles. Échantillonner, blanchir (L⁻¹), conditionner : tout se lit sur cette image.
 
 ### La log-densité, par Cholesky
 

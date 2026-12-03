@@ -8,12 +8,16 @@ Writes into chapitres/m26_markov_bellman/figures/:
 * ``markov_oubli.gif`` : the shelf chain of §1 (0, 1 or 2 articles on Saturday evening; the matrix of the static figures): a
   start concentrated on one state, then the law μₙ = μ₀ Pⁿ after n steps, shown as three bars, converging to the
   stationary law π (dashed) whatever the start; the small graph on the right recalls the transitions.
+* ``bellman_iteres.gif`` : the value iteration V ← r + γ P V of §6 on the same shop, γ = 0,85, from V = 0 : the three
+  values climb towards 23,46, 28,13 and 33,48 ; on the right, the error ‖V_k − V*‖∞ in log scale, under the a priori
+  bound ‖V*‖∞ γᵏ ; the graph carries the current values.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import numpy as np
 
 from anim_kit import C, animate, chapter_dir, fr
@@ -82,9 +86,61 @@ def forgetting() -> None:
             hold_first_ms=1500)
 
 
+R = np.array([-5.0, 7.0, 9.0])
+GAMMA = 0.85
+
+
+def bellman() -> None:
+    v_star = np.linalg.solve(np.eye(3) - GAMMA * P, R)
+    n = 40
+    vs = [np.zeros(3)]
+    for _ in range(n):
+        vs.append(R + GAMMA * P @ vs[-1])
+    vs = np.array(vs)
+    errs = np.abs(vs - v_star).max(axis=1)
+    pos = {0: (0.0, 0.0), 1: (1.0, 0.0), 2: (0.5, 0.8)}
+
+    def draw(fig, k):
+        ax = fig.add_subplot(1, 3, 1)
+        for (a, b), p in np.ndenumerate(P):
+            if p == 0 or a == b:
+                continue
+            xa, ya = pos[a]
+            xb, yb = pos[b]
+            ax.annotate("", xy=(xb, yb), xytext=(xa, ya),
+                        arrowprops=dict(arrowstyle="-|>", color="#9a9893", lw=1 + 2 * p, shrinkA=22, shrinkB=22,
+                                        connectionstyle="arc3,rad=0.18"))
+        for s_, (x, y) in pos.items():
+            ax.add_patch(plt.Circle((x, y), 0.17, color=C[s_], alpha=0.9))
+            ax.text(x, y + 0.03, SHORT[s_], ha="center", va="center", color="white", fontsize=13, fontweight="bold")
+            ax.text(x, y - 0.06, f"V = {fr(vs[k][s_], 2)}", ha="center", va="center", color="white", fontsize=7.5)
+            ax.text(x + (0.3 if s_ == 2 else 0), y - (0.0 if s_ == 2 else 0.3), f"r = {fr(R[s_], 0)}", ha="left" if s_ == 2 else "center", fontsize=8.5, color="#52514e")
+        ax.set(xlim=(-0.4, 1.4), ylim=(-0.5, 1.15), aspect="equal")
+        ax.axis("off")
+        ax.set_title(f"Itération {k} : V ← r + γ P V, γ = 0,85", fontsize=10)
+        ax = fig.add_subplot(1, 3, 2)
+        for s_ in range(3):
+            ax.plot(range(k + 1), vs[: k + 1, s_], "-o", color=C[s_], ms=3, lw=1.5, label=f"V({s_})")
+            ax.axhline(v_star[s_], color=C[s_], ls=":", lw=1)
+        ax.set(xlim=(0, n), ylim=(0, 36), xlabel="itération k", title="Les trois valeurs montent vers V*")
+        ax.title.set_fontsize(10)
+        ax.legend(loc="lower right", fontsize=8)
+        ax = fig.add_subplot(1, 3, 3)
+        ax.plot(range(k + 1), errs[: k + 1], "-o", color="black", ms=3, lw=1.5, label="‖Vₖ − V*‖∞")
+        ax.plot(range(n + 1), np.abs(v_star).max() * GAMMA ** np.arange(n + 1), "--", color=C[1], lw=1.2,
+                label="borne ‖V*‖∞ · 0,85ᵏ")
+        ax.set(yscale="log", xlim=(0, n), ylim=(1e-3, 60), xlabel="itération k", title="L'erreur en échelle log :\ndivisée par au moins 1/γ à chaque pas")
+        ax.title.set_fontsize(10)
+        ax.legend(loc="upper right", fontsize=8)
+        fig.tight_layout()
+
+    animate(OUT / "bellman_iteres.gif", (10.2, 3.6), draw, n + 1, duration_ms=260, hold_last_ms=2800, hold_first_ms=1000)
+
+
 def main() -> int:
     print("M26 animations →", OUT.relative_to(Path.cwd()) if OUT.is_relative_to(Path.cwd()) else OUT)
     forgetting()
+    bellman()
     return 0
 
 

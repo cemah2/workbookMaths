@@ -43,6 +43,8 @@ Parcours essentiel : tout sauf MB6.5, MB6.8, MB6.E1, MB6.14, MB6.17, MB6.19, MB6
 
 Vocabulaire anglais de ce chapitre : *cooperative game*, *coalition*, *characteristic function*, *marginal contribution*, *Shapley value*, *weighted voting game*, *pivotal player*, *Shapley-Shubik index*, *cost-sharing game*, *airport game*, *allocation rule*, *efficiency*, *symmetry*, *null player*, *additivity*, *unanimity game*, *Harsanyi dividend*, *Möbius inversion*, *partial dependence*, *individual conditional expectation (ICE)*, *vector field*, *line integral*, *polygonal path*, *gradient theorem*, *path independence*, *mixed partial derivatives*, *reference point*, *Aumann-Shapley value*, *homogeneous function*, *bilinear interpolation*, *align corners*, *rank*, *tie*, *Spearman's rank correlation*, *independence*, *separation*, *sufficiency*, *base rate*, *chord*, *reweighing*, *difference of proportions*, *stratified bootstrap*, *cluster bootstrap*.
 
+🎞️ **Voir et manipuler.** Deux explorateurs interactifs : [`visuels/shapley.html`](../../visuels/shapley.html) et [`visuels/somme_sigma.html`](../../visuels/somme_sigma.html) (le concert de la fiche : les huit valeurs v(S) éditables, les six ordres d'arrivée et leurs contributions marginales, le télescopage, les valeurs de Shapley, et des jeux tout faits : additif, joueur nul, vote pondéré; une somme qui se télescope, terme après terme (R4) : ce qui garantit l'efficacité). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("shapley")`, `wbm.visuel("somme_sigma")`. La liste « À observer » de Shapley se fait après le §2.
+
 ## Objectifs d'apprentissage
 
 À la fin du chapitre, tu sais :
@@ -94,6 +96,8 @@ P apporte 30 au bar vide, 45 à C, 55 à B, 58 au duo CB : cela dépend de qui e
 Chaque colonne somme à 88 : dans un ordre, les contributions se **télescopent** en $v(N) - v(\varnothing)$ (R4 §5), et la moyenne garde cette somme.
 
 ![Les six ordres d'arrivée du trio, de 20 à 108 entrées en trois contributions (moyennes 46, 16 et 26) ; pour n = 5, chaque taille s de la coalition déjà arrivée porte 1/5 des ordres, partagé entre 1, 4, 6, 4 et 1 coalitions](figures/ordres_poids.png)
+
+🧭 **Image mentale.** La valeur de Shapley, c'est **faire entrer les joueurs dans tous les ordres possibles** et payer chacun ce qu'il ajoute au moment où il entre, puis prendre la moyenne. Dans chaque ordre les apports se télescopent jusqu'au gain total, donc la moyenne le partage exactement ; et un joueur qui n'ajoute jamais rien ne reçoit jamais rien. Toutes les explications « base + Σ φᵢ » d'un modèle (workbookIA B6) reposent sur ce même jeu, où les joueurs sont les features.
 
 ### Les poids des coalitions
 
