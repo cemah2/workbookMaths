@@ -152,3 +152,13 @@ def test_idea_diagrams_are_fresh_and_embedded():
         fiche = (path.parents[1] / "01_fiche.md").read_text(encoding="utf-8")
         assert f"](figures/{name}.svg)" in fiche, f"{name}: la fiche n'affiche pas le schéma"
         assert "<dc:date>" not in text, f"{name}: un SVG daté n'est pas reproductible"
+
+
+def test_tour_notebook_is_fresh():
+    import tour_notebook
+
+    assert tour_notebook.NOTEBOOK.exists(), "python tools/visuels/tour_notebook.py"
+    have = tour_notebook.sources(__import__("json").loads(tour_notebook.NOTEBOOK.read_text(encoding="utf-8")))
+    want = [(c["cell_type"], c["source"]) for c in tour_notebook.cells()]
+    assert have == want, "visuels/tour.ipynb périmé : python tools/visuels/tour_notebook.py"
+    assert sum(1 for kind, src in have if src.startswith("wbm.visuel(")) == len(CATALOGUE)

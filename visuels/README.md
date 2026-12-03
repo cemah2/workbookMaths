@@ -4,7 +4,7 @@
 
 ## Explorateurs interactifs
 
-Un fichier HTML autonome chacun (aucune connexion, aucune bibliothèque) : **double-clique** dessus, ou dans un notebook `wbm.visuel("nom")`. Chaque page finit par une liste « À observer » : fais-la crayon en main, c'est un exercice.
+Un fichier HTML autonome chacun (aucune connexion, aucune bibliothèque) : **double-clique** dessus, ou dans un notebook `wbm.visuel("nom")`. Sur Colab, le notebook [`tour.ipynb`](tour.ipynb) les ouvre tous, dans l'ordre du parcours. Chaque page finit par une liste « À observer » : fais-la crayon en main, c'est un exercice.
 
 | Visuel | Ce qu'on manipule | Chapitres |
 |---|---|---|

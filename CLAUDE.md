@@ -46,6 +46,7 @@ python tools/visuels/index.py               # régénère visuels/README.md (cat
 python tools/visuels/cartes_chapitre.py     # régénère la carte du chapitre de chaque fiche (figures/carte_chapitre.svg) ; --check
 python tools/visuels/glossaire.py           # régénère annexes/glossaire_visuel.md et ses 30 timbres SVG (annexes/glossaire/) ; --check
 python tools/visuels/schemas.py             # régénère les schémas d'idée des fiches (figures/schema_*.svg : R3, R4, M03, M09a, M12a) ; --check
+python tools/visuels/tour_notebook.py       # régénère visuels/tour.ipynb (une cellule wbm.visuel par explorateur, pour Colab) ; --check
 python tools/visuels/smoke.py [noms]        # après tout changement d'un explorateur : clique tout, bouge tout, rapporte les erreurs JS (playwright + Chrome)
 ```
 ```bash

@@ -260,6 +260,10 @@ La partie VI est complète : M25a à M28 et CP6. La partie VII (bonus : MB2 à M
 
 **À retenir pour R1 à R9** : ne reprendre aucun nombre ni aucune donnée du test de positionnement (sujet : `positionnement/01_sujet.md`) ; en R5, le 🔮 prévu sur une suite uₙ₊₁ = ½uₙ + 1 est proche de POS.10 (vₙ₊₁ = ½vₙ + 3) : changer ses nombres. Les messages génériques de `wbm` hérités de workbookIA parlent parfois ML ou Python (« indice (1,) », « arrondis avec round() », « vérifie-le avec SymPy ») : les adapter à la partie 0 si un chapitre en souffre.
 
+## Session 80, suite (2026-12-03) : le tour des visuels et le test de fumée ✅
+
+**Fait** : (1) `visuels/tour.ipynb`, généré par `tools/visuels/tour_notebook.py` depuis le catalogue : une cellule `wbm.visuel("<nom>")` par explorateur, groupées par partie dans l'ordre du parcours, avec la cellule de setup standard ; c'est le moyen d'ouvrir les explorateurs sur Colab ; « Run all » passe en 1 s ; fraîcheur vérifiée par `--check` et le test ; (2) `tools/visuels/smoke.py` : un Chrome headless actionne tous les contrôles de chaque page et rapporte les erreurs JavaScript ; les 39 pages passent (hors pytest : Colab n'a pas de navigateur).
+
 ## Session 80, suite (2026-12-03) : les reliquats ✅
 
 **Fait** : (1) explorateur `ordres_de_grandeur` (R1 : exposant et mantisse, notation scientifique, écriture décimale, préfixe SI, un objet par puissance de 10, la règle ordinaire où tout s'écrase) ; (2) explorateur `bootstrap` (M02c §7 : vingt temps de réponse, rééchantillons avec remise un à un, distribution bootstrap de la moyenne, de la médiane, du percentile 90 ou du maximum, erreur type comparée à s/√n, intervalle des percentiles ; sans mentionner la part des valeurs oubliées, ∂ 14.3 de workbookIA) ; (3) GIF `code_prefixe` (M06 §7, ajouté à `anim_m06.py`, `entropie_piece` régénéré à l'identique) ; (4) schéma d'idée *une machine dans une machine* (R3 §7, cinquième schéma de `schemas.py`) ; (5) Thompson (Beta(1 + gains, 1 + pertes), tirage Gamma de Marsaglia-Tsang en JS) dans l'explorateur des bandits ; encadrés 🎞️ de R1, M02c et M06 étendus, 🧭 dans R3 et M06.
