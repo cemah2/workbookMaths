@@ -10,6 +10,10 @@
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, papier) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mymath** | `arith.py` : `gcd`, `simplify_fraction`, `add_fractions`, `scientific_notation`, `successive_changes`, `weighted_mean` |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**
@@ -36,6 +40,8 @@ Parcours essentiel : tout sauf R1.Q8, R1.3, R1.6, R1.13, R1.16, R1.18, R1.23, R1
 **Vocabulaire anglais.** Les termes de ce chapitre, avec leur nom anglais (leur définition courte est dans `annexes/glossaire.md`) : arrondi, troncature (*rounding, truncation*) ; biais (d'un neurone) (*bias*) ; chiffres significatifs (*significant figures*) ; coefficient multiplicateur (*multiplier, growth factor*) ; entier naturel, entier relatif (*natural number, integer*) ; estimation de Fermi (*Fermi estimate*) ; exposant (*exponent*) ; fraction irréductible (*irreducible fraction, fraction in lowest terms*) ; moyenne (arithmétique) (*mean*) ; moyenne harmonique (*harmonic mean*) ; moyenne pondérée (*weighted mean, weighted average*) ; nombre décimal (*decimal number, terminating decimal*) ; nombre rationnel, irrationnel (*rational, irrational number*) ; numérateur, dénominateur (*numerator, denominator*) ; octet (*byte*) ; ordre de grandeur (*order of magnitude*) ; partie entière, plancher, plafond (*floor, ceiling*) ; PGCD, PPCM (*GCD (greatest common divisor), LCM (least common multiple)*) ; point de pourcentage (*percentage point*) ; puissance (*power*) ; racine carrée (*square root*) ; somme pondérée (*weighted sum*) ; taux d'évolution (*percentage change, relative change*).
 
 **Lire les exemples de code.** Comme en R0 : une ligne qui commence par `>>>` est ce que tu tapes, la ligne suivante ce que Python affiche. Tous ont été exécutés avec les versions du workbook.
+
+🎞️ **Voir et manipuler.** Le §1 a une animation : la droite numérique zoomée dix fois de suite autour de 1/3. Un explorateur interactif : [`visuels/echelle_log.html`](../../visuels/echelle_log.html) (une autre façon de graduer une droite, par facteurs 10 : utile dès le §6, les ordres de grandeur). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("echelle_log")`. Fais sa liste « À observer » après le §6 (les points sur les suites et les gradients attendent R5 et R6).
 
 ## Objectifs d'apprentissage
 
@@ -99,6 +105,10 @@ Pour dire qu'un nombre **appartient** à un ensemble, on écrit $\in$ : $-3 \in 
 Chaque réel est un point d'une droite graduée : 0 au milieu, les positifs à droite, les négatifs à gauche. **Plus un nombre est à droite, plus il est grand.**
 
 ![Quelques nombres placés sur la droite numérique](figures/droite_numerique.png)
+
+![Animation : la droite numérique, zoomée dix fois de suite autour de 1/3 : de −10 à 10, puis de 0 à 1, de 0,3 à 0,4 (0,33 est à gauche de 1/3), de 0,33 à 0,34, de 0,333 à 0,334 ; à chaque zoom, de nouvelles graduations apparaissent entre les anciennes](figures/zoom_droite.gif)
+
+🧭 **Image mentale.** La droite numérique est une règle sans fin dans les deux sens, et sans fin *en profondeur* : entre deux graduations, si fin soit le zoom, il y a toujours d'autres nombres. Un décimal fini (0,33 ; 0,333) n'est qu'une graduation ; 1/3 est un point qu'aucune graduation décimale n'atteint, ce que l'ordinateur paie en arrondis (R0 §2, M05a).
 
 Le piège est du côté des négatifs : $-7 < -2$, car $-7$ est plus à gauche (plus loin de 0, mais du mauvais côté). De même $-0{,}75 > -1$. Pour comparer deux négatifs, compare leurs distances à 0 : **le plus loin de 0 est le plus petit**.
 

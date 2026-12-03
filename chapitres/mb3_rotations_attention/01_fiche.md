@@ -12,6 +12,10 @@
 | **MML** | §3.9 (*Rotations*) : §3.9.1 avant le §2 de la fiche, §3.9.2 à §3.9.4 avant le §3 ; exercice 3.10 conseillé |
 | **Références** | E. A. Nadaraya et G. S. Watson (l'estimateur à noyau) ; W. Givens (les rotations d'un plan de coordonnées) ; K. V. Mardia et P. E. Jupp (la direction moyenne) ; M. Milakov et N. Gimelshein (la softmax en ligne) ; D. E. Knuth (combien de fois le maximum change) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

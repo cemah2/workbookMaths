@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="552" viewBox="0 0 1000 552" font-family="Helvetica, Arial, sans-serif" font-size="12.5">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9a9893"/></marker></defs>
+<rect width="1000" height="552" fill="#fcfcfb" rx="12"/>
+<text x="500.0" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#0b0b0b">Carte du chapitre M25a · Gaussienne multivariée, conditionnement et divergence KL</text>
+<text x="155.0" y="50" text-anchor="middle" font-size="12" fill="#52514e" font-weight="bold">CE QUE TU RÉUTILISES</text>
+<text x="500.0" y="50" text-anchor="middle" font-size="12" fill="#1baf7a" font-weight="bold">LES SECTIONS, DANS L'ORDRE</text>
+<text x="845.0" y="50" text-anchor="middle" font-size="12" fill="#52514e" font-weight="bold">OÙ ÇA RESSERVIRA</text>
+<rect x="340" y="64" width="320" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="350" y="82" fill="#0b0b0b">§1 · La densité de la loi normale</text>
+<text x="350" y="97" fill="#0b0b0b" font-size="11">multivariée : de N(0, I) à N(μ, Σ),…</text>
+<rect x="340" y="122" width="320" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="350" y="140" fill="#0b0b0b">§2 · Transformations affines, sommes et</text>
+<text x="350" y="155" fill="#0b0b0b" font-size="11">changement de variable : la loi de μ + Lε……</text>
+<line x1="500.0" y1="112" x2="500.0" y2="121" stroke="#1baf7a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="340" y="180" width="320" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="350" y="198" fill="#0b0b0b">§3 · Géométrie : ellipses de niveau, masse</text>
+<text x="350" y="213" fill="#0b0b0b" font-size="11">d&#x27;une ellipse et loi de la norme</text>
+<line x1="500.0" y1="170" x2="500.0" y2="179" stroke="#1baf7a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="340" y="238" width="320" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="350" y="256" fill="#0b0b0b">§4 · Matrices par blocs et complément de</text>
+<text x="350" y="271" fill="#0b0b0b" font-size="11">Schur : lois marginales, lois…</text>
+<line x1="500.0" y1="228" x2="500.0" y2="237" stroke="#1baf7a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="340" y="296" width="320" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="350" y="314" fill="#0b0b0b">§5 · Bayes avec des gaussiennes : produit de</text>
+<text x="350" y="329" fill="#0b0b0b" font-size="11">densités, modèle linéaire gaussien et…</text>
+<line x1="500.0" y1="286" x2="500.0" y2="295" stroke="#1baf7a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="340" y="354" width="320" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="350" y="372" fill="#0b0b0b">§6 · Estimer μ et Σ : le maximum de</text>
+<text x="350" y="387" fill="#0b0b0b" font-size="11">vraisemblance et le gradient de ln det</text>
+<line x1="500.0" y1="344" x2="500.0" y2="353" stroke="#1baf7a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="340" y="412" width="320" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="350" y="430" fill="#0b0b0b">§7 · La divergence KL continue : Jensen,</text>
+<text x="350" y="445" fill="#0b0b0b" font-size="11">positivité, additivité, et la KL entre deux…</text>
+<line x1="500.0" y1="402" x2="500.0" y2="411" stroke="#1baf7a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="340" y="470" width="320" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="350" y="488" fill="#0b0b0b">§8 · L&#x27;interpolation sphérique : rester sur</text>
+<text x="350" y="503" fill="#0b0b0b" font-size="11">la sphère, à vitesse angulaire constante</text>
+<line x1="500.0" y1="460" x2="500.0" y2="469" stroke="#1baf7a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="20" y="64" width="270" height="48" rx="8" fill="#dbe8fa" stroke="#2a78d6" stroke-width="1.4"/>
+<text x="30" y="82" fill="#0b0b0b" font-weight="bold">R9 · Géométrie du plan, vecteurs e…</text>
+<text x="30" y="97" fill="#0b0b0b" font-size="11">cosinus, sinus, radians</text>
+<line x1="290" y1="88" x2="338" y2="88" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="20" y="122" width="270" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="30" y="140" fill="#0b0b0b" font-weight="bold">M02a · Intégrales et densités</text>
+<text x="30" y="155" fill="#0b0b0b" font-size="11">intégration par parties, intégrales imp…</text>
+<line x1="290" y1="146" x2="338" y2="88" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="20" y="180" width="270" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="30" y="198" fill="#0b0b0b" font-weight="bold">M02b · Variables aléatoires et lois…</text>
+<text x="30" y="213" fill="#0b0b0b" font-size="11">loi normale, changement de variable en…</text>
+<line x1="290" y1="204" x2="338" y2="88" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="20" y="238" width="270" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="30" y="256" fill="#0b0b0b" font-weight="bold">M02c · Échantillons et estimation</text>
+<text x="30" y="271" fill="#0b0b0b" font-size="11">matrice de covariance empirique, estima…</text>
+<line x1="290" y1="262" x2="338" y2="88" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="20" y="296" width="270" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="30" y="314" fill="#0b0b0b" font-weight="bold">M04 · Bayes, vraisemblance et loi B…</text>
+<text x="30" y="329" fill="#0b0b0b" font-size="11">formule de Bayes : a priori, vraisembla…</text>
+<line x1="290" y1="320" x2="338" y2="88" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="20" y="354" width="270" height="48" rx="8" fill="#fbe3d8" stroke="#eb6834" stroke-width="1.4"/>
+<text x="30" y="372" fill="#0b0b0b" font-weight="bold">M05a · Dérivées, Taylor et calcul nu…</text>
+<text x="30" y="387" fill="#0b0b0b" font-size="11">convexité : une fonction convexe est au…</text>
+<line x1="290" y1="378" x2="338" y2="88" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="710" y="64" width="270" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="720" y="82" fill="#0b0b0b" font-weight="bold">M25b · Variables latentes et ELBO</text>
+<text x="720" y="97" fill="#0b0b0b" font-size="11">densité et log-densité de N(μ, Σ)</text>
+<line x1="662" y1="494" x2="710" y2="88" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="710" y="122" width="270" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="720" y="140" fill="#0b0b0b" font-weight="bold">M27 · Jeux et distances entre lois</text>
+<text x="720" y="155" fill="#0b0b0b" font-size="11">KL entre deux lois continues, KL infini…</text>
+<line x1="662" y1="494" x2="710" y2="146" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="710" y="180" width="270" height="48" rx="8" fill="#dbe8fa" stroke="#2a78d6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="720" y="198" fill="#0b0b0b" font-weight="bold">M28 · Matrice de Gram, montée sur l…</text>
+<text x="720" y="213" fill="#0b0b0b" font-size="11">formules de soustraction sin(γ − ψ) et…</text>
+<line x1="662" y1="494" x2="710" y2="204" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="710" y="238" width="270" height="48" rx="8" fill="#dbe8fa" stroke="#2a78d6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="720" y="256" fill="#0b0b0b" font-weight="bold">MB3 · Rotations, moyennes pondérées…</text>
+<text x="720" y="271" fill="#0b0b0b" font-size="11">formules de soustraction tirées de l&#x27;ex…</text>
+<line x1="662" y1="494" x2="710" y2="262" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="710" y="296" width="270" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="720" y="314" fill="#0b0b0b" font-weight="bold">MB5 · Les maths de la diffusion</text>
+<text x="720" y="329" fill="#0b0b0b" font-size="11">transformations affines et sommes de ga…</text>
+<line x1="662" y1="494" x2="710" y2="320" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="710" y="354" width="270" height="48" rx="8" fill="#e3dff3" stroke="#4a3aa7" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="720" y="372" fill="#0b0b0b" font-weight="bold">MB6 · Shapley, intégrales de chemin…</text>
+<text x="720" y="387" fill="#0b0b0b" font-size="11">loi conditionnelle d&#x27;un couple gaussien…</text>
+<line x1="662" y1="494" x2="710" y2="378" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<text x="984" y="544" text-anchor="end" font-size="10" fill="#9a9893">générée depuis le syllabus · tools/visuels/cartes_chapitre.py</text>
+</svg>

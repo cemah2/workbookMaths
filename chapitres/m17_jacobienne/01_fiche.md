@@ -11,6 +11,10 @@
 | **mymath** | `jacobian.py` : `numerical_jacobian`, `diagonal_jacobian`, `jacobian_vector_product` |
 | **MML** | §5.3 (*Gradients of Vector-Valued Functions*) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

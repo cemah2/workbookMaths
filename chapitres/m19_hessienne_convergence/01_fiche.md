@@ -11,6 +11,10 @@
 | **mymath** | `iterative.py` : `numerical_hessian`, `critical_step_size`, `richardson_iterates`, `linear_recurrence` |
 | **MML** | §5.7 (*Higher-Order Derivatives*), §5.8 (*Linearization and Multivariate Taylor Series*), §7.1 (*Optimization Using Gradient Descent*) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

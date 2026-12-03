@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La balance : résoudre une équation du premier degré — workbookMaths · R2</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>Une équation est une balance : la même chose des deux côtés</h1>
+  <p class="lead">Les deux plateaux pèsent pareil (c'est ce que dit le signe =). Les boîtes <b>x</b> pèsent un poids inconnu, les poids ⬤ pèsent 1. Pour trouver x, enlève ou ajoute <b>la même chose des deux côtés</b>, jusqu'à ce qu'il ne reste qu'une boîte d'un côté et des poids de l'autre.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/r2_calcul_litteral/01_fiche.md">R2 §4</a> (équations du premier degré, opérations permises) · <a href="../chapitres/r2_calcul_litteral/01_fiche.md">R2 §7</a> (deux inconnues : deux balances) · <a href="../chapitres/m09a_matrices/01_fiche.md">M09a</a> (le pivot de Gauss fait la même chose sur n équations).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="430"></canvas>
+    <div id="eq" style="font-size:1.35rem;text-align:center;margin:6px 0 2px;font-variant-numeric:tabular-nums"></div>
+    <div id="hist" class="hint" style="text-align:center;min-height:1.4em"></div>
+  </div>
+  <aside class="controls">
+    <div class="ctl"><label>Équation <span></span></label>
+      <select id="preset">
+        <option value="7,-4,3,10">7x − 4 = 3x + 10 (la fiche)</option>
+        <option value="2,5,0,11">2x + 5 = 11</option>
+        <option value="5,-2,2,7">5x − 2 = 2x + 7</option>
+        <option value="3,8,5,2">3x + 8 = 5x + 2</option>
+        <option value="4,-6,0,-14">4x − 6 = −14</option>
+        <option value="rnd">au hasard</option>
+      </select></div>
+    <p class="hint" style="margin:4px 0 8px">La balance est en équilibre : les deux plateaux pèsent pareil. Une boîte <b>x</b> pèse x (inconnu), un poids ⬤ pèse 1. Fais la <b>même</b> opération des deux côtés pour isoler x.</p>
+    <div class="row">
+      <button class="primary" data-op="sub1">− 1 des deux côtés</button>
+      <button class="primary" data-op="add1">+ 1 des deux côtés</button>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <button class="primary" data-op="subx">− x des deux côtés</button>
+      <button class="primary" data-op="addx">+ x des deux côtés</button>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <button class="primary" data-op="div">÷ par le nombre de x</button>
+      <button id="undo">↶ annuler</button>
+      <button id="reset">recommencer</button>
+    </div>
+    <div class="ctl" style="margin-top:10px"><label class="chk"><input type="checkbox" id="cheat"><span>autoriser une opération d'un <b>seul</b> côté (pour voir la balance pencher)</span></label></div>
+    <div class="row" id="cheatrow" style="display:none"><button data-op="sub1L">− 1 à gauche seulement</button><button data-op="sub1R">− 1 à droite seulement</button></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Avec 7x − 4 = 3x + 10 : retire 3 boîtes x des deux côtés, ajoute 4 poids des deux côtés, puis divise. Tu retrouves x = 7/2. Les opérations sont exactement celles de la fiche (§4), et la balance ne penche jamais.</li>
+    <li>Coche la case et retire un poids <b>d'un seul</b> côté : la balance penche, l'égalité est fausse, et tout ce qui suit est faux aussi. C'est la seule règle du jeu : <b>la même chose des deux côtés</b>.</li>
+    <li>Essaie de diviser alors qu'il reste des boîtes x des deux côtés : le bouton divise quand même les deux plateaux, mais il reste des x à droite. Mieux vaut d'abord rassembler les x d'un côté.</li>
+    <li>Quand le compte de poids devient négatif (des poids « en dette », dessinés en creux), l'équation reste vraie : la balance ne connaît que l'égalité, pas le signe.</li>
+    <li>3x + 8 = 5x + 2 : si tu retires 3x, il reste 8 = 2x + 2 : l'inconnue est à droite, et c'est très bien. Résoudre, ce n'est pas « mettre x à gauche », c'est isoler x quelque part.</li>
+    <li>« Au hasard » : fais-en cinq de suite en comptant tes opérations. Le minimum est trois (rassembler les x, rassembler les nombres, diviser).</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+let L={x:7,c:-4}, R={x:3,c:10}, hist=[], tilt=0, target=0;
+const fr=(v)=>Number.isInteger(v)?String(v).replace('-','−'):v.toLocaleString('fr-FR',{maximumFractionDigits:3});
+function side(s,withX=true){ const parts=[]; if(s.x) parts.push((s.x===1?'':s.x===-1?'−':fr(s.x))+'x'); if(s.c||!s.x) parts.push(fr(s.c)); let t=parts.join(' + ').replace('+ −','− '); return t; }
+function eqText(){ return side(L)+' = '+side(R); }
+function draw(){
+  tilt += (target-tilt)*0.25;
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  const cx=W/2, baseY=380, beamY=120, half=215;
+  ctx.strokeStyle='#52514e'; ctx.lineWidth=5; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(cx,baseY); ctx.lineTo(cx,beamY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx-60,baseY); ctx.lineTo(cx+60,baseY); ctx.stroke();
+  const a=tilt*0.12; const lx=cx-half*Math.cos(a), ly=beamY-half*Math.sin(a)*-1, rx=cx+half*Math.cos(a), ry=beamY+half*Math.sin(a)*-1;
+  // beam (left end goes down when tilt>0)
+  const Ly=beamY+Math.sin(a)*half, Ry=beamY-Math.sin(a)*half;
+  ctx.beginPath(); ctx.moveTo(cx-half*Math.cos(a),Ly); ctx.lineTo(cx+half*Math.cos(a),Ry); ctx.stroke();
+  ctx.fillStyle='#52514e'; ctx.beginPath(); ctx.arc(cx,beamY,8,0,7); ctx.fill();
+  pan(cx-half*Math.cos(a), Ly, L, '#2a78d6'); pan(cx+half*Math.cos(a), Ry, R, '#eb6834');
+  if(Math.abs(target)>0.01){ ctx.fillStyle='#e34948'; ctx.font='bold 15px system-ui'; ctx.textAlign='center'; ctx.fillText('⚠️ la balance penche : les deux membres ne sont plus égaux', cx, 30); ctx.textAlign='left'; }
+  $('eq').textContent=eqText();
+  if(Math.abs(tilt-target)>0.001) requestAnimationFrame(draw);
+}
+function pan(px,py,s,color){
+  const drop=70, w=250;
+  ctx.strokeStyle='#9a9893'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px-w/2,py+drop); ctx.moveTo(px,py); ctx.lineTo(px+w/2,py+drop); ctx.stroke();
+  ctx.fillStyle='#e4e3df'; ctx.fillRect(px-w/2-8,py+drop,w+16,8);
+  // boxes x
+  let bx=px-w/2+4, by=py+drop-4;
+  const nx=Math.abs(s.x), neg=s.x<0;
+  for(let i=0;i<nx;i++){ drawBox(bx+Math.floor(i/2)*40, by-30-(i%2)*32, color, neg); }
+  // weights
+  const nc=Math.abs(s.c), negc=s.c<0;
+  for(let i=0;i<nc;i++){ const x=px+w/2-12-(i%5)*22, y=by-12-Math.floor(i/5)*22; ctx.beginPath(); ctx.arc(x,y,9,0,7); ctx.fillStyle=negc?'#fff':'#52514e'; ctx.fill(); ctx.strokeStyle='#52514e'; ctx.lineWidth=negc?1.5:0; if(negc){ ctx.setLineDash([2,2]); ctx.stroke(); ctx.setLineDash([]); } }
+  ctx.fillStyle=color; ctx.font='13px system-ui'; ctx.textAlign='center'; ctx.fillText(side(s), px, py+drop+28); ctx.textAlign='left';
+}
+function drawBox(x,y,color,neg){ ctx.fillStyle=neg?'#fff':color; ctx.strokeStyle=color; ctx.lineWidth=2; if(neg) ctx.setLineDash([3,3]); ctx.fillRect(x,y,36,28); ctx.strokeRect(x,y,36,28); ctx.setLineDash([]); ctx.fillStyle=neg?color:'#fff'; ctx.font='bold 15px system-ui'; ctx.textAlign='center'; ctx.fillText(neg?'−x':'x', x+18, y+20); ctx.textAlign='left'; }
+function apply(op){
+  hist.push({L:{...L},R:{...R},t:target,txt:eqText()});
+  let label='';
+  if(op==='sub1'){L.c--;R.c--;label='− 1';} if(op==='add1'){L.c++;R.c++;label='+ 1';}
+  if(op==='subx'){L.x--;R.x--;label='− x';} if(op==='addx'){L.x++;R.x++;label='+ x';}
+  if(op==='div'){ const n=L.x||R.x; if(!n||Math.abs(n)===1){hist.pop(); return;} L={x:L.x/n,c:L.c/n}; R={x:R.x/n,c:R.c/n}; label='÷ '+fr(n); }
+  if(op==='sub1L'){L.c--; target-=1; label='− 1 à gauche seulement';} if(op==='sub1R'){R.c--; target+=1; label='− 1 à droite seulement';}
+  $('hist').textContent = (hist.length?hist[hist.length-1].txt+'  →  ('+label+')  →  ':'')+eqText();
+  readout(); draw();
+}
+function readout(){
+  const solved = (L.x===1&&R.x===0) || (R.x===1&&L.x===0);
+  const sol = (L.x!==R.x)? (R.c-L.c)/(L.x-R.x) : null;
+  let t=`opérations faites : <b>${hist.length}</b>`;
+  if(solved && target===0) t+=`<br><b style="color:#008300">x est isolé : x = ${fr(L.x===1?R.c:L.c)}</b><br><span class="hint">vérifie en remplaçant x dans l'équation de départ</span>`;
+  else if(L.x===R.x && L.c!==R.c) t+=`<br>plus de x : ${fr(L.c)} = ${fr(R.c)} est faux, <b>aucune solution</b>`;
+  else if(L.x===R.x && L.c===R.c) t+=`<br>plus de x : ${fr(L.c)} = ${fr(R.c)} est toujours vrai, <b>tous les réels</b> sont solutions`;
+  else if(target!==0) t+=`<br><b style="color:#e34948">égalité rompue</b> : les solutions ne sont plus celles de départ`;
+  else t+=`<br>il reste ${Math.abs(L.x)+Math.abs(R.x)} boîte(s) x et des poids à rassembler`;
+  $('read').innerHTML=t;
+}
+function load(v){ let a,b,c,d; if(v==='rnd'){ const s=Math.floor(Math.random()*9)-4||3; a=Math.floor(Math.random()*5)+2; c=Math.floor(Math.random()*a); b=Math.floor(Math.random()*13)-6; d=(a-c)*s+b; } else { [a,b,c,d]=v.split(',').map(Number); } L={x:a,c:b}; R={x:c,c:d}; hist=[]; target=0; tilt=0; $('hist').textContent=''; readout(); draw(); }
+document.querySelectorAll('button[data-op]').forEach(b=>b.onclick=()=>apply(b.dataset.op));
+$('undo').onclick=()=>{ const h=hist.pop(); if(!h) return; L=h.L; R=h.R; target=h.t; $('hist').textContent=''; readout(); draw(); };
+$('reset').onclick=()=>load($('preset').value);
+$('preset').onchange=e=>load(e.target.value);
+$('cheat').onchange=e=>{ $('cheatrow').style.display=e.target.checked?'':'none'; };
+load('7,-4,3,10');
+})();
+</script>
+</body>
+</html>

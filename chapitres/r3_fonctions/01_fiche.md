@@ -10,6 +10,10 @@
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, papier) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mymath** | `functions.py` : `polyval`, `affine_from_points`, `quadratic_roots`, `quadratic_vertex`, `compose` |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**
@@ -32,6 +36,8 @@ Si le test de positionnement t'a donné « tu peux sauter » pour R3, lis « L'e
 | §9 Polynômes (aperçu) | | R3.12 ✏️ | R3.17 🔨 |
 
 Parcours essentiel : tout sauf R3.Q6, R3.R3, R3.12, R3.13, R3.14, R3.17, R3.23, R3.24 et R3.26.
+
+🎞️ **Voir et manipuler.** Un explorateur interactif : [`visuels/transformer_courbe.html`](../../visuels/transformer_courbe.html) (une fonction de référence et g(x) = k·f(c(x − a)) + b : décaler, étirer, retourner, avec un point suivi). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("transformer_courbe")`. Fais sa liste « À observer » après le §5 (la forme canonique d'une parabole est exactement un décalage et un étirement de x²).
 
 ## Objectifs d'apprentissage
 

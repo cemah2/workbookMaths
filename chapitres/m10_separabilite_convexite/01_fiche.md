@@ -11,6 +11,10 @@
 | **mymath** | `convex.py` : `convex_hull_2d`, `is_linearly_separable`, `margin_of_separator` |
 | **MML** | §12.1 (voir le guide de lecture ci-dessous) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

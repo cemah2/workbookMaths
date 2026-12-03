@@ -11,6 +11,10 @@
 | **mymath** | `tensors.py` : `einsum_pair`, `moments_along_axes`, `horvitz_thompson_total` |
 | **MML** | — (le livre n'a pas de section sur les tableaux à plusieurs axes ni sur les sondages) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

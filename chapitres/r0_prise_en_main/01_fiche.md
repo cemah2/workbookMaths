@@ -10,6 +10,10 @@
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, papier) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mymath** | `_example.py` : la fonction `mean` (R0.9) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 R0 se fait **en même temps que le début du chapitre 0A de workbookIA**, qui t'apprend Python en profondeur. Ici, tu ne prends de Python que ce qui sert aux maths : calculer, taper une réponse, vérifier un calcul avec SymPy, écrire une formule, tracer une courbe, lancer des tests.

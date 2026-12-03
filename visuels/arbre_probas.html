@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbre pondéré : multiplier le long d'un chemin, additionner entre les chemins — workbookMaths · R8</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>Un arbre pondéré : deux épreuves à la suite</h1>
+  <p class="lead">Une première épreuve (A ou non A), puis une seconde (B ou non B) dont les probabilités dépendent de la première. Règle les trois curseurs : les quatre feuilles se recalculent, et P(B) se lit comme la somme de deux chemins.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/r8_probabilites/01_fiche.md">R8 §4 et §5</a> (arbres pondérés, premier contact avec le conditionnement, indépendance) · <a href="../chapitres/m03_probabilites_conditionnelles/01_fiche.md">M03</a> (probabilités conditionnelles, probabilités totales) · <a href="../chapitres/m04_bayes_beta/01_fiche.md">M04</a> (remonter l'arbre : la formule de Bayes).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="470"></canvas></div>
+  <aside class="controls">
+    <div class="ctl"><label>Situation <span></span></label>
+      <select id="preset">
+        <option value="0.3,0.4,0.1,Il pleut,Pas de pluie,Bus en retard,Bus à l'heure">pluie, puis retard du bus (la fiche)</option>
+        <option value="0.333,0.2,0.4,1er morceau préféré,1er pas préféré,2e préféré,2e pas préféré">playlist sans remise (2 préférés sur 6)</option>
+        <option value="0.333,0.333,0.333,1er morceau préféré,1er pas préféré,2e préféré,2e pas préféré">playlist avec remise</option>
+        <option value="0.01,0.95,0.05,Malade,Sain,Test positif,Test négatif">maladie rare, test à 95 %</option>
+        <option value="0.5,0.5,0.5,Pile,Face,Pile,Face">deux lancers d'une pièce</option>
+      </select></div>
+    <div class="ctl"><label>P(A), la 1ʳᵉ branche <output id="p-out"></output></label><input type="range" id="p" min="0.01" max="0.99" step="0.01" value="0.3"></div>
+    <div class="ctl"><label>P(B | A) : B sachant A <output id="q1-out"></output></label><input type="range" id="q1" min="0" max="1" step="0.01" value="0.4"></div>
+    <div class="ctl"><label>P(B | non A) : B sachant non A <output id="q2-out"></output></label><input type="range" id="q2" min="0" max="1" step="0.01" value="0.1"></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="hl" checked> surligner les chemins qui mènent à B</label></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="sim"> simuler 1 000 matins et compter</label></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Pluie puis bus : les quatre feuilles valent 0,12 ; 0,18 ; 0,07 ; 0,63, et leur somme fait 1. P(B) = 0,12 + 0,07 = 0,19 : on <b>multiplie le long d'un chemin, on additionne entre les chemins</b> (R8 §4, les trois règles).</li>
+    <li>Bouge P(B | A) seule : seules les deux feuilles du haut changent, et leur somme reste 0,3. Les branches issues d'un même nœud ont toujours une somme de 1 : chaque nœud redistribue ce qu'il reçoit.</li>
+    <li>Playlist sans remise : la seconde branche n'a pas les mêmes probabilités selon la première (1/5 ou 2/5) ; avec remise, elles sont égales (1/3 partout) : c'est l'<b>indépendance</b> (R8 §5). Deux lancers d'une pièce : pareil.</li>
+    <li>Maladie rare : P(positif) = 0,0095 + 0,0495 ≈ 0,059. Parmi les positifs, la part des malades n'est que 0,0095/0,059 ≈ 16 % : « remonter » l'arbre est la formule de Bayes, qui attend M04. Ici tu peux déjà lire les deux nombres qu'elle divise.</li>
+    <li>Coche « simuler » : 1 000 matins tirés au hasard, comptés dans chaque feuille. Les fréquences sont proches des produits, pas égales : la loi des grands nombres (R8 §8).</li>
+    <li>Pousse P(A) vers 0,99 et P(B | non A) vers 1 : la feuille « non A et B » reste minuscule, même avec une seconde branche certaine. Une branche rare le reste, quoi qu'il arrive ensuite.</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=4)=>v.toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d});
+let names=["Il pleut","Pas de pluie","Bus en retard","Bus à l'heure"]; let rs=4242; const rnd=()=>{ rs=(rs*1664525+1013904223)>>>0; return rs/4294967296; };
+function draw(){
+  const p=+$('p').value, q1=+$('q1').value, q2=+$('q2').value;
+  $('p-out').textContent=fr(p,2); $('q1-out').textContent=fr(q1,2); $('q2-out').textContent=fr(q2,2);
+  const leaves=[p*q1, p*(1-q1), (1-p)*q2, (1-p)*(1-q2)];
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  const root=[40,H/2], n1=[220,110], n2=[220,H-110], ly=[50,170,290,410], lx=400;
+  const hl=$('hl').checked;
+  function edge(a,b,prob,label,strong){ ctx.strokeStyle=strong?'#eb6834':'#52514e'; ctx.lineWidth=strong?3.5:1.5; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); const mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2; ctx.fillStyle='#fff'; ctx.fillRect(mx-24,my-11,48,20); ctx.fillStyle=strong?'#eb6834':'#0b0b0b'; ctx.font='bold 12.5px system-ui'; ctx.textAlign='center'; ctx.fillText(fr(prob,3), mx, my+4); ctx.textAlign='left'; }
+  function node(pt,label){ ctx.fillStyle='#fff'; ctx.strokeStyle='#52514e'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(pt[0],pt[1],7,0,7); ctx.fill(); ctx.stroke(); if(label){ ctx.fillStyle='#0b0b0b'; ctx.font='12.5px system-ui'; ctx.fillText(label, pt[0]-ctx.measureText(label).width/2, pt[1]-14); } }
+  edge(root,n1,p,'',false); edge(root,n2,1-p,'',false);
+  edge(n1,[lx,ly[0]],q1,'',hl); edge(n1,[lx,ly[1]],1-q1,'',false); edge(n2,[lx,ly[2]],q2,'',hl); edge(n2,[lx,ly[3]],1-q2,'',false);
+  node(root,'départ'); node(n1,names[0]); node(n2,names[1]);
+  const leafNames=[`${names[0]} et ${names[2]}`, `${names[0]} et ${names[3]}`, `${names[1]} et ${names[2]}`, `${names[1]} et ${names[3]}`];
+  const forms=[`${fr(p,2)} × ${fr(q1,2)}`, `${fr(p,2)} × ${fr(1-q1,2)}`, `${fr(1-p,2)} × ${fr(q2,2)}`, `${fr(1-p,2)} × ${fr(1-q2,2)}`];
+  let counts=null; if($('sim').checked){ rs=4242; counts=[0,0,0,0]; for(let i=0;i<1000;i++){ const a=rnd()<p; const b=rnd()<(a?q1:q2); counts[(a?0:2)+(b?0:1)]++; } }
+  leaves.forEach((v,i)=>{ const strong=hl&&(i===0||i===2); ctx.fillStyle=strong?'#eb6834':'#0b0b0b'; ctx.font=strong?'bold 13px system-ui':'13px system-ui'; ctx.fillText(leafNames[i], lx+14, ly[i]-4); ctx.font='12.5px system-ui'; ctx.fillText(`${forms[i]} = ${fr(v,4)}`, lx+14, ly[i]+13); if(counts){ ctx.fillStyle='#1baf7a'; ctx.font='12px system-ui'; ctx.fillText(`simulation : ${counts[i]} / 1 000 = ${fr(counts[i]/1000,3)}`, lx+14, ly[i]+29); } ctx.fillStyle='#fff'; ctx.strokeStyle='#52514e'; ctx.beginPath(); ctx.arc(lx,ly[i],6,0,7); ctx.fill(); ctx.stroke(); });
+  ctx.fillStyle='#52514e'; ctx.font='11.5px system-ui'; ctx.fillText('règle 1 : à chaque nœud, les branches font 1 · règle 2 : un chemin = le produit · règle 3 : un événement = la somme de ses chemins', 16, H-10);
+  const pb=leaves[0]+leaves[2];
+  $('read').innerHTML=`somme des quatre feuilles : <b>${fr(leaves.reduce((a,b)=>a+b,0),4)}</b> (toujours 1)<br>P(B) = P(A) P(B | A) + P(non A) P(B | non A)<br>= ${fr(leaves[0],4)} + ${fr(leaves[2],4)} = <b>${fr(pb,4)}</b><br>P(A et B) = <b>${fr(leaves[0],4)}</b> (un seul chemin)<br><span class="hint">part de A parmi les cas où B arrive : ${fr(leaves[0],4)} / ${fr(pb,4)} = ${pb>0?fr(leaves[0]/pb,3):'—'} (ce sera P(A | B), M03 et M04)</span>` + (counts?`<br>simulation : B dans ${counts[0]+counts[2]} matins sur 1 000 = <b>${fr((counts[0]+counts[2])/1000,3)}</b>`:'');
+}
+$('preset').onchange=e=>{ const v=e.target.value.split(','); $('p').value=v[0]; $('q1').value=v[1]; $('q2').value=v[2]; names=v.slice(3); draw(); };
+['p','q1','q2'].forEach(id=>$(id).oninput=draw); ['hl','sim'].forEach(id=>$(id).onchange=draw);
+draw();
+})();
+</script>
+</body>
+</html>

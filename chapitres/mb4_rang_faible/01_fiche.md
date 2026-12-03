@@ -12,6 +12,10 @@
 | **MML** | §4.6 (*Matrix Approximation*), lu en M12d : à relire avant le §2 |
 | **Références** | G. Strang et C. Moler (§1) ; M. Rudelson et R. Vershynin, M. Gavish et D. L. Donoho (§2) ; K. Spärck Jones, S. E. Robertson, W. B. Croft et D. J. Harper (§3) ; S. Robertson et H. Zaragoza (§3, §4) ; L. Michaelis et M. L. Menten (§4) ; J.-C. de Borda, G. V. Cormack et coll. (§5) ; E. M. Voorhees (§6) ; C. D. Manning, P. Raghavan et H. Schütze, ch. 6, 8 et 11 |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

@@ -11,6 +11,10 @@
 | **mymath** | `recurrence.py` : `linear_system_states`, `operator_norm`, `product_norms` |
 | **MML** | §4.2 (*Eigenvalues and Eigenvectors*), relu ; sa figure 4.4 |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

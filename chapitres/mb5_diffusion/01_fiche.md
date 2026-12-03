@@ -12,6 +12,10 @@
 | **MML** | §6.5 (*Gaussian Distribution*), lu en M25a, en relecture : §6.5.1 et §6.5.3 avant les §1 et §2, §6.5.2 avant le §7 ; exercice 6.5 conseillé |
 | **Références** | R. E. Kalman (§1) ; R. H. Shumway et D. S. Stoffer (§1) ; J. K. Blitzstein et J. Hwang (§4) ; B. Efron (§5) ; E. Süli et D. F. Mayers (§8) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

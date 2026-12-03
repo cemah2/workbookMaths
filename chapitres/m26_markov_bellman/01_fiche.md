@@ -11,6 +11,10 @@
 | **mymath** | `markov.py` : `n_step_distribution`, `stationary_distribution`, `bellman_linear_solve`, `bellman_fixed_point_iterates` |
 | **Références** | pas de MML (le livre ne traite pas les chaînes de Markov) ; J. K. Blitzstein et J. Hwang, *Introduction to Probability* (2ᵉ éd.), ch. 11 ; R. S. Sutton et A. G. Barto, *Reinforcement Learning: An Introduction* (2ᵉ éd.), §3.5–3.6 et §4.1–4.4 |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

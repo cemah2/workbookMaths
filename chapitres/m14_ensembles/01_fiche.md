@@ -11,6 +11,10 @@
 | **mymath** | `ensembles.py` : `chernoff_bound`, `variance_of_average`, `hedge_weights` |
 | **MML** | — (MML ne traite pas ces outils : la fiche est le cours) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

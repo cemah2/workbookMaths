@@ -11,6 +11,10 @@
 | **mymath** | `sampling.py` : `points_from_gram`, `temper`, `smallest_mass_set` |
 | **Références** | pas de MML (le livre ne traite ni la variation totale, ni les fréquences, ni les troncatures, ni les itérations sur un ensemble fini, et tu as lu ses pages sur $\mathbf{A}^\top\mathbf{A}$ et sur la matrice de Gram d'un noyau en M12d et M13b) ; I. Borg et P. J. F. Groenen, *Modern Multidimensional Scaling*, ch. 12 ; A. Holtzman et coll., *The Curious Case of Neural Text Degeneration* ; D. E. Knuth, *The Art of Computer Programming*, vol. 2, §3.1 ; L. I. Rudin, S. Osher et E. Fatemi (variation totale en valeur absolue) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

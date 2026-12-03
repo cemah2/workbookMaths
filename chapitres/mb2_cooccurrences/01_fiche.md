@@ -11,6 +11,10 @@
 | **mymath** | `cooccurrence.py` : `pmi`, `case_control_logit`, `remove_direction` |
 | **Références** | pas de MML (le livre ne traite ni la PMI ni les embeddings, et tu as lu Eckart-Young en M12d, MML §4.6) ; K. W. Church et P. Hanks (la PMI d'une association) ; G. Bouma (la PMI normalisée) ; R. L. Prentice et R. Pyke, G. King et L. Zeng (le sous-échantillonnage d'une classe) ; O. Levy et Y. Goldberg (cités au §5) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

@@ -10,6 +10,10 @@
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, papier) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mymath** | `plane.py` : `vector`, `norm`, `dot`, `angle_between`, `line_through`, `deg_to_rad` |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**
@@ -34,7 +38,7 @@ Si le test de positionnement t'a donné « tu peux sauter » pour R9, lis « L'e
 
 Parcours essentiel : tout sauf R9.Q7, R9.R3, R9.6, R9.11, R9.12, R9.18, R9.22 et R9.24.
 
-🎞️ **Voir et manipuler.** Un explorateur interactif : [`visuels/produit_scalaire.html`](../../visuels/produit_scalaire.html) (deux vecteurs à faire glisser : produit scalaire, angle, projection). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("produit_scalaire")`. Sa liste « À observer » se fait après le §6 (le dernier point, sur ℝⁿ, attend M07).
+🎞️ **Voir et manipuler.** Le §6 a une animation : un point qui fait le tour du cercle trigonométrique pendant que cos et sin se déroulent en courbes. Un explorateur interactif : [`visuels/produit_scalaire.html`](../../visuels/produit_scalaire.html) (deux vecteurs à faire glisser : produit scalaire, angle, projection). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("produit_scalaire")`. Sa liste « À observer » se fait après le §6 (le dernier point, sur ℝⁿ, attend M07).
 
 ## Objectifs d'apprentissage
 
@@ -356,6 +360,10 @@ Les autres angles se ramènent à ceux du tableau par symétrie :
 Exemples : $\frac{7\pi}{6} = \pi + \frac{\pi}{6}$, donc $\cos\frac{7\pi}{6} = -\frac{\sqrt{3}}{2}$ et $\sin\frac{7\pi}{6} = -\frac{1}{2}$. Et $\cos\left(-\frac{\pi}{4}\right) = \frac{\sqrt{2}}{2}$, $\sin\left(-\frac{\pi}{4}\right) = -\frac{\sqrt{2}}{2}$. Dessine toujours le point sur le cercle : le signe se lit sur la figure (à gauche de l'axe vertical, le cosinus est négatif ; sous l'axe horizontal, le sinus l'est).
 
 ![Le cercle trigonométrique : le point d'angle 7π/6, son cosinus (−√3/2) et son sinus (−1/2)](figures/cercle.png)
+
+![Animation : le point M(θ) fait un tour complet du cercle trigonométrique, θ de 0 à 2π ; son abscisse cos θ en bleu et son ordonnée sin θ en orange se reportent à droite en fonction de θ et dessinent les deux courbes, la même vague décalée de π/2](figures/cercle_trigo_anim.gif)
+
+🧭 **Image mentale.** Le cosinus et le sinus sont l'ombre d'un point qui tourne : son ombre sur le sol (l'axe horizontal) est cos θ, son ombre sur le mur (l'axe vertical) est sin θ. Tout vient de là : les deux valent entre −1 et 1, cos² + sin² = 1 (Pythagore), elles se répètent à chaque tour, et sin est en retard d'un quart de tour sur cos.
 
 ### Périodicité et courbes
 

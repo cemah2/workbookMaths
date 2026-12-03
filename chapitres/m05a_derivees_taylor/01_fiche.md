@@ -11,6 +11,10 @@
 | **mymath** | `approx.py` : `taylor_polynomial`, `newton`, `richardson_derivative`, `machine_epsilon`, `logsumexp` |
 | **MML** | §5.1 (voir le guide de lecture ci-dessous) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

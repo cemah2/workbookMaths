@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="552" viewBox="0 0 1000 552" font-family="Helvetica, Arial, sans-serif" font-size="12.5">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9a9893"/></marker></defs>
+<rect width="1000" height="552" fill="#fcfcfb" rx="12"/>
+<text x="500.0" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#0b0b0b">Carte du chapitre M02a · Intégrales et densités</text>
+<text x="155.0" y="50" text-anchor="middle" font-size="12" fill="#52514e" font-weight="bold">CE QUE TU RÉUTILISES</text>
+<text x="500.0" y="50" text-anchor="middle" font-size="12" fill="#1baf7a" font-weight="bold">LES SECTIONS, DANS L'ORDRE</text>
+<text x="845.0" y="50" text-anchor="middle" font-size="12" fill="#52514e" font-weight="bold">OÙ ÇA RESSERVIRA</text>
+<rect x="340" y="64" width="320" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="350" y="82" fill="#0b0b0b">§1 · L&#x27;aire sous une courbe : sommes de</text>
+<text x="350" y="97" fill="#0b0b0b" font-size="11">Riemann</text>
+<rect x="340" y="122" width="320" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="350" y="140" fill="#0b0b0b">§2 · Primitives et intégrale : le théorème</text>
+<text x="350" y="155" fill="#0b0b0b" font-size="11">fondamental</text>
+<line x1="500.0" y1="112" x2="500.0" y2="121" stroke="#1baf7a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="340" y="180" width="320" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="350" y="198" fill="#0b0b0b">§3 · Calculer : linéarité, intégration par</text>
+<text x="350" y="213" fill="#0b0b0b" font-size="11">parties, changement de variable</text>
+<line x1="500.0" y1="170" x2="500.0" y2="179" stroke="#1baf7a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="340" y="238" width="320" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="350" y="256" fill="#0b0b0b">§4 · Intégrales impropres et intégrale de</text>
+<text x="350" y="271" fill="#0b0b0b" font-size="11">Gauss</text>
+<line x1="500.0" y1="228" x2="500.0" y2="237" stroke="#1baf7a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="340" y="296" width="320" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="350" y="314" fill="#0b0b0b">§5 · Méthodes numériques : rectangles,</text>
+<text x="350" y="329" fill="#0b0b0b" font-size="11">trapèzes, Simpson</text>
+<line x1="500.0" y1="286" x2="500.0" y2="295" stroke="#1baf7a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="340" y="354" width="320" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="350" y="382.0" fill="#0b0b0b">§6 · Densité de probabilité</text>
+<line x1="500.0" y1="344" x2="500.0" y2="353" stroke="#1baf7a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="340" y="412" width="320" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="350" y="430" fill="#0b0b0b">§7 · Fonction de répartition, quantiles et</text>
+<text x="350" y="445" fill="#0b0b0b" font-size="11">percentiles</text>
+<line x1="500.0" y1="402" x2="500.0" y2="411" stroke="#1baf7a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="340" y="470" width="320" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="350" y="488" fill="#0b0b0b">§8 · Des aires en ML : l&#x27;AUC et la valeur</text>
+<text x="350" y="503" fill="#0b0b0b" font-size="11">moyenne d&#x27;une fonction</text>
+<line x1="500.0" y1="460" x2="500.0" y2="469" stroke="#1baf7a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="20" y="64" width="270" height="48" rx="8" fill="#fbe3d8" stroke="#eb6834" stroke-width="1.4"/>
+<text x="30" y="82" fill="#0b0b0b" font-weight="bold">R7 · Limites et dérivation</text>
+<text x="30" y="97" fill="#0b0b0b" font-size="11">dérivées usuelles et règle de la chaîne,…</text>
+<line x1="290" y1="88" x2="338" y2="88" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="20" y="122" width="270" height="48" rx="8" fill="#fbe3d8" stroke="#eb6834" stroke-width="1.4"/>
+<text x="30" y="140" fill="#0b0b0b" font-weight="bold">R3 · Fonctions</text>
+<text x="30" y="155" fill="#0b0b0b" font-size="11">fonctions affines</text>
+<line x1="290" y1="146" x2="338" y2="88" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="20" y="180" width="270" height="48" rx="8" fill="#e3dff3" stroke="#4a3aa7" stroke-width="1.4"/>
+<text x="30" y="198" fill="#0b0b0b" font-weight="bold">R4 · Logique, ensembles, Σ et Π</text>
+<text x="30" y="213" fill="#0b0b0b" font-size="11">Σ</text>
+<line x1="290" y1="204" x2="338" y2="88" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="20" y="238" width="270" height="48" rx="8" fill="#fbe3d8" stroke="#eb6834" stroke-width="1.4"/>
+<text x="30" y="256" fill="#0b0b0b" font-weight="bold">R6 · Exponentielle et logarithmes</text>
+<text x="30" y="271" fill="#0b0b0b" font-size="11">exp et ln</text>
+<line x1="290" y1="262" x2="338" y2="88" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="20" y="296" width="270" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4"/>
+<text x="30" y="314" fill="#0b0b0b" font-weight="bold">R8 · Probabilités de base</text>
+<text x="30" y="329" fill="#0b0b0b" font-size="11">probabilité d&#x27;un événement</text>
+<line x1="290" y1="320" x2="338" y2="88" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="710" y="64" width="270" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="720" y="82" fill="#0b0b0b" font-weight="bold">M02b · Variables aléatoires et lois…</text>
+<text x="720" y="97" fill="#0b0b0b" font-size="11">intégrale, densité, fonction de réparti…,…</text>
+<line x1="662" y1="494" x2="710" y2="88" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="710" y="122" width="270" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="720" y="140" fill="#0b0b0b" font-weight="bold">M02c · Échantillons et estimation</text>
+<text x="720" y="155" fill="#0b0b0b" font-size="11">quantiles</text>
+<line x1="662" y1="494" x2="710" y2="146" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="710" y="180" width="270" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="720" y="198" fill="#0b0b0b" font-weight="bold">M03 · Probabilités conditionnelles</text>
+<text x="720" y="213" fill="#0b0b0b" font-size="11">aire, méthode des trapèzes</text>
+<line x1="662" y1="494" x2="710" y2="204" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="710" y="238" width="270" height="48" rx="8" fill="#d6f1e6" stroke="#1baf7a" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="720" y="256" fill="#0b0b0b" font-weight="bold">M04 · Bayes, vraisemblance et loi B…</text>
+<text x="720" y="271" fill="#0b0b0b" font-size="11">densité, intégrale</text>
+<line x1="662" y1="494" x2="710" y2="262" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="710" y="296" width="270" height="48" rx="8" fill="#dbe8fa" stroke="#2a78d6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="720" y="314" fill="#0b0b0b" font-weight="bold">M07 · Vecteurs et géométrie de ℝⁿ</text>
+<text x="720" y="329" fill="#0b0b0b" font-size="11">intégration par parties</text>
+<line x1="662" y1="494" x2="710" y2="320" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<rect x="710" y="354" width="270" height="48" rx="8" fill="#dbe8fa" stroke="#2a78d6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="720" y="372" fill="#0b0b0b" font-weight="bold">M12b · Orthogonalité et projections</text>
+<text x="720" y="387" fill="#0b0b0b" font-size="11">intégrales</text>
+<line x1="662" y1="494" x2="710" y2="378" stroke="#bdbbb4" stroke-width="1.1" marker-end="url(#a)" opacity="0.8"/>
+<text x="984" y="544" text-anchor="end" font-size="10" fill="#9a9893">générée depuis le syllabus · tools/visuels/cartes_chapitre.py</text>
+</svg>

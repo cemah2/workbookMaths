@@ -11,6 +11,10 @@
 | **mymath** | `latent.py` : `gmm_e_step`, `gmm_m_step`, `gmm_log_likelihood`, `gmm_elbo` (il importe `mvn_logpdf` de ton `gaussian.py`, M25a) |
 | **MML** | §8.4 (*Probabilistic Modeling and Inference*) et §8.5 (*Directed Graphical Models*) ; §6.5.3 (Théorème 6.12) ; ch. 11 (*Density Estimation with Gaussian Mixture Models*, §11.1 à §11.4) ; §10.7 (*Latent Variable Perspective*) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

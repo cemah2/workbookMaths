@@ -11,6 +11,10 @@
 | **mymath** | `attribution.py` : `coalition_weights`, `harsanyi_dividends`, `line_integral`, `spearman_rho` |
 | **Références** | pas de MML (le livre ne traite ni les jeux coopératifs, ni les intégrales de chemin, ni l'équité) ; Shapley, Shubik, Harsanyi, Littlechild et Owen, Osborne et Rubinstein (§1, §2) ; Aumann et Shapley (§4) ; Spearman (§6) ; Barocas, Hardt et Narayanan, Kleinberg et coll. (§7) ; Hardt et coll., Kamiran et Calders, Agresti et Caffo (§8) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

@@ -20,8 +20,21 @@ from wbm.core import repo_root
 
 # name → (title, chapters, one line)
 CATALOGUE: dict[str, tuple[str, tuple[str, ...], str]] = {
+    "balance_equation": ("Une équation est une balance : la même chose des deux côtés", ("R2", "M09a"),
+                         "des boîtes x et des poids sur deux plateaux ; on retire, on ajoute, on divise des deux côtés, "
+                         "ou d'un seul pour voir la balance pencher"),
+    "transformer_courbe": ("Transformer une courbe : décaler, étirer, retourner", ("R3", "R6", "R9"),
+                           "g(x) = k·f(c(x − a)) + b sur une fonction de référence, quatre curseurs, un point suivi"),
+    "somme_sigma": ("Σ pas à pas : lire et calculer une somme", ("R4", "R5", "M02a"),
+                    "le terme, les bornes m et n, la somme qui s'accumule terme après terme, la formule fermée"),
+    "suites": ("Suites : u(n+1) = q·u(n) + r, pas à pas", ("R5", "R6", "M22", "M26"),
+               "u₀, q et r ; arithmétique, géométrique, point fixe ; sommes partielles et toile d'araignée"),
+    "echelle_log": ("Échelle logarithmique : voir le petit et le grand ensemble", ("R6", "R5", "M05a"),
+                    "les mêmes données en axe linéaire ou logarithmique, la base, la pente d'une croissance géométrique"),
     "derivee": ("La dérivée : de la sécante à la tangente", ("R7", "M05a"),
                 "une sécante qui pivote quand h → 0 ; la courbe de f' se construit en déplaçant le point"),
+    "arbre_probas": ("Arbre pondéré : multiplier le long d'un chemin, additionner entre les chemins", ("R8", "M03", "M04"),
+                     "deux épreuves, trois curseurs, les quatre feuilles, P(B) par deux chemins, une simulation"),
     "produit_scalaire": ("Produit scalaire, angle et projection", ("R9", "M07", "M12b"),
                          "deux vecteurs à faire glisser : signe, angle, projection, demi-plan d'un classifieur"),
     "tcl": ("Loi des grands nombres et théorème central limite", ("M02c", "R8", "M08"),

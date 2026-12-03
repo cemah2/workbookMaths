@@ -10,6 +10,10 @@
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, papier) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mymath** | `sequences.py` : `arithmetic_term`, `geometric_sum`, `iterate`, `moving_average`, `exponential_moving_average` |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**
@@ -33,6 +37,8 @@ Si le test de positionnement t'a donné « tu peux sauter » pour R5, lis « L'e
 Parcours essentiel : tout sauf R5.Q6, R5.R2, R5.6, R5.10, R5.17, R5.19, R5.20 et R5.22.
 
 **Vocabulaire anglais.** Les termes de ce chapitre, avec leur nom anglais (leur définition courte est dans `annexes/glossaire.md`) : actualiser, valeur actuelle (*discount, present value*) ; converger, diverger (suite) (*converge, diverge*) ; intérêts composés (*compound interest*) ; limite d'une suite (*limit of a sequence*) ; moyenne exponentielle (*exponential moving average (EMA)*) ; moyenne mobile (*moving average*) ; point fixe (*fixed point*) ; raison (d'une suite) (*common difference, common ratio*) ; récurrence (suite définie par) (*recursively defined sequence, recurrence relation*) ; somme infinie, série (*infinite sum, series*) ; somme partielle (*partial sum*) ; suite (*sequence*) ; suite arithmétique (*arithmetic sequence, arithmetic progression*) ; suite géométrique (*geometric sequence, geometric progression*) ; terme, rang (d'une suite) (*term, index*).
+
+🎞️ **Voir et manipuler.** Deux animations : qⁿ quand la raison q glisse de 1,3 à −1,2 (§3), et le lissage d'une série, moyenne mobile puis exponentielle (§6). Deux explorateurs interactifs : [`visuels/suites.html`](../../visuels/suites.html) et [`visuels/somme_sigma.html`](../../visuels/somme_sigma.html) (u₀, q et r pour uₙ₊₁ = q·uₙ + r : arithmétique, géométrique, point fixe, sommes partielles, toile d'araignée; les sommes de termes du §4, construites terme après terme). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("suites")`, `wbm.visuel("somme_sigma")`. Les listes « À observer » se font après le §5.
 
 ## Objectifs d'apprentissage
 
@@ -200,6 +206,10 @@ $$C_5 = 2\thinspace000 \times 1{,}03^5 \approx 2\thinspace318{,}55 \text{ €}.$
 ### Le comportement dépend de la raison
 
 ![qⁿ pour q = 0,6 ; −0,7 ; 1 et 1,3](figures/geometriques.png)
+
+![Animation : les termes qⁿ pour n de 0 à 12 pendant que q glisse de 1,3 à −1,2 : la suite explose (q > 1), reste constante (q = 1), s'écrase vers 0 (0 < q < 1), s'annule (q = 0), alterne en s'écrasant (−1 < q < 0), alterne entre 1 et −1 (q = −1), alterne en explosant (q < −1)](figures/geometrique_raison.gif)
+
+🧭 **Image mentale.** Une suite géométrique, c'est un photocopieur réglé sur q % : chaque copie est la copie de la précédente. À 150 %, l'image déborde vite ; à 60 %, elle disparaît ; à −70 %, elle se retourne à chaque passage en rapetissant. C'est exactement ce qui arrive à un signal multiplié par le même facteur à chaque couche d'un réseau.
 
 Pour un premier terme $u_0 > 0$ :
 - si $q > 1$, la suite est strictement croissante, et elle **explose** : sur la figure, $1{,}3^{12} \approx 23$ ;
@@ -372,6 +382,8 @@ Cinquante termes suffisent déjà : $0{,}6^{50}$ est de l'ordre de $10^{-11}$.
 Une série de mesures (la température de chaque jour, la loss à chaque pas d'un entraînement) est souvent **bruitée** : elle monte et descend d'une valeur à l'autre, et la tendance se voit mal. **Lisser** la série, c'est remplacer chaque valeur par une moyenne de valeurs voisines, pour atténuer le bruit et faire apparaître la tendance.
 
 ![Une série bruitée, sa moyenne mobile sur 5 valeurs et sa moyenne exponentielle de β = 0,8](figures/lissage.png)
+
+![Animation : sur les six valeurs 14, 11, 17, 20, 23, 14, la fenêtre de trois valeurs glisse d'un cran à chaque instant et donne m₃ = 14, m₄ = 16, m₅ = 20, m₆ = 19 ; puis la moyenne exponentielle de β = 0,8 se construit terme après terme, chaque nouvelle valeur pesant 20 %](figures/lissage_anim.gif)
 
 ### La moyenne mobile
 

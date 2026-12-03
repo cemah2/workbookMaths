@@ -36,9 +36,9 @@ Ce qui n'a **pas** changé : aucun ID, aucun stub `mymath`, aucune bonne répons
 
 Chaque tranche suit la même recette : (1) animer ce qui est un processus, (2) rendre manipulable ce qui a un paramètre, (3) une image mentale par notion-clé, (4) un schéma d'idée là où le texte compare ou classe, (5) une phrase d'origine hors ML. Toujours additif, toujours vérifié par `pytest tests/infra` et `tools/mdmath.py --check`.
 
-### Tranche 2 · Partie 0 (R0 à R9) : le socle, pour un public « lycée lointain »
+### Tranche 2 · Partie 0 (R0 à R9) : le socle, pour un public « lycée lointain » — ✅ faite (session 80, suite)
 
-C'est là que la fluidité compte le plus : le lecteur est le moins armé et les fiches sont longues.
+C'est là que la fluidité compte le plus : le lecteur est le moins armé et les fiches sont longues. **Fait** : 8 animations (R1 zoom sur la droite numérique ; R2 le carré de (a + b)² ; R5 qⁿ selon q et le lissage ; R6 croissances comparées ; R7 dichotomie ; R8 une loi simulée ; R9 cercle trigonométrique), 6 explorateurs (balance d'une équation, transformer une courbe, Σ pas à pas, suites, échelle logarithmique, arbre de probabilités), encadrés 🎞️ dans R1 à R9 et 🧭 dans les fiches animées, et la **carte du chapitre** en tête de chacune des 49 fiches (générée, `tools/visuels/cartes_chapitre.py`). Reste de la liste ci-dessous, pour une session ultérieure : les schémas d'idée dessinés (carré logique de R4, machine dans une machine de R3) et l'explorateur des ordres de grandeur (R1).
 
 - **R1** : animation « la droite numérique qu'on zoome » (fractions, décimaux, notation scientifique) ; explorateur *ordres de grandeur* (curseur sur un exposant, un objet connu à chaque puissance de 10).
 - **R2** : explorateur *équation en équilibre* (une balance : on fait la même chose des deux côtés) ; GIF « développer, c'est découper un rectangle » (l'identité (a + b)² en aires).
@@ -49,7 +49,7 @@ C'est là que la fluidité compte le plus : le lecteur est le moins armé et les
 - **R7** : fait (sécante, dérivée) ; ajouter un GIF *dichotomie* (l'intervalle qui se coupe en deux).
 - **R8** : explorateur *arbre de probabilités* (on règle les probabilités des branches, les feuilles se recalculent) ; GIF « loi binomiale quand n grandit » (pont vers M02c).
 - **R9** : fait (produit scalaire) ; GIF *cercle trigonométrique* (le point qui tourne, cos et sin qui se déroulent en courbes).
-- Transversal : un **schéma d'idée par chapitre** en tête de fiche (« la carte du chapitre » : les notions et leurs liens en un dessin de dix cases), à la place de la seule table des exercices.
+- Transversal : ✅ la **carte du chapitre** en tête de chaque fiche (ce qu'il réutilise, ses sections, où il resservira), générée depuis le syllabus pour les 49 chapitres.
 
 ### Tranche 3 · Partie I (M02a à M06)
 
@@ -103,7 +103,7 @@ C'est là que la fluidité compte le plus : le lecteur est le moins armé et les
 ### Transversal, à toute tranche
 
 - **Glossaire visuel** (`annexes/glossaire_visuel.md`) : pour les trente notions les plus importantes, un dessin de la taille d'un timbre, une phrase, un lien vers la fiche et le visuel.
-- **Un « schéma d'idée » par chapitre**, en tête de fiche : les notions du chapitre et leurs liens, dessinés (SVG généré ou dessiné à la main), pour voir le chapitre avant de le lire.
+- ✅ **La carte du chapitre** en tête de chaque fiche (générée) ; reste à dessiner, chapitre par chapitre, les schémas d'idée qui ne se déduisent pas du syllabus (« une matrice vue de quatre façons », le carré logique, jointe/marginale/conditionnelle).
 - **Les cartes de notions** suivent le syllabus : `python tools/visuels/cartes.py` après tout changement de prérequis.
 - **Format** : GIF sous 1,5 Mo, explorateurs sans dépendance, mêmes exemples que la fiche, légende complète, liste « À observer » : règles écrites dans `anim_kit.py`, `visuels/README.md` et vérifiées par `tests/infra/test_visuels.py`.
 

@@ -11,6 +11,10 @@
 | **mymath** | `conditional.py` : `joint_from_counts`, `marginal`, `conditional`, `are_independent`, `auc_by_pairs` |
 | **MML** | §6.3, sa première moitié (voir le guide de lecture ci-dessous) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

@@ -11,6 +11,10 @@
 | **mymath** | `estimation.py` : `sample_means`, `estimator_bias`, `estimator_mse`, `standard_error`, `confidence_interval_mean` |
 | **MML** | §6.4 (§6.4.1, §6.4.2 et §6.4.6 ; voir le guide de lecture ci-dessous) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

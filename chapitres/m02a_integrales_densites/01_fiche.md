@@ -11,6 +11,10 @@
 | **mymath** | `integrate.py` : `riemann_sum`, `trapezoid`, `simpson`, `cdf_from_pdf`, `quantile` |
 | **MML** | prérequis de §6.2 : le livre suppose les intégrales connues ; tu en liras la partie continue de §6.2 en M02a.14 |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

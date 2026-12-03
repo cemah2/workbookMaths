@@ -11,6 +11,10 @@
 | **mymath** | `orthogonal.py` : `gram_schmidt`, `project`, `qr`, `least_squares_qr` |
 | **MML** | §3.2.2, §3.2.3, §3.5, §3.6, §3.7, §3.8, §9.4 (voir le guide de lecture ci-dessous) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

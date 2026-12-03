@@ -11,6 +11,10 @@
 | **mymath** | `affine.py` : `homogeneous_matrix`, `sum_over_paths`, `variance_of_product` |
 | **MML** | — (aucune section nouvelle : les applications affines sont MML §2.8, lu en M12a, et les sommes de variables aléatoires MML §6.4, lu en M02b et M02c) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

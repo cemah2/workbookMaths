@@ -10,6 +10,10 @@
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, papier) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mymath** | `logic.py` : `truth_table`, `implies`, `sum_over`, `prod_over`, `find_counterexample` |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**
@@ -33,6 +37,8 @@ Si le test de positionnement t'a donné « tu peux sauter » pour R4, lis « L'e
 Parcours essentiel : tout sauf R4.Q7, R4.Q8, R4.R2, R4.5, R4.11, R4.13, R4.15, R4.17, R4.22, R4.23 et R4.25.
 
 **Vocabulaire anglais.** Les termes de ce chapitre, avec leur nom anglais (leur définition courte est dans `annexes/glossaire.md`) : cardinal (*cardinality*) ; complémentaire (d'un ensemble) (*complement*) ; condition nécessaire, suffisante (*necessary, sufficient condition*) ; contraposée (*contrapositive*) ; contre-exemple (*counterexample*) ; démonstration par l'absurde (*proof by contradiction*) ; disjonction de cas (*proof by cases*) ; ensemble (*set*) ; équivalence (logique) (*equivalence, if and only if*) ; hérédité, initialisation (*inductive step, base case*) ; implication (*implication, conditional*) ; inclusion (*inclusion, subset*) ; indice (d'une somme) (*index (of a sum)*) ; intersection, réunion (*intersection, union*) ; lois de De Morgan (*De Morgan's laws*) ; négation (*negation*) ; prédicat (*predicate*) ; produit cartésien, couple (*Cartesian product, ordered pair*) ; proposition (*proposition, statement*) ; quantificateur (*quantifier*) ; réciproque (d'une implication) (*converse*) ; récurrence (raisonnement par) (*(proof by) induction*) ; somme télescopique (*telescoping sum*) ; table de vérité (*truth table*).
+
+🎞️ **Voir et manipuler.** Un explorateur interactif : [`visuels/somme_sigma.html`](../../visuels/somme_sigma.html) (un Σ lu comme une boucle : le terme, les bornes, la somme qui s'accumule terme après terme, et la formule fermée quand il y en a une). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("somme_sigma")`. Fais sa liste « À observer » après le §5.
 
 ## Objectifs d'apprentissage
 

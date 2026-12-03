@@ -10,6 +10,10 @@
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, papier) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mymath** | `explog.py` : `log_base`, `sigmoid`, `tanh`, `doubling_time` |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**
@@ -34,6 +38,8 @@ Si le test de positionnement t'a donné « tu peux sauter » pour R6, lis « L'e
 Parcours essentiel : tout sauf R6.Q5, R6.R3, R6.6, R6.8, R6.10, R6.12, R6.16, R6.17, R6.19 et R6.22.
 
 **Vocabulaire anglais.** Les termes de ce chapitre, avec leur nom anglais (leur définition courte est dans `annexes/glossaire.md`) : bit, nat (*bit, nat*) ; changement de base (formule de) (*change of base formula*) ; cote, log-cote (*odds, log-odds*) ; croissances comparées (*orders of growth, comparative growth rates*) ; décade, échelle logarithmique (*decade, logarithmic scale*) ; décibel (*decibel (dB)*) ; exponentielle (fonction) (*exponential function*) ; log-probabilité, log-vraisemblance (*log-probability, log-likelihood*) ; logarithme décimal, binaire (*common logarithm, binary logarithm*) ; logarithme népérien (*natural logarithm*) ; logit (*logit*) ; nombre e (*Euler's number*) ; sigmoïde (fonction logistique) (*sigmoid, logistic function*) ; tangente hyperbolique (*hyperbolic tangent*) ; temps de doublement, demi-vie (*doubling time, half-life*).
+
+🎞️ **Voir et manipuler.** Le §5 a une animation : x⁵ contre 1,1ˣ, la caméra recule jusqu'à voir l'exponentielle gagner. Deux explorateurs interactifs : [`visuels/echelle_log.html`](../../visuels/echelle_log.html) et [`visuels/transformer_courbe.html`](../../visuels/transformer_courbe.html) (les mêmes données en axe linéaire ou logarithmique, la base du logarithme, la pente d'une croissance géométrique; avec f = eˣ : décaler horizontalement une exponentielle, c'est la multiplier). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("echelle_log")`, `wbm.visuel("transformer_courbe")`. La liste « À observer » de l'échelle log se fait après le §6.
 
 ## Objectifs d'apprentissage
 
@@ -293,6 +299,10 @@ Quand deux événements **indépendants** se produisent, leurs probabilités se 
 Comparons une puissance et une exponentielle : $x^5$ et $1{,}1^x$. Pour $x = 10$, $x^5 = 100\thinspace000$ et $1{,}1^{10} \approx 2{,}6$ : la puissance écrase l'exponentielle. Pour $x = 100$, $x^5 = 10^{10}$ et $1{,}1^{100} \approx 13\thinspace781$ : toujours. Et pourtant, à partir d'environ $x = 299$, $1{,}1^x$ passe devant, et l'écart ne cesse plus de grandir.
 
 ![x⁵ contre 1,1ˣ : la puissance mène longtemps, l'exponentielle gagne à partir de x ≈ 299](figures/croissances.png)
+
+![Animation : x⁵ et 1,1ˣ pendant que la fenêtre s'élargit de x ≤ 12 à x ≤ 400 : la puissance mène longtemps, l'exponentielle la rattrape vers x ≈ 299 puis l'écrase ; à droite, les mêmes courbes en échelle logarithmique, un logarithme contre une droite](figures/croissances_zoom.gif)
+
+🧭 **Image mentale.** Une puissance grandit en *ajoutant* à son logarithme de moins en moins à chaque pas ; une exponentielle lui ajoute toujours la même chose. Sur une échelle logarithmique, la première est une courbe qui s'aplatit, la seconde une droite : une droite finit toujours par dépasser une courbe qui s'aplatit, si bas qu'elle parte.
 
 Pour comparer deux nombres aussi grands, on compare leurs **logarithmes** : $\log_{10}(x^5) = 5 \log_{10} x$ grandit comme un logarithme, alors que $\log_{10}(1{,}1^x) = x \log_{10} 1{,}1 \approx 0{,}0414\thinspace x$ grandit comme une droite. Une droite finit toujours par dépasser un logarithme : c'est la figure de droite.
 

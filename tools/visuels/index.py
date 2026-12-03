@@ -22,7 +22,7 @@ from wbm import chapters  # noqa: E402
 from wbm.visuels import CATALOGUE  # noqa: E402
 
 INDEX = ROOT / "visuels" / "README.md"
-IMG = re.compile(r"!\[([^\]]*)\]\(figures/([^)]+\.gif)\)")
+IMG = re.compile(r"!\[(.*?)\]\(figures/([^)]+\.gif)\)")
 
 
 def chapter_of_dir(folder: Path) -> str:

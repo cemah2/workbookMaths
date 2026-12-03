@@ -8,6 +8,8 @@ Writes into chapitres/r7_limites_derivation/figures/:
 * ``secante_tangente.gif`` : the secant of f(x) = x² − 2x from the point (3 ; 3) to (3 + h ; f(3 + h)) pivots towards
   the tangent as h → 0, while the slope (f(3 + h) − f(3)) / h approaches the number 4 = f'(3). Same function and
   same point as the static figure ``secantes.png`` (§3 of the fiche).
+* ``dichotomie_anim.gif`` : the bisection on x³ + x − 1 over [0 ; 1] (§2), eight steps : the midpoint, its sign,
+  the half kept ; the right panel follows the length of the interval, divided by 2 at each step.
 """
 
 from __future__ import annotations
@@ -64,9 +66,67 @@ def secant_tangent() -> None:
     animate(OUT / "secante_tangente.gif", (10.5, 4.2), draw, len(hs), duration_ms=110, hold_last_ms=2200)
 
 
+def bisection() -> None:
+    g = lambda x: x ** 3 + x - 1  # noqa: E731
+    lo, hi = 0.0, 1.0
+    steps = [(lo, hi, None, None)]
+    for _ in range(8):
+        m = (lo + hi) / 2
+        fm = g(m)
+        if fm < 0:
+            lo = m
+        else:
+            hi = m
+        steps.append((lo, hi, m, fm))
+    root = 0.6823278
+    frames = [(0, "interval")] + [(i, s) for i in range(1, 9) for s in ("mid", "interval")]
+
+    def draw(fig, k):
+        i, stage = frames[k]
+        lo_i, hi_i, m, fm = steps[i]
+        prev_lo, prev_hi = steps[i - 1][0], steps[i - 1][1]
+        left, right = fig.subplots(1, 2, width_ratios=[1.5, 1])
+        x = np.linspace(0, 1, 300)
+        left.plot(x, g(x), color=C[0], lw=2.2, label="f(x) = x³ + x − 1")
+        left.axhline(0, color="black", lw=0.8)
+        # all past intervals, as nested brackets below the axis
+        for j in range(1, i + 1):
+            a, b = steps[j][0], steps[j][1]
+            y = -1.25 + 0.12 * j
+            left.plot([a, b], [y, y], color=C[1], lw=2.5, alpha=0.3 + 0.7 * j / 8)
+        a, b = (prev_lo, prev_hi) if stage == "mid" else (lo_i, hi_i)
+        left.axvspan(a, b, color=C[1], alpha=0.12)
+        left.plot([a, a], [-0.1, 0.1], color=C[1], lw=2.5)
+        left.plot([b, b], [-0.1, 0.1], color=C[1], lw=2.5)
+        left.plot(root, 0, "*", color=C[3], ms=13, zorder=6, label="le zéro ≈ 0,6823")
+        if stage == "mid" and m is not None:
+            left.plot([m, m], [0, fm], ":", color="0.4")
+            left.plot(m, fm, "o", color=C[2], ms=8, zorder=6)
+            left.annotate(f"m = {fr(m, 4)}, f(m) = {fr(fm, 3)} {'< 0 : le zéro est à droite' if fm < 0 else '> 0 : le zéro est à gauche'}",
+                          (m, fm), xytext=(0.02, 0.92), fontsize=9.5, color=C[2],
+                          arrowprops={"arrowstyle": "->", "color": C[2], "lw": 1})
+            left.set_title(f"Étape {i} : on coupe [{fr(prev_lo, 4)} ; {fr(prev_hi, 4)}] en deux", fontsize=10.5)
+        else:
+            if i == 0:
+                left.set_title("Départ : f(0) = −1 < 0 et f(1) = 1 > 0, donc un zéro dans [0 ; 1]", fontsize=10.5)
+            else:
+                left.set_title(f"Étape {i} : on garde [{fr(lo_i, 4)} ; {fr(hi_i, 4)}], de longueur 1/{2 ** i}", fontsize=10.5)
+        left.set(xlim=(-0.02, 1.02), ylim=(-1.3, 1.1), xlabel="x")
+        left.legend(loc="lower right", fontsize=9)
+        shown = i if stage == "mid" else i + 1
+        right.semilogy(range(shown), [1 / 2 ** j for j in range(shown)], "o-", color=C[1], ms=6)
+        right.set(xlim=(-0.3, 8.5), ylim=(2e-3, 1.5), xlabel="étape n", ylabel="longueur de l'intervalle",
+                  xticks=range(9))
+        right.set_title("Divisée par 2 à chaque étape : (b − a) / 2ⁿ", fontsize=10.5)
+        fig.tight_layout()
+
+    animate(OUT / "dichotomie_anim.gif", (11, 4.3), draw, len(frames), duration_ms=1000, hold_last_ms=3000)
+
+
 def main() -> int:
     print("R7 animations →", OUT.relative_to(Path.cwd()) if OUT.is_relative_to(Path.cwd()) else OUT)
     secant_tangent()
+    bisection()
     return 0
 
 

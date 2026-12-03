@@ -11,6 +11,10 @@
 | **mymath** | `gaussian.py` : `mvn_logpdf`, `sample_mvn`, `schur_complement`, `condition_gaussian`, `linreg_posterior` |
 | **MML** | §6.5 (*Gaussian Distribution*) ; la fin de §6.7.2 (*Change of Variables* : Théorème 6.16, Exemple 6.17) ; §9.3 (*Bayesian Linear Regression*) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

@@ -11,6 +11,10 @@
 | **mymath** | `autodiff.py` : la classe `Dual`, `dual_derivative`, `forward_gradient`, `gradient_from_differential` |
 | **MML** | §5.4 (*Gradients of Matrices*), §5.5 (*Useful Identities for Computing Gradients*), §5.6 (*Backpropagation and Automatic Differentiation*) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

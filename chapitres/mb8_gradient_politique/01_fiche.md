@@ -11,6 +11,10 @@
 | **mymath** | `policy_gradient.py` : `score_function_gradient`, `policy_gradient_exact`, `importance_weights`, `bradley_terry_fit` |
 | **Références** | pas de MML (le livre n'a ni fonction score, ni échantillonnage d'importance, ni apprentissage par renforcement) ; Mohamed et coll. (§2, §3) ; Owen (§3, §6) ; Sutton et Barto (§3 à §5) ; Kish, Schulman (§6) ; Bradley et Terry, Zermelo, Ford, Hunter, Elo (§7) |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**

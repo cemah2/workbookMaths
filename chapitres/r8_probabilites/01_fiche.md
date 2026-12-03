@@ -10,6 +10,10 @@
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, papier) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mymath** | `proba_basics.py` : `factorial`, `binomial`, `enumerate_probability`, `expectation`, `variance`, `simulate_frequency` |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**
@@ -33,6 +37,8 @@ Si le test de positionnement t'a donné « tu peux sauter » pour R8, lis « L'e
 | §8 Simuler pour estimer | Q7 | R8.15 🗣️ | R8.19 🔨, R8.21 🔬, R8.24 🛠️ |
 
 Parcours essentiel : tout sauf R8.Q7, R8.R3, R8.10, R8.11, R8.14, R8.17 et R8.22.
+
+🎞️ **Voir et manipuler.** Le §6 a une animation : la somme de deux dés à 4 faces, simulée des milliers de fois, dont les fréquences rejoignent la loi. Deux explorateurs interactifs : [`visuels/arbre_probas.html`](../../visuels/arbre_probas.html) et [`visuels/tcl.html`](../../visuels/tcl.html) (un arbre pondéré à trois curseurs : les feuilles, P(B) par deux chemins, une simulation; la loi des grands nombres sur un dé, une pièce ou une loi asymétrique, en direct). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("arbre_probas")`, `wbm.visuel("tcl")`. La liste « À observer » de l'arbre se fait après le §5 ; celle du TCL attend M02c, mais ses trois premiers points se font dès le §8.
 
 ## Objectifs d'apprentissage
 
@@ -326,6 +332,10 @@ Les probabilités d'une loi sont positives et ont une somme de 1 (ici $\frac{16}
 On la représente par un **diagramme en bâtons** : un bâton de hauteur $P(S = x)$ au-dessus de chaque valeur $x$.
 
 ![Loi de la somme de deux dés à 4 faces : un diagramme en bâtons, symétrique autour de 5](figures/loi_somme.png)
+
+![Animation : les fréquences de la somme de deux dés à 4 faces après 1, 2, 4, …, 20 000 lancers, en barres, contre la loi calculée en comptant les couples, en pointillés : les barres se posent peu à peu sur la loi, et le plus grand écart passe de 1 à moins de 0,005](figures/simulation_somme.gif)
+
+🧭 **Image mentale.** Une loi de probabilité est ce vers quoi tendent les fréquences quand on répète sans fin. La calculer, c'est compter les issues favorables (§3) ; la simuler, c'est lancer vraiment et compter (§8). Les deux doivent se rejoindre : si ta simulation ne retrouve pas ton calcul, l'un des deux est faux, et c'est souvent le calcul.
 
 Deux variables peuvent avoir la même loi sans être la même variable : le numéro du premier dé et celui du second valent chacun 1, 2, 3 ou 4 avec la probabilité $\frac{1}{4}$, mais ils diffèrent souvent lors d'un même lancer. Une loi décrit les **chances** de chaque valeur, pas la valeur obtenue.
 

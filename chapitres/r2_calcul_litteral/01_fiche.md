@@ -10,6 +10,10 @@
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, papier) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mymath** | `algebra.py` : `solve_linear`, `solve_linear_inequality`, `solve_abs_equation`, `solve_2x2` |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**
@@ -33,6 +37,8 @@ Si le test de positionnement t'a donné « tu peux sauter » pour R2, lis « L'e
 Parcours essentiel : tout sauf R2.Q6, R2.Q8, R2.R2, R2.R3, R2.8, R2.14, R2.15, R2.19, R2.20, R2.23, R2.25 et R2.28.
 
 **Vocabulaire anglais.** Les termes de ce chapitre, avec leur nom anglais (leur définition courte est dans `annexes/glossaire.md`) : borne, intervalle (*bound, interval*) ; coefficient (*coefficient*) ; déterminant (*determinant*) ; développer, factoriser (*expand, factor*) ; ensemble des solutions (*solution set*) ; équation (*equation*) ; équations équivalentes (*equivalent equations*) ; expression littérale, variable (*algebraic expression, variable*) ; fonction signe (*sign function*) ; formule de Cramer (*Cramer's rule*) ; identité remarquable (*special product, algebraic identity*) ; inégalité, inéquation (*inequality*) ; intersection, réunion (*intersection, union*) ; mal conditionné (*ill-conditioned*) ; mise en équation (*setting up an equation, translating a word problem*) ; produit nul (règle du) (*zero-product property*) ; substituer (*substitute, plug in*) ; système linéaire (*system of linear equations, linear system*) ; termes semblables, réduire (*like terms, collect like terms*) ; valeur absolue (*absolute value*) ; valeur interdite (*excluded value*).
+
+🎞️ **Voir et manipuler.** Le §3 a une animation : le carré de côté a + b qui se découpe. Un explorateur interactif : [`visuels/balance_equation.html`](../../visuels/balance_equation.html) (une équation vue comme une balance : les mêmes opérations des deux côtés, jusqu'à isoler x). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("balance_equation")`. Fais sa liste « À observer » après le §4.
 
 ## Objectifs d'apprentissage
 
@@ -151,6 +157,10 @@ $$(a + b)^2 = a^2 + 2ab + b^2 \qquad (a - b)^2 = a^2 - 2ab + b^2 \qquad (a + b)(
 Elles se démontrent en développant (l'exercice R2.13 te le fait faire), et la première se voit sur un carré de côté $a + b$ : il se découpe en un carré $a^2$, un carré $b^2$ et deux rectangles $ab$.
 
 ![Le carré de côté a + b découpé en a², b² et deux rectangles ab](figures/carre_somme.png)
+
+![Animation : le carré de côté a + b se construit quand b grandit de 0 à a : un carré a², deux rectangles ab et un carré b² ; l'identité (a + b)² = a² + 2ab + b² se lit sur les aires, puis le calcul mental 51² = 2 500 + 100 + 1](figures/carre_somme_anim.gif)
+
+🧭 **Image mentale.** Une identité remarquable est une figure, pas une formule : (a + b)² est l'aire d'un carré, et les deux rectangles ab sont ce que l'on oublie quand on écrit a² + b². Quand une formule résiste, demande-toi quelle aire elle mesure.
 
 **Développer avec une identité** : on repère $a$ et $b$, puis on applique.
 - $(x + 4)^2 = x^2 + 2 \times x \times 4 + 4^2 = x^2 + 8x + 16$ ;

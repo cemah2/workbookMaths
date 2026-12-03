@@ -14,7 +14,7 @@ from wbm.visuels import CATALOGUE  # noqa: E402
 
 VISUELS = ROOT / "visuels"
 GIF_MAX_BYTES = 1_500_000
-IMG = re.compile(r"!\[([^\]]*)\]\(figures/([^)]+\.gif)\)")
+IMG = re.compile(r"!\[(.*?)\]\(figures/([^)]+\.gif)\)")
 
 
 def html_files() -> list[Path]:
@@ -108,3 +108,16 @@ def test_visuels_index_is_up_to_date():
     import index
 
     assert index.INDEX.read_text(encoding="utf-8") == index.build(), "python tools/visuels/index.py"
+
+
+def test_chapter_cards_exist_are_fresh_and_embedded():
+    import cartes_chapitre
+
+    cards = cartes_chapitre.all_cards()
+    assert len(cards) == 49, len(cards)
+    for cid, (path, text) in cards.items():
+        assert path.exists(), f"{cid}: carte absente ({path.relative_to(ROOT)})"
+        assert path.read_text(encoding="utf-8") == text, f"{cid}: carte périmée : python tools/visuels/cartes_chapitre.py"
+        fiche = (path.parents[1] / "01_fiche.md").read_text(encoding="utf-8")
+        assert "](figures/carte_chapitre.svg)" in fiche, f"{cid}: la fiche n'affiche pas sa carte"
+        assert text.count("<rect") >= 2 and "<svg" in text and "</svg>" in text, cid

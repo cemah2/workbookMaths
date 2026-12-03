@@ -10,6 +10,10 @@
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, papier) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mymath** | `deriv.py` : `difference_quotient`, `tangent_line`, `bisection` |
 
+![Carte du chapitre : à gauche, les chapitres dont il réutilise des notions ; au centre, ses sections dans l'ordre ; à droite, les chapitres qui s'en resserviront](figures/carte_chapitre.svg)
+
+*La carte du chapitre (générée depuis le syllabus) : à lire avant de commencer, et à rouvrir quand un calcul résiste, pour savoir où retourner.*
+
 ## Comment utiliser ce chapitre
 
 **Ordre conseillé.**
@@ -37,7 +41,7 @@ Parcours essentiel : tout sauf R7.Q8, R7.R3, R7.2, R7.13, R7.18, R7.21, R7.23 et
 
 **Vocabulaire anglais.** Les termes de ce chapitre, avec leur nom anglais (leur définition courte est dans `annexes/glossaire.md`) : approximation affine (*linear approximation*) ; asymptote (*asymptote*) ; continuité (*continuity*) ; dérivée, fonction dérivée (*derivative*) ; dichotomie (*bisection*) ; extremum local, global (*local, global extremum*) ; forme indéterminée (*indeterminate form*) ; grand O (*big O*) ; limite à droite, à gauche (*right-hand, left-hand limit*) ; limite d'une fonction (*limit of a function*) ; nombre dérivé (*derivative at a point*) ; quantité conjuguée (*conjugate*) ; règle de la chaîne (*chain rule*) ; règle du produit, du quotient (*product rule, quotient rule*) ; sécante (*secant line*) ; tableau de variations (*variation table (sign chart)*) ; tangente (*tangent line*) ; taux d'accroissement (*rate of change, difference quotient*) ; théorème des valeurs intermédiaires (*intermediate value theorem*).
 
-🎞️ **Voir et manipuler.** Le §3 a une animation : la sécante qui pivote vers la tangente. Un explorateur interactif : [`visuels/derivee.html`](../../visuels/derivee.html) (la sécante, la tangente, h → 0, le zoom, la courbe de f′). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("derivee")`. Sa liste « À observer » se fait après le §4, crayon en main.
+🎞️ **Voir et manipuler.** Deux animations : la dichotomie qui coupe l'intervalle en deux (§2) et la sécante qui pivote vers la tangente (§3). Un explorateur interactif : [`visuels/derivee.html`](../../visuels/derivee.html) (la sécante, la tangente, h → 0, le zoom, la courbe de f′). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("derivee")`. Sa liste « À observer » se fait après le §4, crayon en main.
 
 ## Objectifs d'apprentissage
 
@@ -170,6 +174,10 @@ Le théorème dit qu'un zéro existe, pas où il est. La **dichotomie** (*bisect
 Après 4 étapes, le zéro est dans un intervalle de longueur $\frac{1}{16}$ ; il vaut environ 0,6823. À chaque étape, la longueur est **divisée par 2** : après $n$ étapes, elle vaut $\frac{b - a}{2^n}$. Pour descendre sous $10^{-6}$ en partant d'un intervalle de longueur 1, il faut $2^n \ge 10^6$, soit $n \ge \log_2(10^6) \approx 19{,}9$ : **20 étapes** (R6 §4). La dichotomie est lente mais sûre : elle marche pour toute fonction continue qui change de signe. Tu la programmeras en R7.19.
 
 ![La dichotomie sur x³ + x − 1 : quatre intervalles emboîtés autour du zéro](figures/dichotomie.png)
+
+![Animation : la dichotomie sur x³ + x − 1 dans [0 ; 1], huit étapes : à chaque étape le milieu, le signe de f au milieu, la moitié gardée ; les intervalles emboîtés s'empilent sous l'axe, et la longueur, à droite, est divisée par 2 à chaque étape](figures/dichotomie_anim.gif)
+
+🧭 **Image mentale.** La dichotomie, c'est le jeu du « plus grand, plus petit » : on devine le milieu, on apprend de quel côté est la réponse, on recommence. Chaque question gagne un bit ; dix questions divisent l'incertitude par 1 024. La même idée range un dictionnaire, trouve un mot dans une liste triée et règle un pas de descente (M19).
 
 🔗 **Dans workbookIA** — les bibliothèques de calcul (`scipy.optimize`) proposent la dichotomie, et des méthodes plus rapides qui s'y ramènent quand elles échouent. La même idée, « couper l'espace de recherche en deux », est celle des questions oui ou non de R6 et de la recherche dans une liste triée (§9).
 

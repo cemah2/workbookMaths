@@ -1,12 +1,12 @@
 # PROGRESS : état de la génération de workbookMaths
 
-*Tenu par Claude à chaque session (BIBLE §19). Dernière mise à jour : 2026-12-03, session 80 (audit pédagogique et visuels : tranche 1).*
+*Tenu par Claude à chaque session (BIBLE §19). Dernière mise à jour : 2026-12-03, session 80 (audit pédagogique et visuels : tranches 1 et 2).*
 
 ## Prochaine étape
 
 ✅ **La génération est terminée** (79 sessions, du 2026-11-06 au 2026-11-21) : tout le parcours est publié, ≈ 711 h en parcours complet, ≈ 517 h en parcours essentiel (`docs/PARCOURS.md`).
 
-🎞️ **Programme d'amélioration visuelle en cours** (depuis la session 80, `docs/AMELIORATION.md`) : la tranche 1 (infrastructure, 14 animations, 9 explorateurs, cartes et plan thématique) est publiée ; la **tranche 2** est la partie 0 (R0 à R9 : animations, explorateurs et schémas d'idée pour le public « lycée lointain »), puis une tranche par partie. Une session de tranche suit la recette du §3 de `docs/AMELIORATION.md` et les règles de `CLAUDE.md` (« Visuels »).
+🎞️ **Programme d'amélioration visuelle en cours** (depuis la session 80, `docs/AMELIORATION.md`) : les tranches 1 (infrastructure, cartes et plan thématique) et 2 (partie 0 ; la carte du chapitre dans chaque fiche) sont publiées : 22 animations, 15 explorateurs, 49 cartes de chapitre ; la **tranche 3** est la partie I (M02a à M06 : sommes de Riemann, galerie de lois, tableau de contingence, plan tangent, code préfixe…), puis une tranche par partie. Une session de tranche suit la recette du §3 de `docs/AMELIORATION.md` et les règles de `CLAUDE.md` (« Visuels »).
 
 ➡️ **À l'apprenant** : la validation sur Colab au premier jour (la section « À valider sur Colab » ci-dessous), puis R0 (`python tools/start_chapter.py --init`, puis `python tools/start_chapter.py R0`). Une session de Claude ne vient plus qu'à la demande (modèles dans `docs/METHODE.md` §2) : corriger une erreur signalée, répondre à un retour (il va dans « Calibrage »), corriger ton travail une fois poussé sur GitHub (`00_setup/COLAB.md` §3), ou suivre une évolution de workbookIA (`git ls-remote https://github.com/cemah2/workbookia refs/heads/main`, comparé au commit de `docs/syllabus/workbookia_notions.json`). Elle ne change aucun ID, aucun stub publié ni aucune bonne réponse. workbookIA se lit par Read, Grep et Glob seulement, par le coordinateur comme par les sous-agents.
 
@@ -259,6 +259,16 @@ La partie VI est complète : M25a à M28 et CP6. La partie VII (bonus : MB2 à M
 **À retenir pour R3 à R9** : les vérifications qui appellent le code de l'apprenant passent par `checked` (de `wbm.nbtools`), pour qu'une erreur de son code ne bloque pas « Run all » ; un ensemble de solutions s'enregistre avec 6 décimales quand une fraction non décimale est attendue ; tester aussi les cas dégénérés pour **tous** les sens ou toutes les branches (un test oublié laisse passer un code faux) ; une réponse qu'il faut **arrondir** (ou un décimal exact) s'enregistre en `kind="fraction"` (ou avec plus de décimales que demandé), sinon une valeur non arrondie passe ; un exemple de forme ne doit être la réponse d'aucune question du chapitre (`tests/infra/test_examples_are_not_answers.py`) ; un test d'algorithme dont la version naïve ne finit jamais passe par `_within` (limite de temps, voir `tests/test_r1_arith.py`) ; chaque groupe de tests lancé par le notebook inclut le test qui interdit les outils tout faits (`or test_arith_uses`) ; les cas `ValueError` passent par `_expect_value_error` (une autre exception dit d'abord ce qui était attendu).
 
 **À retenir pour R1 à R9** : ne reprendre aucun nombre ni aucune donnée du test de positionnement (sujet : `positionnement/01_sujet.md`) ; en R5, le 🔮 prévu sur une suite uₙ₊₁ = ½uₙ + 1 est proche de POS.10 (vₙ₊₁ = ½vₙ + 3) : changer ses nombres. Les messages génériques de `wbm` hérités de workbookIA parlent parfois ML ou Python (« indice (1,) », « arrondis avec round() », « vérifie-le avec SymPy ») : les adapter à la partie 0 si un chapitre en souffre.
+
+## Session 80, suite (2026-12-03) : tranche 2, la partie 0, et la carte du chapitre ✅
+
+**Demande** : « pousse directement toi-même et continue ». La PR #1 est fusionnée (avance rapide) ; la suite va sur `main`.
+
+**Fait** : (1) 8 animations : `zoom_droite` (R1), `carre_somme_anim` (R2), `geometrique_raison` et `lissage_anim` (R5), `croissances_zoom` (R6), `dichotomie_anim` (R7), `simulation_somme` (R8), `cercle_trigo_anim` (R9) ; 4,6 Mo de GIF en tout pour 22 animations ; (2) 6 explorateurs : `balance_equation` (R2), `transformer_courbe` (R3), `somme_sigma` (R4), `suites` (R5), `echelle_log` (R6), `arbre_probas` (R8), sur les exemples des fiches (7x − 4 = 3x + 10, les six valeurs 14, 11, 17, 20, 23, 14, la pluie et le bus…) ; (3) encadrés 🎞️ dans R1 à R9 et 🧭 dans R1, R2, R5, R6, R7, R8, R9 ; (4) `tools/visuels/cartes_chapitre.py` : la carte du chapitre (SVG) de chacune des 49 fiches, insérée avant « Comment utiliser ce chapitre » ; (5) catalogue, index, tests (`test_chapter_cards_exist_are_fresh_and_embedded`), README, BIBLE §24, `CLAUDE.md`, `docs/AMELIORATION.md` (tranche 2 cochée, reliquats notés).
+
+**Vérification** : chaque GIF et chaque page regardés en navigateur sans tête ; `pytest tests/infra` vert ; `mdmath --check` vert sur les 49 fiches ; `index.py --check`, `cartes.py --check`, `cartes_chapitre.py --check` verts.
+
+**À retenir** : (a) un préréglage d'explorateur ne doit pas tomber sur un point fixe (la toile d'araignée n'y bouge plus) ; (b) `-0` s'affiche « −0 » en français : arrondir à 0 avant `toLocaleString` ; (c) `set_xticklabels` et un `FuncFormatter` : seul le `ScalarFormatter` par défaut est remplacé par le kit ; (d) R0 est hors des cartes de notions (`cartes.OUTSIDE`) mais a sa carte de chapitre (`SKIP` dans `cartes_chapitre.py`).
 
 ## Session 80 (2026-12-03) : audit pédagogique et visuels, tranche 1 ✅
 

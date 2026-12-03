@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Échelle logarithmique : voir le petit et le grand ensemble — workbookMaths · R6</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>L'échelle logarithmique : une graduation par facteur 10 (ou 2, ou e)</h1>
+  <p class="lead">Les mêmes données, avec un axe vertical linéaire (chaque graduation ajoute la même quantité) ou logarithmique (chaque graduation <b>multiplie</b> par la même quantité). Une croissance géométrique y devient une droite ; des valeurs de tailles très différentes y tiennent sur un même dessin.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/r6_exp_log/01_fiche.md">R6 §4 à §6</a> (logarithmes, changement de base, croissances comparées, échelles log) · <a href="../chapitres/r5_suites/01_fiche.md">R5 §3</a> (suites géométriques) · <a href="../chapitres/m05a_derivees_taylor/01_fiche.md">M05a §6</a> (les flottants sont rangés en échelle log) · <a href="../chapitres/m22_recurrences/01_fiche.md">M22</a> (gradients qui s'évanouissent).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="520"></canvas></div>
+  <aside class="controls">
+    <div class="ctl"><label>Données <span></span></label>
+      <select id="data">
+        <option value="geo">y = 3 × 2ᵗ, t de 0 à 10 (la fiche, §6)</option>
+        <option value="planets">distance des planètes au Soleil (millions de km)</option>
+        <option value="bytes">tailles : octet, Ko, Mo, Go, To, Po</option>
+        <option value="bact">bactéries qui doublent toutes les 20 min (6 h)</option>
+        <option value="decay">un signal multiplié par 0,8 à chaque couche (30 couches)</option>
+        <option value="mixed">croissance qui ralentit : 1 000 × t^0,6</option>
+      </select></div>
+    <div class="ctl"><label>axe vertical <span></span></label>
+      <div class="row"><label class="chk"><input type="radio" name="scale" value="lin" checked> linéaire</label><label class="chk"><input type="radio" name="scale" value="log"> logarithmique</label></div></div>
+    <div class="ctl"><label>base du logarithme affichée <output id="base-out">10</output></label><input type="range" id="base" min="0" max="2" step="1" value="2"><div class="hint">2, e ou 10 : les graduations changent, pas la forme</div></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="slope" checked> montrer la pente en échelle log</label></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>y = 3 × 2ᵗ en échelle linéaire : seuls les trois derniers points se voient, les premiers sont écrasés sur l'axe. Passe en logarithmique : les onze points sont <b>alignés</b>. Une croissance géométrique est une droite en échelle log, de pente log(q) par pas.</li>
+    <li>Change la base du logarithme (2, e, 10) : les étiquettes de l'axe changent, pas l'alignement. Le choix de la base est un choix d'unité (R6 §4 : changer de base, c'est multiplier par une constante).</li>
+    <li>Les planètes : en linéaire, Mercure, Vénus, Terre et Mars se confondent ; en log, chaque planète a sa place. L'échelle log sert à voir ensemble le petit et le grand.</li>
+    <li>Tailles de fichiers : en log, les marches sont égales : chaque unité est 1 000 fois la précédente, soit 3 graduations en base 10, soit ≈ 10 en base 2 (2¹⁰ = 1 024 ≈ 10³).</li>
+    <li>Le signal multiplié par 0,8 : une droite <b>descendante</b> en log. À la couche 30, il reste 0,8³⁰ ≈ 0,1 % du signal : c'est l'évanouissement du gradient, lisible d'un coup d'œil en log, invisible en linéaire après la couche 10 (R5 §3, puis M22).</li>
+    <li>1 000 × t^0,6 : en log, ce n'est <b>pas</b> une droite (sauf si l'axe horizontal passe aussi en log : une loi de puissance est une droite en log-log, pas en semi-log). Une courbe qui s'aplatit en échelle semi-log, c'est une croissance plus lente qu'une exponentielle.</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=2)=>(Math.abs(v)<1e-12?0:v).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d});
+const D={
+ geo:{x:[...Array(11).keys()], y:[...Array(11).keys()].map(t=>3*Math.pow(2,t)), xl:'t', yl:'y', labels:null, title:'y = 3 × 2ᵗ'},
+ planets:{x:[1,2,3,4,5,6,7,8], y:[58,108,150,228,778,1427,2871,4495], xl:'', yl:'millions de km', labels:['Mercure','Vénus','Terre','Mars','Jupiter','Saturne','Uranus','Neptune'], title:'distance moyenne au Soleil'},
+ bytes:{x:[0,1,2,3,4,5], y:[1,1e3,1e6,1e9,1e12,1e15], xl:'', yl:'octets', labels:['octet','Ko','Mo','Go','To','Po'], title:'unités de taille (1 Ko = 1 000 octets)'},
+ bact:{x:[...Array(19).keys()].map(i=>i*20), y:[...Array(19).keys()].map(i=>100*Math.pow(2,i)), xl:'minutes', yl:'bactéries', labels:null, title:'100 bactéries, population doublée toutes les 20 min'},
+ decay:{x:[...Array(31).keys()], y:[...Array(31).keys()].map(i=>Math.pow(0.8,i)), xl:'couche', yl:'signal restant', labels:null, title:'un signal multiplié par 0,8 à chaque couche'},
+ mixed:{x:[...Array(31).keys()].map(i=>i+1), y:[...Array(31).keys()].map(i=>1000*Math.pow(i+1,0.6)), xl:'t', yl:'y', labels:null, title:'y = 1 000 × t^0,6 (une puissance, pas une exponentielle)'}
+};
+let key='geo';
+function base(){ return [2,Math.E,10][+$('base').value]; }
+function baseName(){ return ['2','e','10'][+$('base').value]; }
+function draw(){
+  const d=D[key], log=document.querySelector('input[name=scale]:checked').value==='log', b=base();
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  const L=80,R=W-20,T=40,B=H-50;
+  const xs=d.x, ys=d.y; const xlo=Math.min(...xs), xhi=Math.max(...xs);
+  const X=x=>L+(x-xlo)/((xhi-xlo)||1)*(R-L);
+  let Y, ylo, yhi;
+  if(log){ const lv=ys.map(v=>Math.log(v)/Math.log(b)); ylo=Math.floor(Math.min(...lv)); yhi=Math.ceil(Math.max(...lv)); if(yhi===ylo) yhi=ylo+1; Y=v=>B-((Math.log(v)/Math.log(b))-ylo)/(yhi-ylo)*(B-T); }
+  else { ylo=0; yhi=Math.max(...ys)*1.05; Y=v=>B-(v-ylo)/(yhi-ylo)*(B-T); }
+  ctx.strokeStyle='#eeede9'; ctx.fillStyle='#8a8884'; ctx.font='11px system-ui';
+  if(log){ for(let e=ylo;e<=yhi;e++){ const v=Math.pow(b,e); ctx.beginPath(); ctx.moveTo(L,Y(v)); ctx.lineTo(R,Y(v)); ctx.stroke(); const lab = baseName()==='e' ? `e^${e}` : (baseName()==='10' ? `10^${e}` : `2^${e}`); ctx.fillText(lab+(Math.abs(e)<=6&&baseName()!=='e'? `  (${fr(v,3)})`:''), 4, Y(v)+4); if(yhi-ylo<=12) for(let k=2;k<b&&k<10;k++){ const vv=Math.pow(b,e)*k; if(Math.log(vv)/Math.log(b)<=yhi){ ctx.strokeStyle='#f6f5f2'; ctx.beginPath(); ctx.moveTo(L,Y(vv)); ctx.lineTo(R,Y(vv)); ctx.stroke(); ctx.strokeStyle='#eeede9'; } } } }
+  else { const step=niceStep(yhi); for(let v=0;v<=yhi;v+=step){ ctx.beginPath(); ctx.moveTo(L,Y(v)); ctx.lineTo(R,Y(v)); ctx.stroke(); ctx.fillText(big(v), 4, Y(v)+4); } }
+  ctx.strokeStyle='#9a9893'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(L,B); ctx.lineTo(R,B); ctx.moveTo(L,T-10); ctx.lineTo(L,B); ctx.stroke();
+  // slope line in log scale for geometric data
+  if(log && $('slope').checked && (key==='geo'||key==='bact'||key==='decay'||key==='bytes')){ ctx.strokeStyle='#1baf7a'; ctx.setLineDash([6,4]); ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(X(xs[0]),Y(ys[0])); ctx.lineTo(X(xs[xs.length-1]),Y(ys[ys.length-1])); ctx.stroke(); ctx.setLineDash([]); const ratio=ys[1]/ys[0]; const dx=xs[1]-xs[0]; ctx.fillStyle='#1baf7a'; ctx.font='12.5px system-ui'; const msg=`une droite : à chaque pas de ${fr(dx)} ${d.xl}, y est multiplié par ${fr(ratio,3)}, soit + log${baseName()==='e'?'':baseName()}(${fr(ratio,3)}) = ${fr(Math.log(ratio)/Math.log(b),3)} graduation(s)`; if(ys[ys.length-1]>ys[0]){ ctx.textAlign='right'; ctx.fillText(msg, R-6, B-12); ctx.textAlign='left'; } else { ctx.fillText(msg, L+10, B-12); } }
+  // data
+  ctx.strokeStyle='rgba(42,120,214,.4)'; ctx.lineWidth=1.3; ctx.beginPath(); xs.forEach((x,i)=>{ i?ctx.lineTo(X(x),Y(ys[i])):ctx.moveTo(X(x),Y(ys[i])); }); ctx.stroke();
+  xs.forEach((x,i)=>{ ctx.fillStyle='#2a78d6'; ctx.beginPath(); ctx.arc(X(x),Y(ys[i]),5.5,0,7); ctx.fill(); if(d.labels){ ctx.fillStyle='#52514e'; ctx.font='11.5px system-ui'; ctx.fillText(d.labels[i], X(x)-16, B+16); } else if(xs.length<=11||i%5===0){ ctx.fillStyle='#8a8884'; ctx.font='11px system-ui'; ctx.fillText(fr(x), X(x)-6, B+16); } });
+  ctx.fillStyle='#0b0b0b'; ctx.font='bold 13px system-ui'; ctx.fillText(`${d.title} — axe vertical ${log?'LOGARITHMIQUE (base '+baseName()+')':'LINÉAIRE'}`, L, 20);
+  ctx.fillStyle='#52514e'; ctx.font='12px system-ui'; ctx.fillText(d.xl, R-30, B+34); ctx.save(); ctx.translate(14,(T+B)/2); ctx.rotate(-Math.PI/2); ctx.fillText(d.yl, -30, 0); ctx.restore();
+  const ratio = ys.length>1 ? ys[ys.length-1]/ys[0] : 1;
+  $('read').innerHTML = `plus petite valeur : <b>${big(Math.min(...ys))}</b><br>plus grande : <b>${big(Math.max(...ys))}</b><br>rapport : <b>${big(Math.max(...ys)/Math.min(...ys))}</b> (soit ${fr(Math.log10(Math.max(...ys)/Math.min(...ys)),1)} ordres de grandeur)<br><span class="hint">en linéaire, un rapport de 1 000 écrase tout ce qui est en bas ; en log, chaque facteur 10 prend la même place</span>`;
+}
+function big(v){ if(v>=1e6||v<1e-3&&v>0) return v.toExponential(2).replace('.',',').replace('e+','·10^').replace('e-','·10^−'); return fr(v,3); }
+function niceStep(span){ const raw=span/8, p=Math.pow(10,Math.floor(Math.log10(raw))); const c=raw/p; return (c<1.5?1:c<3.5?2:c<7.5?5:10)*p; }
+$('data').onchange=e=>{key=e.target.value; draw();};
+document.querySelectorAll('input[name=scale]').forEach(r=>r.onchange=draw);
+$('base').oninput=()=>{ $('base-out').textContent=baseName(); draw(); };
+$('slope').onchange=draw;
+draw();
+})();
+</script>
+</body>
+</html>
