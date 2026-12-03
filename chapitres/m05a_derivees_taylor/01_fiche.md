@@ -33,6 +33,8 @@
 
 Parcours essentiel : tout sauf M05a.Q4, M05a.R3, M05a.3, M05a.5, M05a.8, M05a.11 à M05a.13, M05a.16, M05a.20, M05a.21, M05a.23 à M05a.25 et M05a.27 à M05a.29. Le reste de Taylor (fin du §3), la convergence de Newton (fin du §4) et la représentation binaire des flottants (début du §6) se lisent en survol.
 
+🎞️ **Voir et manipuler.** Deux animations : les polynômes de Taylor d'ordre croissant (§3) et les pas de Newton (§4). Un explorateur interactif : [`visuels/derivee.html`](../../visuels/derivee.html) (le taux d'accroissement pour un petit h, qui est exactement la différence finie du §5). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("derivee")`. Reviens-y au §5 et au §7, quand il s'agit de choisir h.
+
 ## Guide de lecture de MML
 
 *Mathematics for Machine Learning* (MML) ouvre son chapitre 5, *Vector Calculus*, par le cas d'une seule variable : le **§5.1**, *Differentiation of Univariate Functions*. Lis-le en deux fois :
@@ -165,6 +167,10 @@ Exemple : $\sqrt{1{,}2}$ sans calculatrice. Avec $P_2$ de $\sqrt{1 + x}$ en 0 et
 
 ![Les polynômes de Taylor d'ordre 2, 4 et 6 de cos en 0 : plus l'ordre monte, plus loin ils suivent la courbe](figures/taylor_cos.png)
 
+![Animation : les polynômes de Taylor de cos en 0, d'ordre 0, 2, 4, …, 14, chacun collé à la courbe plus loin que le précédent, puis décrochant](figures/taylor_ordres.gif)
+
+🧭 **Image mentale.** Un polynôme de Taylor est un portrait-robot de la fonction fait depuis un seul point : sa valeur, puis sa pente, puis sa courbure, puis… Chaque ordre ajoute un trait, et le portrait reste ressemblant plus loin du point. Mais loin du point, tous les portraits finissent par mentir : monter l'ordre n'achète que de la distance, jamais la fonction entière.
+
 Sur la figure, en $x = 1{,}5$ : $P_2 = -0{,}125$, $P_4 \approx 0{,}0859$, $P_6 \approx 0{,}0701$, pour $\cos 1{,}5 \approx 0{,}0707$. Près de $a$, quelques termes suffisent ; loin de $a$, il en faut beaucoup plus.
 
 ### Le reste : combien se trompe-t-on ?
@@ -205,6 +211,10 @@ Exemple : calculer $\ln 3$ sans touche `ln`, en résolvant $e^x - 3 = 0$. Avec $
 À partir de $k = 2$, le nombre de décimales justes **double** à chaque pas.
 
 ![La méthode de Newton sur eˣ − 3 depuis x0 = 2 : chaque tangente coupe l'axe au point suivant](figures/newton.png)
+
+![Animation : les trois premiers pas de Newton sur eˣ − 3 depuis x₀ = 2, une tangente à la fois ; à droite, l'erreur |xₖ − ln 3| en échelle logarithmique, qui s'écrase : 0,9 ; 0,3 ; 0,04 ; 0,0009 ; 4 × 10⁻⁷](figures/newton_pas.gif)
+
+🧭 **Image mentale.** Newton fait confiance à la tangente : « si la courbe était cette droite, la racine serait là ». Il y va, retrace la tangente, recommence. Près d'une racine simple, la courbe ressemble de plus en plus à sa tangente, et chaque pas double à peu près le nombre de décimales justes : c'est la convergence quadratique de la figure de droite.
 
 ```python
 >>> import math

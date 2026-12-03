@@ -33,6 +33,8 @@
 
 Parcours essentiel : tout sauf M04.Q6, M04.Q7, M04.R3, M04.7, M04.9, M04.11, M04.12, M04.13, M04.15, M04.16, M04.20 à M04.23 et M04.25 à M04.27. La famille exponentielle (§7) et l'échantillonnage de Thompson (§8) se lisent en survol.
 
+🎞️ **Voir et manipuler.** Le §6 a une animation : l'a posteriori Beta mis à jour impression après impression. Un explorateur interactif : [`visuels/bayes_beta.html`](../../visuels/bayes_beta.html) (l'a priori Beta(a, b), des tirages un par un ou par cent, l'a posteriori, l'intervalle de crédibilité). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("bayes_beta")`. Sa liste « À observer » se fait après le §6.
+
 ## Guide de lecture de MML
 
 *Mathematics for Machine Learning* (MML) traite ces notions dans trois blocs :
@@ -311,6 +313,10 @@ Pour l'imprimante : $\theta$ est entre 5,5 % et 36,3 % avec la probabilité 0,95
 **Il rétrécit comme $\frac{1}{\sqrt{n}}$.** L'écart-type de $\mathrm{Beta}(a + k, b + n - k)$ est proche de $\sqrt{\frac{\hat{\theta}(1 - \hat{\theta})}{n}}$ quand $n$ est grand, comme l'erreur type d'une proportion (M02c §7) : quatre fois plus de données divisent la largeur de l'intervalle par deux environ (M04.23).
 
 ![L'a posteriori se resserre quand les impressions s'accumulent](figures/resserrement.png)
+
+![Animation : à partir de l'a priori Beta(2, 8), l'a posteriori sur le taux d'échec de l'imprimante après 0, 1, 2, …, 48 impressions ; chaque échec pousse la courbe vers la droite, chaque réussite vers la gauche, et la courbe se resserre ; sous l'axe, les impressions dans l'ordre, vertes ou rouges](figures/beta_mise_a_jour.gif)
+
+🧭 **Image mentale.** La loi Beta(a, b) est un **compteur avec un flou** : a − 1 fois l'événement de probabilité θ déjà « vu » (ici l'échec de l'imprimante), b − 1 fois son contraire, l'a priori comptant comme des observations fictives ; et une bosse d'autant plus étroite que le total a + b est grand. Observer, c'est incrémenter un compteur ; douter, c'est la largeur de la bosse.
 
 ⚠️ **Erreur classique.** Prendre le MAP pour la moyenne, ou croire que l'intervalle de crédibilité et l'intervalle de confiance de M02c disent la même chose : le premier porte sur le paramètre, sachant les données qu'on a ; le second sur la méthode, répétée sur d'autres échantillons (§8). Autre piège : calculer le mode d'un a posteriori $\mathrm{Beta}(a, b)$ avec $a \le 1$ par la formule générale.
 

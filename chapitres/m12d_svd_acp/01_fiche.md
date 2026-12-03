@@ -33,6 +33,8 @@
 
 Parcours essentiel : tout sauf M12d.2, M12d.5, M12d.11, M12d.12, M12d.15 à M12d.17, M12d.19, M12d.21 à M12d.24, M12d.E1, M12d.E2, M12d.28, M12d.32, M12d.33 et M12d.35 à M12d.37. La pseudo-inverse (§4) s'y lit sans ses démonstrations ; la compression d'images se voit dans le 🔮 M12d.31.
 
+🎞️ **Voir et manipuler.** Deux animations : la SVD d'une matrice 2 × 2 jouée en trois temps (§2) et une image reconstruite rang après rang (§3). Un explorateur interactif : [`visuels/matrice_2x2.html`](../../visuels/matrice_2x2.html) (le cercle unité et son ellipse image, pour n'importe quelle matrice que tu règles). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("matrice_2x2")`. Compare les axes de l'ellipse aux droites propres : ils coïncident pour une matrice symétrique seulement.
+
 ## Guide de lecture de MML
 
 *Mathematics for Machine Learning* (MML) traite ce chapitre à deux endroits : la fin de son chapitre 4, *Matrix Decompositions*, et son chapitre 10, *Dimensionality Reduction with Principal Component Analysis* :
@@ -141,6 +143,10 @@ Une application linéaire quelconque n'est donc rien de plus qu'un changement de
 
 ![La SVD de A, de lignes (6, 4) et (1, −6), en trois étapes : le cercle unité et v₁, v₂ ; Vᵀ les envoie sur e₁, e₂ (une symétrie, det V = −1) ; S étire les axes de 8 et de 5 ; U tourne l'ellipse, de demi-axes 8 u₁ et 5 u₂. Les couleurs suivent chaque point du cercle](figures/svd_geometrie.png)
 
+![Animation : pour M = (2 1 ; 0,5 1,5), le cercle unité est d'abord tourné par Vᵀ (v₁ et v₂ viennent sur e₁ et e₂), puis étiré par Σ le long des axes (de s₁ ≈ 2,56 et s₂ ≈ 0,98), puis tourné par U : il arrive sur l'ellipse M(cercle), en pointillés depuis le début](figures/svd_cercle.gif)
+
+🧭 **Image mentale.** Toute application linéaire envoie un cercle sur une ellipse. Les demi-axes de l'ellipse sont les valeurs singulières, leurs directions les $\mathbf{u}_i$, et les points du cercle qui y arrivent les $\mathbf{v}_i$. Retenir la SVD, c'est retenir cette ellipse : $s_1$ est le plus fort étirement possible, $s_r$ le plus faible, et leur rapport, le conditionnement (§4), dit à quel point l'ellipse est aplatie.
+
 ### L'image de la sphère unité
 
 Le cercle unité a pour image une **ellipse** de demi-axes $s_1\mathbf{u}_1$ et $s_2\mathbf{u}_2$ ; en dimension $n$, la sphère unité devient un ellipsoïde (aplati si $r < n$) de demi-axes $s_i\mathbf{u}_i$. Pour l'exemple, l'ellipse a ses demi-axes de longueurs 8 et 5 le long de $(3, -2)$ et $(2, 3)$, et son aire $\pi \times 8 \times 5 = 40\pi$ est bien $|\det\mathbf{A}|$ fois celle du disque (M12c §1). Les deux matrices orthogonales n'y changent ni longueurs ni aires ; ici $\det\mathbf{V} = -1$ et $\det\mathbf{U} = +1$, d'où $\det\mathbf{A} < 0$ : l'application retourne l'orientation.
@@ -181,6 +187,10 @@ Aucune matrice de rang $k$ n'est plus proche de $\mathbf{A}$ ; l'erreur est l'é
 Stocker $\mathbf{A}_k$ demande $k$ vecteurs $\mathbf{u}_i$ ($m$ nombres chacun), $k$ vecteurs $\mathbf{v}_i$ ($n$ nombres) et $k$ valeurs singulières : $k(m + n + 1)$ nombres au lieu de $mn$. C'est rentable tant que $k < \frac{mn}{m + n + 1}$, et très rentable quand les valeurs singulières décroissent vite. Une image en niveaux de gris est une matrice : la figure en montre une de $120 \times 160$ pixels, que le rang 20 reconstruit à 96 % de son énergie avec 29 % des nombres.
 
 ![Une image synthétique de 120 × 160 pixels et ses approximations de rang 1, 5 et 20 ; en dessous, ses valeurs singulières (échelle logarithmique) et la part d'énergie gardée selon le rang. Le niveau de gris moyen est retiré avant la SVD, puis rajouté pour l'affichage](figures/rang_faible.png)
+
+![Animation : la même image reconstruite avec k = 1, 2, 3, …, 40 valeurs singulières ; l'image se précise, le nombre de valeurs stockées reste petit (9 % de l'image pour k = 6), et la part d'énergie gardée grimpe vers 1 sur la courbe de droite](figures/rang_faible_k.gif)
+
+🧭 **Image mentale.** Une image, c'est une pile de calques classés du plus important au plus anodin : les premiers portent les grandes zones claires et sombres, les derniers le grain. Garder k calques, c'est la compression ; l'énergie oubliée est exactement la somme des carrés des calques retirés (Eckart-Young).
 
 ⚠️ **Erreur classique.** Juger une compression par l'énergie gardée sans avoir centré. L'énergie d'une image brute est dominée par son niveau de gris moyen, que la première couche suffit à rendre : sans le retirer, la même image a déjà 95 % de son énergie au rang 1, ce qui ne dit rien de sa qualité. On centre d'abord (en retirant la moyenne), et l'on regarde aussi l'image : la norme de Frobenius n'est pas la perception.
 

@@ -37,6 +37,8 @@ Parcours essentiel : tout sauf R7.Q8, R7.R3, R7.2, R7.13, R7.18, R7.21, R7.23 et
 
 **Vocabulaire anglais.** Les termes de ce chapitre, avec leur nom anglais (leur définition courte est dans `annexes/glossaire.md`) : approximation affine (*linear approximation*) ; asymptote (*asymptote*) ; continuité (*continuity*) ; dérivée, fonction dérivée (*derivative*) ; dichotomie (*bisection*) ; extremum local, global (*local, global extremum*) ; forme indéterminée (*indeterminate form*) ; grand O (*big O*) ; limite à droite, à gauche (*right-hand, left-hand limit*) ; limite d'une fonction (*limit of a function*) ; nombre dérivé (*derivative at a point*) ; quantité conjuguée (*conjugate*) ; règle de la chaîne (*chain rule*) ; règle du produit, du quotient (*product rule, quotient rule*) ; sécante (*secant line*) ; tableau de variations (*variation table (sign chart)*) ; tangente (*tangent line*) ; taux d'accroissement (*rate of change, difference quotient*) ; théorème des valeurs intermédiaires (*intermediate value theorem*).
 
+🎞️ **Voir et manipuler.** Le §3 a une animation : la sécante qui pivote vers la tangente. Un explorateur interactif : [`visuels/derivee.html`](../../visuels/derivee.html) (la sécante, la tangente, h → 0, le zoom, la courbe de f′). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("derivee")`. Sa liste « À observer » se fait après le §4, crayon en main.
+
 ## Objectifs d'apprentissage
 
 À la fin du chapitre, tu sais :
@@ -203,6 +205,10 @@ Quand $h$ se rapproche de 0, de part et d'autre, le taux se rapproche de 4.
 Ici, $f'(3) = 4$. Géométriquement, quand $h \to 0$, la sécante pivote autour du point $(a \mkern5mu ;\mkern5mu  f(a))$ et se rapproche d'une droite limite, la **tangente** (§4) : $f'(a)$ est sa pente.
 
 ![Trois sécantes issues du point (3 ; 3), qui pivotent vers la tangente à mesure que h rétrécit](figures/secantes.png)
+
+![Animation : la sécante issue de (3 ; 3) pivote à mesure que h décroît de 1,5 à 0,02 ; à droite, la pente de la sécante, 4 + h, descend vers f′(3) = 4](figures/secante_tangente.gif)
+
+🧭 **Image mentale.** Zoome sur n'importe quelle courbe lisse, autant que tu veux : vue d'assez près, elle devient une droite. La dérivée en un point est la pente de cette droite-là, et « dérivable » veut dire « ressemble à une droite quand on zoome ». Un coin, comme $\lvert x \rvert$ en 0, ne devient jamais une droite, si fort qu'on zoome : pas de dérivée. (Case « zoomer » de l'explorateur.)
 
 **Trois lectures d'un nombre dérivé.** Si $f'(a) = 4$, comme ici :
 - une **vitesse** : au voisinage de $a$, un petit pas de $x$ est reproduit environ 4 fois par $f(x)$ ; un pas de 0,01 change $f$ d'environ 0,04 ;

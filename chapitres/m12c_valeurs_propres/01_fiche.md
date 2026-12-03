@@ -33,6 +33,8 @@
 
 Parcours essentiel : tout sauf M12c.Q7, M12c.2, M12c.6, M12c.9, M12c.12, M12c.14, M12c.16, M12c.18, M12c.21 à M12c.24, M12c.E1, M12c.E2, M12c.32 et M12c.34 à M12c.36. La méthode de la puissance (§5) se fait dans le notebook ; l'élimination sur une matrice 4 × 4 et les démonstrations les plus longues sont hors parcours.
 
+🎞️ **Voir et manipuler.** Deux animations : un vecteur qui fait le tour du cercle et son image par A (§3), et la méthode de la puissance pas à pas (§5). Un explorateur interactif : [`visuels/matrice_2x2.html`](../../visuels/matrice_2x2.html) (une matrice 2 × 2 dont on tire les colonnes : quadrillage, déterminant, cercle → ellipse, droites propres ; A = (1 2 ; 3 2) y est préréglée). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("matrice_2x2")`. Sa liste « À observer » se fait après le §6.
+
 ## Guide de lecture de MML
 
 *Mathematics for Machine Learning* (MML) traite ce chapitre au début de son chapitre 4, *Matrix Decompositions* (la suite, la SVD, est pour M12d) :
@@ -164,6 +166,10 @@ Le vecteur nul est exclu (il vérifierait l'égalité pour tout $\lambda$) ; la 
 
 ![À gauche, les points du cercle unité et leurs images par A : la plupart changent de direction ; à droite, les deux directions propres, (2, 3) étirée par 4 et (1, −1) retournée](figures/vecteurs_propres.png)
 
+![Animation : un vecteur unitaire x fait un demi-tour, et la flèche A x tourne avec lui à sa propre allure ; deux fois, les deux flèches s'alignent : x est alors un vecteur propre, A x = 4 x dans la direction (2, 3), A x = −x dans la direction (1, −1)](figures/vecteurs_propres_tour.gif)
+
+🧭 **Image mentale.** Fais tourner un vecteur sur le cercle et regarde son image : elle tourne aussi, mais à sa propre vitesse, tantôt en avance, tantôt en retard. Les vecteurs propres sont les instants où les deux aiguilles se superposent. Une matrice symétrique a ses aiguilles synchronisées sur deux directions perpendiculaires (§6) ; une rotation, sur aucune : ses valeurs propres sont complexes.
+
 ### Le polynôme caractéristique
 
 $\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$ s'écrit $(\mathbf{A} - \lambda\mathbf{I})\mathbf{v} = \mathbf{0}$ : on cherche un vecteur non nul dans le **noyau** de $\mathbf{A} - \lambda\mathbf{I}$ (M12a). Il en existe un si et seulement si cette matrice n'est pas inversible (§1), c'est-à-dire
@@ -259,6 +265,10 @@ et chaque $(\lambda_i/\lambda_1)^k$ tend vers 0. Normaliser à chaque pas ne cha
 **Exemple.** Avec $`\mathbf{A} = \begin{pmatrix} 1 & 2 \cr 3 & 2 \end{pmatrix}`$ et $\mathbf{x}_0 = (1, 0)$, les produits successifs, avant normalisation, sont $(1, 3)$, $(7, 9)$, $(25, 39)$, $(103, 153)$. Normalisés : $\mathbf{x}_1 \approx (0{,}316 ;\ 0{,}949)$, $\mathbf{x}_2 \approx (0{,}614 ;\ 0{,}789)$, $\mathbf{x}_3 \approx (0{,}540 ;\ 0{,}842)$, $\mathbf{x}_4 \approx (0{,}559 ;\ 0{,}830)$, qui s'approchent de $\mathbf{v}_1 = (2, 3)/\sqrt{13} \approx (0{,}555 ;\ 0{,}832)$ en oscillant autour d'elle : $\lambda_2/\lambda_1 = -1/4$ est négatif, la composante sur $\mathbf{v}_2$ change de signe à chaque pas. Les quotients de Rayleigh valent $1$ ; $3{,}4$ ; $4{,}046$ ; $3{,}980$… vers $\lambda_1 = 4$.
 
 ![À gauche, les itérés x₀ à x₄ de la méthode de la puissance pour A, depuis (1, 0), qui s'approchent de la direction de v₁ ; à droite, l'écart à v₁ en échelle logarithmique : des droites de pentes |λ₂/λ₁| = 1/4 et 0,9](figures/puissance.png)
+
+![Animation : la méthode de la puissance sur A depuis (1, 0) ; à chaque pas, la flèche A xₖ, longue, puis sa version ramenée sur le cercle, xₖ₊₁ ; l'angle avec v₁ passe de 56° à 0,0° en huit pas](figures/puissance_iteree.gif)
+
+🧭 **Image mentale.** Multiplier par A, c'est amplifier chaque direction propre par sa valeur propre. Répéter, c'est laisser la plus amplifiée écraser les autres : après k pas, la seconde ne pèse plus que (λ₂/λ₁)ᵏ de la première. Normaliser n'est qu'un zoom arrière pour garder le vecteur à l'écran.
 
 ### Ce qu'il faut savoir
 

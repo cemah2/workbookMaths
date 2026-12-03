@@ -33,6 +33,8 @@ Les §1 et §2 forment le socle (calculer une convolution et une corrélation à
 
 Parcours essentiel : tout sauf M21.Q8, M21.R3, M21.12, M21.13, M21.15, M21.16, M21.E1, M21.21, M21.22, M21.25, M21.28 et M21.29. Le théorème des convolutions circulaires (§4) se lit en survol.
 
+🎞️ **Voir et manipuler.** Deux animations au §2 : la fenêtre qui glisse sur le petit signal de la fiche, et une moyenne mobile sur un signal bruité. Un explorateur interactif : [`visuels/convolution.html`](../../visuels/convolution.html) (un signal à redessiner, des noyaux tout faits (moyenne, dérivée, détecteur de bord), le retournement, le mode « same »). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("convolution")`. Sa liste « À observer » se fait après le §4.
+
 ## Lecture conseillée
 
 Pas de lecture de MML pour ce chapitre : le livre ne traite pas la convolution. La documentation de NumPy sur `numpy.convolve` décrit les trois modes du §2 : lis-la **après le §2**. Celle de SciPy sur `scipy.signal.convolve2d` et `scipy.signal.correlate2d` reprend le §6 en deux dimensions.
@@ -132,6 +134,12 @@ Le **noyau retourné** est $\tilde{\mathbf{w}} = (w_{k-1}, \ldots, w_1, w_0)$, c
 **Exemple (suite).** La convolution $\mathbf{x} \ast \mathbf{w}$, sur les fenêtres complètes, se calcule en faisant glisser $\tilde{\mathbf{w}} = (-2, 1, 3)$ : $(-2) \times 2 + 1 \times 5 + 3 \times (-1) = -2$, puis $-2$, $5$ et $6$. Elle vaut $(-2, -2, 5, 6)$, rien à voir avec $(13, 8, 0, 1)$.
 
 ![Le signal x = (2, 5, −1, 3, 0, 4) et le noyau w = (3, 1, −2) : en haut, la corrélation croisée pose w tel quel sur la fenêtre des cases 1 à 3 et donne 8 ; en bas, la convolution pose le noyau retourné (−2, 1, 3) sur la même fenêtre et donne −2 ; sous chacune, ses quatre valeurs en mode valide](figures/glisser_retourner.png)
+
+![Animation : sur le signal (2, 5, −1, 3, 0, 4) et le noyau (3, 1, −2), la fenêtre se pose, les trois produits s'écrivent, leur somme remplit une case de la sortie, puis la fenêtre glisse d'une case : 13, 8, 0, 1](figures/glisser_anim.gif)
+
+![Animation : un signal bruité de 60 valeurs et une fenêtre de 7 valeurs qui glisse ; la moyenne de la fenêtre se dessine au fur et à mesure, une courbe lisse qui suit la tendance du signal](figures/lissage_anim.gif)
+
+🧭 **Image mentale.** Une convolution est un **tampon** que l'on promène : à chaque position, la même petite recette (multiplier par les poids, sommer) appliquée au voisinage. La recette ne dépend pas de l'endroit : c'est l'équivariance par translation du §4, et la raison pour laquelle un noyau de 3 poids traite un signal de 1 000 cases. Moyenne mobile, dérivée discrète, détecteur de bord ne diffèrent que par la recette.
 
 Deux cas particuliers : si le noyau est **symétrique** ($\tilde{\mathbf{w}} = \mathbf{w}$, comme $(1, -2, 1){}$), convolution et corrélation coïncident ; s'il est **antisymétrique** ($\tilde{\mathbf{w}} = -\mathbf{w}$, comme $(-1, 0, 1){}$), elles sont opposées. Et contrairement à la convolution, la corrélation croisée n'est ni commutative ni associative (∂ M21.12).
 

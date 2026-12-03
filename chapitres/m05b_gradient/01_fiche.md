@@ -33,6 +33,8 @@
 
 Parcours essentiel : tout sauf M05b.Q4, M05b.Q5, M05b.R3, M05b.6, M05b.7, M05b.10 à M05b.13, M05b.16, M05b.20, M05b.23 et M05b.25 à M05b.27. Le plan tangent (§5) et les dérivées secondes (§6) se lisent en survol ; le test du second ordre (§7) se lit en entier.
 
+🎞️ **Voir et manipuler.** Le §8 a une animation : les pas de descente pour deux tailles de pas. Un explorateur interactif : [`visuels/descente_gradient.html`](../../visuels/descente_gradient.html) (une carte de lignes de niveau, le point de départ au clic, le pas η, le champ −∇f). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("descente_gradient")`. Sa liste « À observer » se fait après le §8 ; les points 3 et 6 anticipent M19.
+
 ## Guide de lecture de MML
 
 *Mathematics for Machine Learning* (MML) poursuit son chapitre 5, *Vector Calculus*, par le **§5.2**, *Partial Differentiation and Gradients*. Lis-le en deux fois :
@@ -319,6 +321,10 @@ Exemple : $f(x, y) = (x - 3)^2 + 2\thinspace(y + 1)^2$, de gradient $\nabla f = 
 - En $(0{,}6 ;\ -0{,}4)$ : $\nabla f = (-4{,}8 ;\ 2{,}4)$, et le pas mène à $(1{,}08 ;\ -0{,}64)$, où $f \approx 3{,}95$.
 
 ![Quelques pas de descente de gradient vers le minimum (3, −1)](figures/descente.png)
+
+![Animation : quatorze pas de descente sur (x − 3)² + 2(y + 1)² depuis (0, 0), côte à côte pour η = 0,1 (un chemin régulier) et η = 0,45 (un zigzag de part et d'autre de la vallée) ; à droite, f baisse à chaque pas dans les deux cas](figures/descente_pas.gif)
+
+🧭 **Image mentale.** Une bille posée dans un bol de miel : elle ne roule pas, elle n'a pas d'élan ; à chaque instant elle regarde la pente sous elle et fait un petit pas vers le bas. Rien d'autre que la pente locale. D'où ses deux défauts : elle ralentit où c'est plat, et elle zigzague dans une vallée étroite. L'élan (le *momentum*) viendra avec M19 et workbookIA 19.
 
 **La montée de gradient** cherche un maximum en faisant le pas dans l'autre sens, $\mathbf{x}_{k+1} = \mathbf{x}_k + \eta\thinspace\nabla f(\mathbf{x}_k)$ ; maximiser $f$ revient à minimiser $-f$. On s'en sert pour maximiser une vraisemblance (M04) ou une récompense (workbookIA, apprentissage par renforcement).
 

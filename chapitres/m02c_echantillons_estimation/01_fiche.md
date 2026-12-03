@@ -34,6 +34,8 @@
 
 Parcours essentiel : tout sauf M02c.R3, M02c.3, M02c.4, M02c.10, M02c.11, M02c.14, M02c.15, M02c.16, M02c.19, M02c.21, M02c.24, M02c.25, M02c.26, M02c.27 et M02c.28. Lis tout de même la fin du §3 (tirages sans remise) en survol, et le §9 en entier : il est court, et ses pièges reviennent dans tout workbookIA.
 
+🎞️ **Voir et manipuler.** Deux animations : la loi des grands nombres sur cinq séries de lancers (§4) et le théorème central limite quand n grandit (§5). Un explorateur interactif : [`visuels/tcl.html`](../../visuels/tcl.html) (la loi d'un tirage au choix, n, l'histogramme des moyennes et la cloche σ/√n). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("tcl")`. Sa liste « À observer » se fait après le §5.
+
 ## Guide de lecture de MML
 
 *Mathematics for Machine Learning* (MML) a déjà été lu en M02b pour ses §6.1, §6.2, §6.4 et §6.7. Ce chapitre lit les sous-sections de §6.4 laissées de côté :
@@ -300,6 +302,10 @@ L'écart est de $0{,}3403 - 0{,}3333 = 0{,}007$, soit 1,5 écart-type environ. L
 
 ![La proportion de points sous la courbe en fonction de n, sur une échelle logarithmique, avec la bande de ±2 écarts-types](figures/grands_nombres.png)
 
+![Animation : la moyenne des n premiers lancers d'un dé pour cinq séries de lancers, n de 3 à 600 en échelle logarithmique ; les cinq courbes, très dispersées au début, se rapprochent toutes de 3,5](figures/lgn_trajectoires.gif)
+
+🧭 **Image mentale.** La loi des grands nombres n'est pas « les lancers se compensent » : un dé n'a pas de mémoire, et un retard de 6 ne se rattrape jamais. C'est que l'**écart** accumulé grandit comme √n alors qu'on le divise par n : la moyenne se stabilise parce que le dénominateur gagne, pas parce que le hasard se corrige.
+
 **La vitesse : $\frac{1}{\sqrt{n}}$.** L'écart typique entre $\bar{X}_n$ et $\mu$ est $\frac{\sigma}{\sqrt{n}}$ : pour **diviser l'erreur par 10, il faut 100 fois plus** de tirages. C'est lent, mais cette vitesse ne dépend pas de la dimension du problème : c'est pourquoi Monte-Carlo est la méthode de choix pour les intégrales en grande dimension.
 
 ⚠️ **Erreur classique.** Croire que le hasard « compense » : après dix piles, face n'est pas plus probable. La loi des grands nombres ne corrige rien ; elle **dilue** : les dix piles comptent de moins en moins dans une moyenne de plus en plus longue. La somme $S_n - n\mu$, elle, ne tend pas vers 0 : son écart-type $\sigma\sqrt{n}$ **grandit**.
@@ -327,6 +333,10 @@ $$P(S > 3840) \approx 1 - \Phi\Big(\frac{3840 - 3200}{320}\Big) = 1 - \Phi(2) \a
 Il y a environ 2 % de risque que le script dure plus de 64 minutes. On n'a pas eu besoin de connaître la loi d'un traitement : seulement sa moyenne et son écart-type.
 
 ![Une loi très asymétrique (0 avec la probabilité 0,9, 10 avec la probabilité 0,1), puis l'histogramme des moyennes de 5, 30 et 200 tirages, avec la densité normale prévue](figures/tcl.png)
+
+![Animation : pour la même loi très asymétrique, l'histogramme des moyennes de n tirages et la loi normale N(1, 9/n), n passant de 1 à 200 : l'histogramme se resserre et prend la forme de la cloche](figures/tcl_n.gif)
+
+🧭 **Image mentale.** Le théorème central limite est une loi d'**oubli** : additionner beaucoup de petits hasards indépendants efface la forme de chacun et ne laisse qu'une cloche, dont seuls la moyenne et l'écart type se souviennent du départ. C'est pour cela que les erreurs de mesure, les tailles, les bruits de capteur sont si souvent gaussiens : ce sont des sommes de petites causes.
 
 **À partir de quel $n$ ?** Cela dépend de la loi de départ. Pour une loi déjà symétrique (uniforme), $n = 5$ suffit presque ; pour une loi très **asymétrique** comme celle de la figure, les moyennes de 30 tirages restent visiblement penchées. La règle « $n \ge 30$ » souvent citée n'est qu'un ordre de grandeur. Pour une proportion $\hat{p}$ (une moyenne de Bernoulli), on demande souvent $n\hat{p} \ge 10$ et $n(1 - \hat{p}) \ge 10$.
 
