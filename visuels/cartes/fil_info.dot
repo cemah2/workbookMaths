@@ -1,0 +1,13 @@
+digraph "info" {
+  rankdir=TB; nodesep=0.3; ranksep=0.45; bgcolor="transparent"; splines=true;
+  node [fontname="Helvetica,Arial,sans-serif", margin="0.12,0.05"];
+  edge [fontname="Helvetica,Arial,sans-serif", fontsize=8.5, color="#52514e", arrowsize=0.7];
+  label=<<B>Logique, information et raisonnement</B><BR/><FONT POINT-SIZE="10">les chapitres du fil, dans l'ordre des dépendances ; sur chaque flèche, la notion qui crée la dépendance</FONT>>; labelloc=t; fontsize=14;
+  "R4" [label=<<B>R4</B><BR/><FONT POINT-SIZE="9">Logique, ensembles, Σ</FONT>>, shape=box, style="rounded,filled", fillcolor="#e3dff3", color="#4a3aa7", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Logique, ensembles, Σ et Π"];
+  "M06" [label=<<B>M06</B><BR/><FONT POINT-SIZE="9">Information, entropie</FONT>>, shape=box, style="rounded,filled", fillcolor="#e3dff3", color="#4a3aa7", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Théorie de l'information"];
+  "MB2" [label=<<B>MB2</B><BR/><FONT POINT-SIZE="9">Cooccurrences, PMI</FONT>>, shape=box, style="rounded,filled", fillcolor="#e3dff3", color="#4a3aa7", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Cooccurrences, PMI et embeddings"];
+  "MB6" [label=<<B>MB6</B><BR/><FONT POINT-SIZE="9">Shapley, équité</FONT>>, shape=box, style="rounded,filled", fillcolor="#e3dff3", color="#4a3aa7", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Shapley, intégrales de chemin et équité"];
+  "R4" -> "MB2" [label="notations Σ", color="#4a3aa7", fontcolor="#52514e"];
+  "M06" -> "MB2" [label="entropie, information mutuelle d'…", color="#4a3aa7", fontcolor="#52514e"];
+  "R4" -> "MB6" [label="parties d'un ensemble et leur nom…", color="#4a3aa7", fontcolor="#52514e"];
+}

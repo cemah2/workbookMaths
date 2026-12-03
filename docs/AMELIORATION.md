@@ -1,0 +1,114 @@
+# AMÉLIORATION — audit pédagogique et feuille de route visuelle
+
+*Écrit le 2026-12-03 (session 80), à la demande de l'apprenant : relire le dépôt **en sortant du contexte du livre de Glassner** (l'ordre de workbookIA), le juger comme un cours de mathématiques en soi, et l'améliorer pour un apprentissage fluide : schémas, animations, manipulations. Ce document garde le diagnostic, ce qui a été fait, et ce qui reste à faire tranche par tranche, pour que les sessions suivantes reprennent sans relire tout le dépôt.*
+
+## 1. Diagnostic
+
+### Ce qui est solide (à ne pas toucher)
+
+- **Le texte des fiches.** 49 chapitres, 2,6 Mo de cours en français : intuition, définition, exemple chiffré refait à la main, propriété, démonstration repliée, lien avec le ML, pièges récapitulés. La progression « concret d'abord, dimension 2 avant n » est tenue. Les fiches de R7, M05b, M12c lues en entier sont d'un niveau de manuel.
+- **L'outillage d'apprentissage actif.** `wbm.check` (fractions, expressions, intervalles sans révéler la réponse), les 🔮 « prédire avant d'exécuter », la librairie `mymath` testée contre NumPy, SciPy et SymPy, les trois niveaux d'indices, les grilles de relecture des démonstrations, les flashcards. C'est rare et précieux.
+- **La rigueur de production.** Solutions exécutées, re-résolution à l'aveugle, 6 000 tests, formules lisibles sur GitHub, identifiants stables. Toute amélioration doit passer par les mêmes contrôles (`pytest tests/infra`, `tools/mdmath.py --check`).
+
+### Ce qui manque pour un apprentissage fluide
+
+1. **Rien ne bouge.** 292 figures, toutes statiques, toutes produites par matplotlib avec les mêmes réglages : zéro animation, zéro visuel manipulable. Or les notions centrales du cours sont des **processus** (une sécante qui pivote, une descente qui zigzague, une loi qui se met à jour, un vecteur propre qui s'aligne, un noyau qui glisse, une chaîne qui oublie). Les lire en texte, c'est reconstruire le film dans sa tête ; le voir une fois économise une heure et fixe l'image.
+2. **Pas de manipulation.** Le notebook vérifie et calcule, mais le temps entre « je change un paramètre » et « je vois l'effet » est long (éditer une cellule, l'exécuter, lire une sortie). Un curseur donne ce retour en un dixième de seconde, ce qui change la nature de l'exploration : on essaie dix valeurs au lieu d'une.
+3. **La structure est celle du livre de Glassner, pas celle des mathématiques.** L'algèbre linéaire est éclatée sur quatre parties (M07, M09a, M12a à M12d, M16, M20, M22), les probabilités sur quatre aussi. C'est voulu (l'ordre commun avec workbookIA) et il faut le garder, mais il manque **le second plan** : une carte qui montre les fils, les dépendances réelles entre chapitres, et des parcours thématiques pour réviser, combler un trou ou apprendre les maths pour elles-mêmes.
+4. **Le mur de texte.** Une fiche fait 30 à 100 Ko ; les sections s'enchaînent sans respiration visuelle autre que les figures calculées et les encadrés. Il manque un niveau intermédiaire entre la phrase et la figure : **l'image mentale** (une métaphore juste, en trois lignes, qui donne quelque chose à voir avant la définition) et le **schéma d'idée** (un dessin qui n'est pas un graphe de fonction : une carte, un diagramme, un « même objet vu de quatre façons »).
+5. **Les motivations viennent presque toutes du ML.** C'est le contrat du dépôt, et il est tenu. Mais une notion s'ancre mieux quand on sait d'où elle vient et où elle sert ailleurs : Gauss et Cérès pour les moindres carrés, Tacoma pour les valeurs propres, Shannon et les lignes téléphoniques pour l'entropie, Markov et Onéguine pour les chaînes. Quelques phrases suffisent ; elles manquaient.
+6. **Petits points de forme.** Les GIF et les pages HTML ne sont pas rendus par GitHub de la même façon que les PNG (un GIF l'est, une page HTML ne l'est pas) : il faut dire au lecteur où et comment ouvrir chaque chose, et offrir le chemin « dans le notebook » qui marche partout, Colab compris.
+
+## 2. Ce que cette session a fait (tranche 1)
+
+| Ajout | Où | Pour quoi |
+|---|---|---|
+| **14 animations GIF** dans 9 fiches (R7, M05a ×2, M02c ×2, M04, M05b, M12c ×2, M12d ×2, M21 ×2, M26), chacune sous la figure statique qu'elle prolonge, avec une légende complète | `chapitres/<dir>/figures/*.gif`, scripts `tools/chapters/anim_<id>.py`, kit `anim_kit.py`, `anim_all.py` | voir le processus ; GitHub, JupyterLab et VS Code jouent un GIF dans le Markdown ; chaque fichier reste sous 1,5 Mo (palette partagée, peu d'images) |
+| **9 explorateurs interactifs** autonomes (HTML + JS, aucune dépendance, aucune connexion) : dérivée, produit scalaire, TCL, Bayes-Beta, descente de gradient, entropie et KL, matrice 2 × 2, convolution, softmax ; chacun finit par une liste « À observer » qui est un exercice | `visuels/*.html`, index `visuels/README.md`, `wbm.visuel("nom")` pour l'afficher dans un notebook | manipuler : un curseur, un retour immédiat ; les mêmes exemples que les fiches (A = (1 2 ; 3 2), x² − 2x en 3, l'imprimante Beta(2, 8)…) |
+| **Encadrés 🎞️ « Voir et manipuler »** dans 19 fiches, et **🧭 « Image mentale »** (12 paragraphes) dans les 9 fiches animées | `01_fiche.md` | dire quoi ouvrir et quand ; donner quelque chose à voir avant la définition |
+| **Cartes de notions** (SVG, générées depuis les prérequis du syllabus) : une carte globale en quatre fils rouges, une carte par fil avec la notion sur chaque flèche | `visuels/cartes/`, `tools/visuels/cartes.py` | montrer la structure mathématique du cours, indépendante de l'ordre du livre |
+| **Plan thématique** : quatre fils rouges (idée directrice, origine hors ML, parcours conseillé, visuels), trois itinéraires courts, et les tables « ce qu'il apporte / ce qu'il réutilise » générées | `docs/PARCOURS_THEMATIQUE.md` | réviser un sujet d'un bloc, combler un trou, apprendre pour soi |
+| **Garde-fous** : 38 tests (explorateurs autonomes, GIF légers et légendés, index et tables à jour, cartes complètes) | `tests/infra/test_visuels.py` | que la suite ne se dégrade pas |
+
+Ce qui n'a **pas** changé : aucun ID, aucun stub `mymath`, aucune bonne réponse, aucun exercice, aucun notebook. Les ajouts sont additifs ; `tools/syllabus.py check` et `pytest tests/infra` restent verts.
+
+## 3. Feuille de route : partie par partie
+
+Chaque tranche suit la même recette : (1) animer ce qui est un processus, (2) rendre manipulable ce qui a un paramètre, (3) une image mentale par notion-clé, (4) un schéma d'idée là où le texte compare ou classe, (5) une phrase d'origine hors ML. Toujours additif, toujours vérifié par `pytest tests/infra` et `tools/mdmath.py --check`.
+
+### Tranche 2 · Partie 0 (R0 à R9) : le socle, pour un public « lycée lointain »
+
+C'est là que la fluidité compte le plus : le lecteur est le moins armé et les fiches sont longues.
+
+- **R1** : animation « la droite numérique qu'on zoome » (fractions, décimaux, notation scientifique) ; explorateur *ordres de grandeur* (curseur sur un exposant, un objet connu à chaque puissance de 10).
+- **R2** : explorateur *équation en équilibre* (une balance : on fait la même chose des deux côtés) ; GIF « développer, c'est découper un rectangle » (l'identité (a + b)² en aires).
+- **R3** : explorateur *transformer une courbe* (f(x − a), f(x) + b, k·f(x), f(k·x) sur une courbe de référence, curseurs) ; GIF « composition : une machine dans une machine ».
+- **R4** : schéma d'idée *implication, réciproque, contraposée* (un carré logique) ; explorateur *Σ pas à pas* (on voit la somme s'accumuler).
+- **R5** : GIF « suite géométrique sur l'écran » (le terme général qui s'écrase ou explose selon q) ; explorateur *moyenne mobile et exponentielle* (curseur sur le poids).
+- **R6** : explorateur *échelle log* (bascule linéaire ↔ logarithmique sur des données réelles : populations, tailles de fichiers) ; GIF « 2ˣ contre x² contre x » (croissances comparées, le zoom arrière).
+- **R7** : fait (sécante, dérivée) ; ajouter un GIF *dichotomie* (l'intervalle qui se coupe en deux).
+- **R8** : explorateur *arbre de probabilités* (on règle les probabilités des branches, les feuilles se recalculent) ; GIF « loi binomiale quand n grandit » (pont vers M02c).
+- **R9** : fait (produit scalaire) ; GIF *cercle trigonométrique* (le point qui tourne, cos et sin qui se déroulent en courbes).
+- Transversal : un **schéma d'idée par chapitre** en tête de fiche (« la carte du chapitre » : les notions et leurs liens en un dessin de dix cases), à la place de la seule table des exercices.
+
+### Tranche 3 · Partie I (M02a à M06)
+
+- **M02a** : GIF *sommes de Riemann* (les rectangles qui s'affinent) ; explorateur *densité et fonction de répartition* (on déplace un intervalle, l'aire et la probabilité se lisent).
+- **M02b** : explorateur *galerie de lois* (Bernoulli, binomiale, Poisson, uniforme, exponentielle, normale ; curseurs sur les paramètres, espérance et variance affichées) ; GIF « somme de deux dés = convolution » (pont vers M21).
+- **M02c** : fait (LGN, TCL) ; explorateur *bootstrap* (rééchantillonner sous les yeux).
+- **M03** : explorateur *tableau de contingence* (on remplit quatre cases, toutes les probabilités conditionnelles se mettent à jour ; le paradoxe de Simpson en deux tableaux) ; schéma d'idée *jointe, marginale, conditionnelle* (le même tableau lu trois fois).
+- **M04** : fait (Beta) ; GIF *Bayes en aires* animé (la bande qui se rétrécit quand on conditionne).
+- **M05a** : fait (Taylor, Newton) ; explorateur *choix du pas h* (erreur de troncature contre erreur d'arrondi, le creux en V sur une échelle log-log).
+- **M05b** : fait (descente) ; GIF *plan tangent* (la surface et son plan qui se touchent, la caméra tourne) ; explorateur *dérivée directionnelle* (on tourne la direction, la pente se lit).
+- **M06** : fait (entropie) ; GIF *construction d'un code préfixe* (l'arbre qui se remplit, Kraft) ; explorateur *perplexité d'un modèle de langue jouet*.
+
+### Tranche 4 · Partie II (M07 à M11)
+
+- **M07** : GIF *la malédiction de la dimension* (le volume qui fuit dans les coins, la norme d'un vecteur gaussien qui se concentre) ; explorateur *k-means en deux dimensions* (les centres qui bougent, l'inertie qui baisse).
+- **M08** : explorateur *test de permutation* (on mélange les étiquettes, l'histogramme de la statistique se construit, la p-valeur se lit) ; GIF *erreurs de type I et II* (deux cloches et un seuil qui glisse).
+- **M09a** : fait (matrice 2 × 2) ; GIF *pivot de Gauss pas à pas* (les lignes qui s'annulent) ; schéma d'idée *une matrice vue de quatre façons* (tableau, transformation, système, données).
+- **M09b** : explorateur *moindres carrés* (des points, une droite que l'on tire, la somme des carrés en aires, puis le bouton « optimum ») ; GIF *features polynomiales et overfitting* (le degré qui monte).
+- **M10** : explorateur *séparabilité* (deux nuages, un hyperplan à faire tourner, la marge) ; GIF *enveloppe convexe*.
+- **M11** : explorateur *bandit* (ε-greedy, UCB, Thompson côte à côte, le regret cumulé) ; GIF *Tchebychev contre Hoeffding* (les bornes qui se resserrent avec n).
+
+### Tranche 5 · Partie III (M12a à M14)
+
+- **M12a** : fait en partie (matrice 2 × 2) ; GIF *changement de base* (le même vecteur, deux grilles) ; schéma d'idée *noyau, image, rang* en un dessin.
+- **M12b** : GIF *Gram-Schmidt* (les vecteurs redressés un à un) ; explorateur *projection sur un plan de ℝ³* (un point, son ombre, la distance).
+- **M12c** : fait (tour du cercle, puissance) ; GIF *formes quadratiques* (l'ellipse qui devient hyperbole quand une valeur propre change de signe).
+- **M12d** : fait (SVD, rang faible) ; explorateur *ACP sur un nuage 2D* (on tire le nuage, les axes principaux suivent, la variance expliquée se lit).
+- **M13a** : fait (softmax, entropie) ; explorateur *régression logistique en 1D* (la sigmoïde que l'on ajuste, la log-loss en aire) ; GIF *vraisemblance d'un échantillon gaussien* (la cloche que l'on déplace et dilate, la vraisemblance qui varie).
+- **M13b** : explorateur *Lagrange* (une fonction, une contrainte, les lignes de niveau tangentes) ; GIF *SVM à marge souple* (C qui varie).
+- **M14** : GIF *vote de classifieurs* (la queue de la binomiale quand le nombre de votants grandit).
+
+### Tranche 6 · Parties IV et V (M16 à M22)
+
+- **M16** : GIF *composition d'affines* (un carré qui subit trois transformations successives) ; schéma d'idée *graphe de calcul*.
+- **M17** : explorateur *jacobienne* (une petite application de ℝ² dans ℝ² ; un petit cercle autour d'un point et son image, l'ellipse locale).
+- **M18** : GIF *mode direct contre mode inverse* (les flèches qui traversent le graphe dans un sens puis dans l'autre, avec le compte des opérations).
+- **M19** : fait en partie (descente) ; explorateur *moment* (la bille avec élan contre sans élan) ; GIF *conditionnement* (la même descente sur une cuvette ronde et sur une cuvette aplatie).
+- **M20** : schéma d'idée *axes d'un tenseur* (un cube découpé selon chaque axe, `axis=0, 1, 2`).
+- **M21** : fait (glisser, lissage) ; explorateur *convolution 2D* (une petite image, un noyau 3 × 3 à éditer : flou, bords, relief).
+- **M22** : GIF *puissances d'une matrice* (un vecteur qui spirale vers 0 ou vers l'infini selon le rayon spectral) ; explorateur *récurrence linéaire* (les deux valeurs propres et la trajectoire).
+
+### Tranche 7 · Parties VI et VII (M25a à MB8)
+
+- **M25a** : explorateur *gaussienne 2D* (la matrice de covariance en curseurs, l'ellipse, le conditionnement sur x₁) ; GIF *échantillonner par Cholesky* (le disque de bruit blanc qui devient ellipse).
+- **M25b** : GIF *EM sur un mélange de deux gaussiennes* (les responsabilités puis les paramètres, alternés).
+- **M26** : fait (oubli) ; GIF *itération de Bellman* (les valeurs qui convergent sur le graphe de la boutique).
+- **M27** : explorateur *distances entre deux lois* (deux histogrammes à déformer, KL dans les deux sens, JS, Wasserstein en aire déplacée).
+- **M28** : fait (softmax) ; GIF *montée sur l'entrée* (une image qui se transforme pas à pas).
+- **MB2** : explorateur *PMI sur un petit corpus* ; **MB3** : GIF *rotation 2D des positions* (les horloges) et explorateur *attention* (une requête, des clés, les poids de la softmax) ; **MB4** : fait (rang faible) ; **MB5** : GIF *bruitage progressif d'une image et débruitage* ; **MB6** : explorateur *valeur de Shapley à trois joueurs* ; **MB8** : GIF *gradient de politique* (une loi sur deux actions qui se déplace).
+
+### Transversal, à toute tranche
+
+- **Glossaire visuel** (`annexes/glossaire_visuel.md`) : pour les trente notions les plus importantes, un dessin de la taille d'un timbre, une phrase, un lien vers la fiche et le visuel.
+- **Un « schéma d'idée » par chapitre**, en tête de fiche : les notions du chapitre et leurs liens, dessinés (SVG généré ou dessiné à la main), pour voir le chapitre avant de le lire.
+- **Les cartes de notions** suivent le syllabus : `python tools/visuels/cartes.py` après tout changement de prérequis.
+- **Format** : GIF sous 1,5 Mo, explorateurs sans dépendance, mêmes exemples que la fiche, légende complète, liste « À observer » : règles écrites dans `anim_kit.py`, `visuels/README.md` et vérifiées par `tests/infra/test_visuels.py`.
+
+## 4. Ce qui n'a pas été fait, et pourquoi
+
+- **Toucher aux exercices ou aux solutions.** Les ID, les réponses et les stubs sont figés (BIBLE, `CLAUDE.md`) ; les visuels ajoutent des exercices d'observation sans en retirer ni en renuméroter.
+- **Des vidéos ou des pages web hébergées.** Le dépôt reste lisible hors ligne et sur Colab ; un GIF et une page HTML autonome suffisent, et se versionnent. Si l'apprenant active GitHub Pages sur le dépôt, les explorateurs deviennent des liens cliquables (`https://cemah2.github.io/workbookMaths/visuels/…`) sans rien changer aux fichiers.
+- **Réordonner les chapitres.** L'ordre commun avec workbookIA est le contrat ; le plan thématique est un second chemin de lecture, pas un remplacement.

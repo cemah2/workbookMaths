@@ -26,6 +26,9 @@ REQUIRED = [
     "suivi/auto_evaluation.md", "suivi/remediation.md",
     "tools/build_answers.py", "tools/start_chapter.py", "tools/run_all_notebooks.py",
     "tools/export_flashcards.py", "tools/nbbuild.py", "tools/chapters/chapter_kit.py", "mon_travail",
+    "docs/PARCOURS_THEMATIQUE.md", "docs/AMELIORATION.md", "visuels/README.md", "visuels/cartes/carte_globale.svg",
+    "src/wbm/visuels.py", "tools/chapters/anim_kit.py", "tools/chapters/anim_all.py", "tools/visuels/cartes.py",
+    "tools/visuels/index.py",
 ]
 
 

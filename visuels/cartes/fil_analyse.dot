@@ -1,0 +1,37 @@
+digraph "analyse" {
+  rankdir=TB; nodesep=0.3; ranksep=0.45; bgcolor="transparent"; splines=true;
+  node [fontname="Helvetica,Arial,sans-serif", margin="0.12,0.05"];
+  edge [fontname="Helvetica,Arial,sans-serif", fontsize=8.5, color="#52514e", arrowsize=0.7];
+  label=<<B>Analyse et optimisation</B><BR/><FONT POINT-SIZE="10">les chapitres du fil, dans l'ordre des dépendances ; sur chaque flèche, la notion qui crée la dépendance</FONT>>; labelloc=t; fontsize=14;
+  "R1" [label=<<B>R1</B><BR/><FONT POINT-SIZE="9">Nombres et calcul</FONT>>, shape=box, style="rounded,filled", fillcolor="#fbe3d8", color="#eb6834", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Nombres et calcul"];
+  "R2" [label=<<B>R2</B><BR/><FONT POINT-SIZE="9">Calcul littéral, équations</FONT>>, shape=box, style="rounded,filled", fillcolor="#fbe3d8", color="#eb6834", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Calcul littéral et équations"];
+  "R3" [label=<<B>R3</B><BR/><FONT POINT-SIZE="9">Fonctions</FONT>>, shape=box, style="rounded,filled", fillcolor="#fbe3d8", color="#eb6834", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Fonctions"];
+  "R5" [label=<<B>R5</B><BR/><FONT POINT-SIZE="9">Suites</FONT>>, shape=box, style="rounded,filled", fillcolor="#fbe3d8", color="#eb6834", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Suites"];
+  "R6" [label=<<B>R6</B><BR/><FONT POINT-SIZE="9">Exp et log</FONT>>, shape=box, style="rounded,filled", fillcolor="#fbe3d8", color="#eb6834", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Exponentielle et logarithmes"];
+  "R7" [label=<<B>R7</B><BR/><FONT POINT-SIZE="9">Limites, dérivée</FONT>>, shape=box, style="rounded,filled", fillcolor="#fbe3d8", color="#eb6834", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Limites et dérivation"];
+  "M05a" [label=<<B>M05a</B><BR/><FONT POINT-SIZE="9">Taylor, Newton, flottants</FONT>>, shape=box, style="rounded,filled", fillcolor="#fbe3d8", color="#eb6834", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Dérivées, Taylor et calcul numérique"];
+  "M05b" [label=<<B>M05b</B><BR/><FONT POINT-SIZE="9">Gradient</FONT>>, shape=box, style="rounded,filled", fillcolor="#fbe3d8", color="#eb6834", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Fonctions de plusieurs variables et gradient"];
+  "M09b" [label=<<B>M09b</B><BR/><FONT POINT-SIZE="9">Moindres carrés, ridge</FONT>>, shape=box, style="rounded,filled", fillcolor="#fbe3d8", color="#eb6834", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Moindres carrés et régularisation"];
+  "M10" [label=<<B>M10</B><BR/><FONT POINT-SIZE="9">Convexité, séparabilité</FONT>>, shape=box, style="rounded,filled", fillcolor="#fbe3d8", color="#eb6834", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Séparabilité linéaire et convexité"];
+  "M13b" [label=<<B>M13b</B><BR/><FONT POINT-SIZE="9">Lagrange, SVM</FONT>>, shape=box, style="rounded,filled", fillcolor="#fbe3d8", color="#eb6834", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Optimisation sous contraintes et SVM"];
+  "M17" [label=<<B>M17</B><BR/><FONT POINT-SIZE="9">Jacobienne, chaîne</FONT>>, shape=box, style="rounded,filled", fillcolor="#fbe3d8", color="#eb6834", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Jacobienne et règle de la chaîne"];
+  "M18" [label=<<B>M18</B><BR/><FONT POINT-SIZE="9">Autodiff, calcul matriciel</FONT>>, shape=box, style="rounded,filled", fillcolor="#fbe3d8", color="#eb6834", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Différentiation automatique et calcul matriciel"];
+  "M19" [label=<<B>M19</B><BR/><FONT POINT-SIZE="9">Hessienne, convergence</FONT>>, shape=box, style="rounded,filled", fillcolor="#fbe3d8", color="#eb6834", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Hessienne, conditionnement et convergence"];
+  "M21" [label=<<B>M21</B><BR/><FONT POINT-SIZE="9">Convolution</FONT>>, shape=box, style="rounded,filled", fillcolor="#fbe3d8", color="#eb6834", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Convolution, matrices de Toeplitz et équivariance"];
+  "R1" -> "R2" [label="fractions et priorités (+1)", color="#eb6834", fontcolor="#52514e"];
+  "R2" -> "R3" [label="développer, factoriser, identités… (+1)", color="#eb6834", fontcolor="#52514e"];
+  "R3" -> "R5" [label="fonctions affines", color="#eb6834", fontcolor="#52514e"];
+  "R5" -> "R6" [label="suites géométriques (+1)", color="#eb6834", fontcolor="#52514e"];
+  "R6" -> "R7" [label="exponentielle et logarithme", color="#eb6834", fontcolor="#52514e"];
+  "R7" -> "M05a" [label="dérivées, variations, tangente", color="#eb6834", fontcolor="#52514e"];
+  "M05a" -> "M05b" [label="dérivée seconde, convexité (+1)", color="#eb6834", fontcolor="#52514e"];
+  "M05b" -> "M09b" [label="gradient, point critique", color="#eb6834", fontcolor="#52514e"];
+  "M05a" -> "M10" [label="convexité d'une fonction", color="#eb6834", fontcolor="#52514e"];
+  "M05b" -> "M13b" [label="gradient, lignes de niveau", color="#eb6834", fontcolor="#52514e"];
+  "M10" -> "M13b" [label="marge géométrique, astuce du biai…", color="#eb6834", fontcolor="#52514e"];
+  "M13b" -> "M17" [label="sous-gradient, un maximum de fonc…", color="#eb6834", fontcolor="#52514e"];
+  "M09b" -> "M18" [label="gradients de aᵀw et wᵀAw", color="#eb6834", fontcolor="#52514e"];
+  "M17" -> "M18" [label="règle de la chaîne multivariée, j… (+1)", color="#eb6834", fontcolor="#52514e"];
+  "M18" -> "M19" [label="gradient d'une moyenne", color="#eb6834", fontcolor="#52514e"];
+  "M09b" -> "M21" [label="moindres carrés", color="#eb6834", fontcolor="#52514e"];
+}

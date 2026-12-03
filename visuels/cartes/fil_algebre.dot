@@ -1,0 +1,32 @@
+digraph "algebre" {
+  rankdir=TB; nodesep=0.3; ranksep=0.45; bgcolor="transparent"; splines=true;
+  node [fontname="Helvetica,Arial,sans-serif", margin="0.12,0.05"];
+  edge [fontname="Helvetica,Arial,sans-serif", fontsize=8.5, color="#52514e", arrowsize=0.7];
+  label=<<B>Algèbre linéaire et géométrie</B><BR/><FONT POINT-SIZE="10">les chapitres du fil, dans l'ordre des dépendances ; sur chaque flèche, la notion qui crée la dépendance</FONT>>; labelloc=t; fontsize=14;
+  "R9" [label=<<B>R9</B><BR/><FONT POINT-SIZE="9">Vecteurs du plan, trigo</FONT>>, shape=box, style="rounded,filled", fillcolor="#dbe8fa", color="#2a78d6", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Géométrie du plan, vecteurs et trigonométrie"];
+  "M07" [label=<<B>M07</B><BR/><FONT POINT-SIZE="9">Géométrie de ℝⁿ</FONT>>, shape=box, style="rounded,filled", fillcolor="#dbe8fa", color="#2a78d6", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Vecteurs et géométrie de ℝⁿ"];
+  "M09a" [label=<<B>M09a</B><BR/><FONT POINT-SIZE="9">Matrices, systèmes</FONT>>, shape=box, style="rounded,filled", fillcolor="#dbe8fa", color="#2a78d6", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Matrices et systèmes linéaires"];
+  "M12a" [label=<<B>M12a</B><BR/><FONT POINT-SIZE="9">Espaces vectoriels</FONT>>, shape=box, style="rounded,filled", fillcolor="#dbe8fa", color="#2a78d6", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Espaces vectoriels et applications linéaires"];
+  "M12b" [label=<<B>M12b</B><BR/><FONT POINT-SIZE="9">Orthogonalité, projections</FONT>>, shape=box, style="rounded,filled", fillcolor="#dbe8fa", color="#2a78d6", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Orthogonalité et projections"];
+  "M12c" [label=<<B>M12c</B><BR/><FONT POINT-SIZE="9">Valeurs propres</FONT>>, shape=box, style="rounded,filled", fillcolor="#dbe8fa", color="#2a78d6", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Valeurs propres et matrices symétriques"];
+  "M12d" [label=<<B>M12d</B><BR/><FONT POINT-SIZE="9">SVD, ACP</FONT>>, shape=box, style="rounded,filled", fillcolor="#dbe8fa", color="#2a78d6", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="SVD et analyse en composantes principales"];
+  "M16" [label=<<B>M16</B><BR/><FONT POINT-SIZE="9">Affines, graphes</FONT>>, shape=box, style="rounded,filled", fillcolor="#dbe8fa", color="#2a78d6", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Applications affines, graphes et variance d'un produit"];
+  "M20" [label=<<B>M20</B><BR/><FONT POINT-SIZE="9">Tenseurs, axes</FONT>>, shape=box, style="rounded,filled", fillcolor="#dbe8fa", color="#2a78d6", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Tenseurs, axes et estimateurs pondérés"];
+  "M22" [label=<<B>M22</B><BR/><FONT POINT-SIZE="9">Récurrences, rayon spectral</FONT>>, shape=box, style="rounded,filled", fillcolor="#dbe8fa", color="#2a78d6", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Récurrences vectorielles, rayon spectral et normes de matrices"];
+  "M28" [label=<<B>M28</B><BR/><FONT POINT-SIZE="9">Gram, montée, troncatures</FONT>>, shape=box, style="rounded,filled", fillcolor="#dbe8fa", color="#2a78d6", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Matrice de Gram, montée sur l'entrée et lois tronquées"];
+  "MB3" [label=<<B>MB3</B><BR/><FONT POINT-SIZE="9">Rotations, attention</FONT>>, shape=box, style="rounded,filled", fillcolor="#dbe8fa", color="#2a78d6", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Rotations, moyennes pondérées et softmax en ligne"];
+  "MB4" [label=<<B>MB4</B><BR/><FONT POINT-SIZE="9">Rang faible, recherche</FONT>>, shape=box, style="rounded,filled", fillcolor="#dbe8fa", color="#2a78d6", fontsize=11, penwidth=1.6, URL="../../chapitres/", tooltip="Rang faible et recherche d'information"];
+  "R9" -> "M07" [label="vecteurs du plan, norme, produit…", color="#2a78d6", fontcolor="#52514e"];
+  "M07" -> "M09a" [label="vecteurs de ℝⁿ, produit scalaire,…", color="#2a78d6", fontcolor="#52514e"];
+  "M09a" -> "M12a" [label="pivot de Gauss, forme échelonnée…", color="#2a78d6", fontcolor="#52514e"];
+  "M12a" -> "M12b" [label="base, dimension, rang, noyau et i…", color="#2a78d6", fontcolor="#52514e"];
+  "M12b" -> "M12c" [label="bases orthonormées, matrices orth…", color="#2a78d6", fontcolor="#52514e"];
+  "M12c" -> "M12d" [label="valeurs propres, théorème spectra…", color="#2a78d6", fontcolor="#52514e"];
+  "M12c" -> "M16" [label="matrices triangulaires, valeurs p…", color="#2a78d6", fontcolor="#52514e"];
+  "M12d" -> "M20" [label="valeurs singulières", color="#2a78d6", fontcolor="#52514e"];
+  "M16" -> "M22" [label="variances multipliées d'étage en…", color="#2a78d6", fontcolor="#52514e"];
+  "M20" -> "M22" [label="produits de jacobiennes proches d…", color="#2a78d6", fontcolor="#52514e"];
+  "M22" -> "M28" [label="rayon spectral majoré par une nor…", color="#2a78d6", fontcolor="#52514e"];
+  "M28" -> "MB3" [label="température sur des probabilités,…", color="#2a78d6", fontcolor="#52514e"];
+  "MB3" -> "MB4" [label="nombre harmonique H_n et records", color="#2a78d6", fontcolor="#52514e"];
+}

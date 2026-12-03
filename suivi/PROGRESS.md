@@ -1,10 +1,12 @@
 # PROGRESS : état de la génération de workbookMaths
 
-*Tenu par Claude à chaque session (BIBLE §19). Dernière mise à jour : 2026-11-21, session 79 (finalisation : la génération est terminée).*
+*Tenu par Claude à chaque session (BIBLE §19). Dernière mise à jour : 2026-12-03, session 80 (audit pédagogique et visuels : tranche 1).*
 
 ## Prochaine étape
 
 ✅ **La génération est terminée** (79 sessions, du 2026-11-06 au 2026-11-21) : tout le parcours est publié, ≈ 711 h en parcours complet, ≈ 517 h en parcours essentiel (`docs/PARCOURS.md`).
+
+🎞️ **Programme d'amélioration visuelle en cours** (depuis la session 80, `docs/AMELIORATION.md`) : la tranche 1 (infrastructure, 14 animations, 9 explorateurs, cartes et plan thématique) est publiée ; la **tranche 2** est la partie 0 (R0 à R9 : animations, explorateurs et schémas d'idée pour le public « lycée lointain »), puis une tranche par partie. Une session de tranche suit la recette du §3 de `docs/AMELIORATION.md` et les règles de `CLAUDE.md` (« Visuels »).
 
 ➡️ **À l'apprenant** : la validation sur Colab au premier jour (la section « À valider sur Colab » ci-dessous), puis R0 (`python tools/start_chapter.py --init`, puis `python tools/start_chapter.py R0`). Une session de Claude ne vient plus qu'à la demande (modèles dans `docs/METHODE.md` §2) : corriger une erreur signalée, répondre à un retour (il va dans « Calibrage »), corriger ton travail une fois poussé sur GitHub (`00_setup/COLAB.md` §3), ou suivre une évolution de workbookIA (`git ls-remote https://github.com/cemah2/workbookia refs/heads/main`, comparé au commit de `docs/syllabus/workbookia_notions.json`). Elle ne change aucun ID, aucun stub publié ni aucune bonne réponse. workbookIA se lit par Read, Grep et Glob seulement, par le coordinateur comme par les sous-agents.
 
@@ -257,6 +259,16 @@ La partie VI est complète : M25a à M28 et CP6. La partie VII (bonus : MB2 à M
 **À retenir pour R3 à R9** : les vérifications qui appellent le code de l'apprenant passent par `checked` (de `wbm.nbtools`), pour qu'une erreur de son code ne bloque pas « Run all » ; un ensemble de solutions s'enregistre avec 6 décimales quand une fraction non décimale est attendue ; tester aussi les cas dégénérés pour **tous** les sens ou toutes les branches (un test oublié laisse passer un code faux) ; une réponse qu'il faut **arrondir** (ou un décimal exact) s'enregistre en `kind="fraction"` (ou avec plus de décimales que demandé), sinon une valeur non arrondie passe ; un exemple de forme ne doit être la réponse d'aucune question du chapitre (`tests/infra/test_examples_are_not_answers.py`) ; un test d'algorithme dont la version naïve ne finit jamais passe par `_within` (limite de temps, voir `tests/test_r1_arith.py`) ; chaque groupe de tests lancé par le notebook inclut le test qui interdit les outils tout faits (`or test_arith_uses`) ; les cas `ValueError` passent par `_expect_value_error` (une autre exception dit d'abord ce qui était attendu).
 
 **À retenir pour R1 à R9** : ne reprendre aucun nombre ni aucune donnée du test de positionnement (sujet : `positionnement/01_sujet.md`) ; en R5, le 🔮 prévu sur une suite uₙ₊₁ = ½uₙ + 1 est proche de POS.10 (vₙ₊₁ = ½vₙ + 3) : changer ses nombres. Les messages génériques de `wbm` hérités de workbookIA parlent parfois ML ou Python (« indice (1,) », « arrondis avec round() », « vérifie-le avec SymPy ») : les adapter à la partie 0 si un chapitre en souffre.
+
+## Session 80 (2026-12-03) : audit pédagogique et visuels, tranche 1 ✅
+
+**Demande de l'apprenant** : réanalyser le dépôt en sortant du contexte du livre de Glassner, dire les améliorations à faire et améliorer le contenu (schémas, animations, manipulations), partie par partie, sans limite.
+
+**Fait** : (1) `docs/AMELIORATION.md` : diagnostic (textes et outillage solides ; rien ne bouge, rien ne se manipule, structure calquée sur le livre, mur de texte, motivations toutes ML) et feuille de route par tranche (partie 0, I, II, III, IV–V, VI–VII, transversal) ; (2) 14 animations GIF dans 9 fiches (`tools/chapters/anim_<id>.py`, `anim_kit.py`, `anim_all.py` ; 2,8 Mo en tout, aucune au-dessus de 620 ko), chacune sous la figure statique qu'elle prolonge, avec une légende complète ; (3) 9 explorateurs interactifs autonomes dans `visuels/` (dérivée, produit scalaire, TCL, Bayes-Beta, descente de gradient, entropie et KL, matrice 2 × 2, convolution, softmax), `wbm.visuel("nom")` pour les afficher dans un notebook, index `visuels/README.md` généré ; (4) encadrés 🎞️ Voir et manipuler dans 19 fiches et 🧭 Image mentale (12) dans les 9 fiches animées ; (5) cartes de notions SVG (`tools/visuels/cartes.py`) et `docs/PARCOURS_THEMATIQUE.md` (quatre fils rouges, origines hors ML, parcours conseillés, trois itinéraires courts, tables générées) ; (6) README (section Visuels, second chemin de lecture), BIBLE §7, §15, §16.9, §24, `CLAUDE.md` (règles des visuels), `.gitattributes`.
+
+**Vérification** : chaque GIF et chaque explorateur regardés image par image (captures en navigateur sans tête) ; `tests/infra/test_visuels.py` (38 tests) ; `pytest tests/infra` : 1 279 tests verts ; `tools/mdmath.py --check` vert sur tous les fichiers touchés ; `tools/visuels/index.py --check` et `cartes.py --check` verts ; aucun ID, stub, exercice, notebook ni bonne réponse modifié (`build_answers.py --check` inchangé).
+
+**À retenir** : (a) les tick-labels textuels de matplotlib (`set_xticklabels`) sont un `FuncFormatter` depuis 3.x : le kit ne remplace que le `ScalarFormatter` par défaut ; (b) dans un explorateur, ne jamais donner à un curseur l'`id` du canvas (`c`) ; (c) la terminologie du dépôt (BIBLE §5, « cross-entropy ») s'applique aussi aux pages HTML et au catalogue ; (d) les exemples des visuels sont ceux des fiches (A = (1 2 ; 3 2), x² − 2x en 3, Beta(2, 8), la boutique de M26, le signal (2, 5, −1, 3, 0, 4)) : vérifier les valeurs dans la fiche avant de les écrire dans une liste « À observer » (la sortie de M21 est (13, 8, 0, 1)).
 
 ## Session 79 (2026-11-21) : finalisation ✅ (génération terminée)
 

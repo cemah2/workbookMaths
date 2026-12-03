@@ -67,7 +67,19 @@ La règle : **la remise à niveau (R0 à R9) pendant le chapitre 0A de workbookI
 
 `python tools/start_chapter.py 12` prépare d'un coup tous les chapitres de maths à faire avant le chapitre 12 de workbookIA. Le contenu de chaque chapitre est dans sa fiche ; ses sections de MML sont dans [`annexes/correspondances.md`](annexes/correspondances.md), sa durée dans [`docs/PARCOURS.md`](docs/PARCOURS.md).
 
+**Un second chemin de lecture**, indépendant de l'ordre du livre : [`docs/PARCOURS_THEMATIQUE.md`](docs/PARCOURS_THEMATIQUE.md) range les mêmes chapitres en quatre fils rouges (algèbre linéaire et géométrie, analyse et optimisation, probabilités et statistique, logique et information), avec une carte des dépendances par fil. Pour réviser un sujet d'un bloc, combler un trou, ou apprendre les maths pour elles-mêmes.
+
 **Volume estimé** : 49 chapitres, environ 711 h pour le parcours complet (environ 517 h pour le parcours essentiel), projet de synthèse compris, à ajouter aux environ 920 h de workbookIA. Le test de positionnement peut retirer une partie de la remise à niveau. Pour le parcours essentiel, saute les exercices marqués « (complet) » dans ton tableau de bord (liste : [`docs/PARCOURS.md`](docs/PARCOURS.md#essentiel)).
+
+## 🎞️ Visuels : animations, explorateurs interactifs, cartes
+
+Les fiches ne sont plus seulement du texte et des figures fixes :
+
+- **Des animations** (GIF, lues dans la fiche sur GitHub, dans JupyterLab ou VS Code) montrent les processus : la sécante qui pivote vers la tangente (R7), les pas de Newton et les polynômes de Taylor (M05a), la descente de gradient pour deux pas (M05b), la loi des grands nombres et le théorème central limite (M02c), la loi Beta qui se met à jour (M04), un vecteur propre qui s'aligne et la méthode de la puissance (M12c), la SVD en trois temps et l'image reconstruite rang après rang (M12d), la convolution qui glisse (M21), la chaîne de Markov qui oublie son départ (M26).
+- **Des explorateurs interactifs** dans [`visuels/`](visuels/) : une page HTML autonome chacun (aucune connexion, aucune bibliothèque), avec des curseurs et une liste « À observer » qui est un exercice. Dérivée, produit scalaire, TCL, Bayes-Beta, descente de gradient, entropie et KL, matrice 2 × 2, convolution, softmax. **Comment les ouvrir** : double-clic sur le fichier depuis ta copie du dépôt (sur GitHub, le lien n'affiche que le code), ou dans n'importe quel notebook, Colab compris : `wbm.visuel("descente_gradient")` (`wbm.visuels.liste()` donne les noms).
+- **Des cartes de notions** ([`visuels/cartes/`](visuels/cartes/)), générées depuis les prérequis du syllabus, commentées dans [`docs/PARCOURS_THEMATIQUE.md`](docs/PARCOURS_THEMATIQUE.md).
+
+Chaque fiche concernée commence par un encadré 🎞️ **Voir et manipuler** qui dit quoi ouvrir et quand ; les notions-clés ont un encadré 🧭 **Image mentale**. L'index complet : [`visuels/README.md`](visuels/README.md) ; le diagnostic et la suite du programme : [`docs/AMELIORATION.md`](docs/AMELIORATION.md).
 
 ## 🚀 Démarrage rapide sur Google Colab
 
@@ -110,16 +122,18 @@ workbookMaths/
 ├── positionnement/    test de positionnement : ce que tu peux sauter dans la remise à niveau
 ├── chapitres/         un dossier par chapitre (r0_… à r9_…, m02a_… à m28_…, mb2_… à mb8_…) :
 │                      01_fiche, 02_exercices, 03_notebook, 04_indices, 05_solutions (.md et .ipynb exécuté),
-│                      06_mes_reponses, flashcards.csv, figures/
+│                      06_mes_reponses, flashcards.csv, figures/ (PNG et animations GIF)
 ├── checkpoints/       partie_0 … partie_6 : examen blanc (sujet, notebook, corrigé, copie) et synthèse
 ├── projets/           le projet de synthèse
 ├── annexes/           glossaire FR ↔ EN, symboles, formulaire, erreurs fréquentes, correspondances, cheatsheets, Anki, ressources
+├── visuels/           explorateurs interactifs (HTML autonomes), cartes de notions (SVG) ; index : visuels/README.md
 ├── src/wbm/           outils : setup, wbm.check (nombres, fractions, expressions, intervalles), chapitres, graphiques
 ├── templates/mymath_stubs/   squelettes de mymath (figés, MANIFEST.json)
 ├── solutions/mymath_ref/     implémentation de référence de mymath
 ├── tests/             tests de mymath et de l'outillage (tests/infra/)
 ├── data/              données légères versionnées et leurs fiches (data/cards/)
-├── docs/              BIBLE.md (la spécification), METHODE.md (travailler avec Claude), SYLLABUS.md et PARCOURS.md (générés)
+├── docs/              BIBLE.md (la spécification), METHODE.md (travailler avec Claude), SYLLABUS.md et PARCOURS.md (générés),
+│                      PARCOURS_THEMATIQUE.md (les quatre fils rouges), AMELIORATION.md (audit pédagogique et feuille de route)
 ├── suivi/             PROGRESS.md (génération), remediation.md (exercices après une correction), modèles de ton tableau de bord, journal, auto-évaluation
 ├── tools/             scripts (voir Outils) ; tools/chapters/ : un script de construction par chapitre
 └── mon_travail/       TON espace : copies des notebooks, ta librairie mymath, ton suivi (Claude n'y écrit jamais)
@@ -134,6 +148,8 @@ workbookMaths/
 | `python -m pytest tests/ -q -m mymath` | teste toute ta librairie (`--impl=ref` : la référence) |
 | `python tools/export_flashcards.py` | fusionne les flashcards en un deck Anki (`--chapter M12c` : un chapitre ; `--apkg` : un paquet `.apkg`, avec genanki) |
 | `python tools/run_all_notebooks.py` | outil de génération : exécute les notebooks du dépôt (jamais tes copies de `mon_travail/`) |
+| `python tools/chapters/anim_all.py` | outil de génération : régénère les animations GIF des fiches (`anim_<id>.py` pour un chapitre) |
+| `python tools/visuels/cartes.py` | outil de génération : régénère les cartes de notions et les tables de `docs/PARCOURS_THEMATIQUE.md` ; `tools/visuels/index.py` : l'index `visuels/README.md` |
 | `python tools/build_answers.py` | outil de génération : construit `src/wbm/answers.json` à partir des notebooks de solutions exécutés |
 
 ## ⭐ Règles d'or
