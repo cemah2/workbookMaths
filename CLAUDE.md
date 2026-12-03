@@ -44,6 +44,7 @@ python tools/chapters/anim_all.py           # régénère les animations GIF des
 python tools/visuels/cartes.py              # régénère visuels/cartes/*.svg et les tables de docs/PARCOURS_THEMATIQUE.md
 python tools/visuels/index.py               # régénère visuels/README.md (catalogue : src/wbm/visuels.py) ; --check
 python tools/visuels/cartes_chapitre.py     # régénère la carte du chapitre de chaque fiche (figures/carte_chapitre.svg) ; --check
+python tools/visuels/glossaire.py           # régénère annexes/glossaire_visuel.md et ses 30 timbres SVG (annexes/glossaire/) ; --check
 ```
 ```bash
 python tools/syllabus.py check      # cohérence des données du syllabus (0 erreur, 0 avertissement attendus)

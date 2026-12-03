@@ -121,3 +121,21 @@ def test_chapter_cards_exist_are_fresh_and_embedded():
         fiche = (path.parents[1] / "01_fiche.md").read_text(encoding="utf-8")
         assert "](figures/carte_chapitre.svg)" in fiche, f"{cid}: la fiche n'affiche pas sa carte"
         assert text.count("<rect") >= 2 and "<svg" in text and "</svg>" in text, cid
+
+
+def test_visual_glossary_is_fresh_and_complete():
+    import glossaire
+
+    assert len(glossaire.NOTIONS) == 30, len(glossaire.NOTIONS)
+    page = glossaire.PAGE.read_text(encoding="utf-8")
+    assert page == glossaire.build_page(), "python tools/visuels/glossaire.py"
+    for slug, title, sentence, cid, (kind, ref), _ in glossaire.NOTIONS:
+        assert (glossaire.OUT_DIR / f"{slug}.svg").exists(), slug
+        assert f"glossaire/{slug}.svg" in page, slug
+        if kind == "x":
+            assert ref in CATALOGUE, (slug, ref)
+        else:
+            assert (ROOT / "chapitres" / ref).exists(), (slug, ref)
+    stamps = glossaire.all_stamps()
+    for slug, text in stamps.items():
+        assert (glossaire.OUT_DIR / f"{slug}.svg").read_text(encoding="utf-8") == text, f"{slug}: timbre périmé : python tools/visuels/glossaire.py"

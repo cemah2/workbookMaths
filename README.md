@@ -79,7 +79,9 @@ Les fiches ne sont plus seulement du texte et des figures fixes :
 - **Des explorateurs interactifs** dans [`visuels/`](visuels/) : une page HTML autonome chacun (aucune connexion, aucune bibliothèque), avec des curseurs et une liste « À observer » qui est un exercice. Balance d'une équation, transformations de courbes, Σ pas à pas, suites, échelle logarithmique, arbre de probabilités, dérivée, produit scalaire, densité et fonction de répartition, galerie de lois, TCL, tableau de contingence, Bayes-Beta, choix du pas h, dérivée directionnelle, descente de gradient, entropie et KL, k-means, matrice 2 × 2, moindres carrés, séparabilité et marge, bandits, projection sur un plan, ACP en 3D, régression logistique en 1D, Lagrange, jacobienne, Richardson, convolution (1D et 2D), récurrence linéaire, gaussienne 2D, écarts entre deux lois, PMI, Nadaraya-Watson, Shapley, softmax. **Comment les ouvrir** : double-clic sur le fichier depuis ta copie du dépôt (sur GitHub, le lien n'affiche que le code), ou dans n'importe quel notebook, Colab compris : `wbm.visuel("descente_gradient")` (`wbm.visuels.liste()` donne les noms).
 - **Des cartes de notions** ([`visuels/cartes/`](visuels/cartes/)), générées depuis les prérequis du syllabus, commentées dans [`docs/PARCOURS_THEMATIQUE.md`](docs/PARCOURS_THEMATIQUE.md), et **une carte en tête de chaque fiche** (ce que le chapitre réutilise, ses sections, où il resservira).
 
-Chaque fiche concernée commence par un encadré 🎞️ **Voir et manipuler** qui dit quoi ouvrir et quand ; les notions-clés ont un encadré 🧭 **Image mentale**. L'index complet : [`visuels/README.md`](visuels/README.md) ; le diagnostic et la suite du programme : [`docs/AMELIORATION.md`](docs/AMELIORATION.md).
+- **Un glossaire visuel** ([`annexes/glossaire_visuel.md`](annexes/glossaire_visuel.md)) : trente notions du parcours, chacune avec un dessin de la taille d'un timbre, une phrase, la fiche et le visuel ; à relire d'un coup d'œil avant un examen blanc.
+
+Chaque fiche commence par un encadré 🎞️ **Voir et manipuler** qui dit quoi ouvrir et quand ; les notions-clés ont un encadré 🧭 **Image mentale**. L'index complet : [`visuels/README.md`](visuels/README.md) ; le diagnostic et la suite du programme : [`docs/AMELIORATION.md`](docs/AMELIORATION.md).
 
 ## 🚀 Démarrage rapide sur Google Colab
 
@@ -125,7 +127,7 @@ workbookMaths/
 │                      06_mes_reponses, flashcards.csv, figures/ (PNG et animations GIF)
 ├── checkpoints/       partie_0 … partie_6 : examen blanc (sujet, notebook, corrigé, copie) et synthèse
 ├── projets/           le projet de synthèse
-├── annexes/           glossaire FR ↔ EN, symboles, formulaire, erreurs fréquentes, correspondances, cheatsheets, Anki, ressources
+├── annexes/           glossaire FR ↔ EN, glossaire visuel (30 timbres), symboles, formulaire, erreurs fréquentes, correspondances, cheatsheets, Anki, ressources
 ├── visuels/           explorateurs interactifs (HTML autonomes), cartes de notions (SVG) ; index : visuels/README.md
 ├── src/wbm/           outils : setup, wbm.check (nombres, fractions, expressions, intervalles), chapitres, graphiques
 ├── templates/mymath_stubs/   squelettes de mymath (figés, MANIFEST.json)
@@ -149,7 +151,7 @@ workbookMaths/
 | `python tools/export_flashcards.py` | fusionne les flashcards en un deck Anki (`--chapter M12c` : un chapitre ; `--apkg` : un paquet `.apkg`, avec genanki) |
 | `python tools/run_all_notebooks.py` | outil de génération : exécute les notebooks du dépôt (jamais tes copies de `mon_travail/`) |
 | `python tools/chapters/anim_all.py` | outil de génération : régénère les animations GIF des fiches (`anim_<id>.py` pour un chapitre) |
-| `python tools/visuels/cartes.py` | outil de génération : régénère les cartes de notions et les tables de `docs/PARCOURS_THEMATIQUE.md` ; `tools/visuels/index.py` : l'index `visuels/README.md` |
+| `python tools/visuels/cartes.py` | outil de génération : régénère les cartes de notions et les tables de `docs/PARCOURS_THEMATIQUE.md` ; `tools/visuels/index.py` : l'index `visuels/README.md` ; `tools/visuels/glossaire.py` : le glossaire visuel |
 | `python tools/build_answers.py` | outil de génération : construit `src/wbm/answers.json` à partir des notebooks de solutions exécutés |
 
 ## ⭐ Règles d'or
