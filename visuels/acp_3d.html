@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'ACP sur un nuage de ℝ³ : axes principaux, plan, variance expliquée — workbookMaths · M12d</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>L'ACP sur un nuage de ℝ³ : trois axes, un plan, la variance répartie</h1>
+  <p class="lead">Un nuage de points de ℝ³ dont tu règles l'étalement et l'orientation. Sa covariance a trois vecteurs propres, les axes principaux, et trois valeurs propres, les variances le long de ces axes. Projeter sur le plan des deux premiers garde le plus de variance possible et perd exactement la troisième.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/m12d_svd_acp/01_fiche.md">M12d §5 à §7</a> (axes principaux, ACP, variance expliquée, erreur de reconstruction) · <a href="../chapitres/m12c_valeurs_propres/01_fiche.md">M12c §6 et §8</a> (théorème spectral, quotient de Rayleigh, matrice de covariance) · <a href="../chapitres/m12b_orthogonalite/01_fiche.md">M12b §5</a> (la projection sur un plan).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="560"></canvas></div>
+  <aside class="controls">
+    <p class="hint">Un nuage de 300 points de ℝ³, tiré avec trois écarts-types le long de trois directions cachées. L'ACP les retrouve à partir de la covariance empirique. Fais tourner la scène à la souris.</p>
+    <div class="ctl"><label>écart-type 1 <output id="s1-out"></output></label><input type="range" id="s1" min="0.2" max="3" step="0.1" value="2.2"></div>
+    <div class="ctl"><label>écart-type 2 <output id="s2-out"></output></label><input type="range" id="s2" min="0.2" max="3" step="0.1" value="1.2"></div>
+    <div class="ctl"><label>écart-type 3 <output id="s3-out"></output></label><input type="range" id="s3" min="0.05" max="3" step="0.05" value="0.4"></div>
+    <div class="ctl"><label>orientation cachée du nuage <output id="rot-out"></output></label><input type="range" id="rot" min="0" max="360" step="2" value="35"></div>
+    <div class="row"><button class="primary" id="redraw">autre tirage</button><button id="flat">presque plat (σ₃ → 0)</button><button id="round">presque sphérique</button></div>
+    <div class="ctl" style="margin-top:8px"><label class="chk"><input type="checkbox" id="axes" checked> les axes principaux u₁, u₂, u₃ (longueur 2√λ)</label></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="plane" checked> le plan (u₁, u₂) et la projection des points</label></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="view2d"> voir le nuage dans ses coordonnées (u₁, u₂)</label></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Les axes principaux sont les vecteurs propres de la covariance C, et les λ sont ses valeurs propres (§5) : compare les √λ du cadre aux trois écarts-types des curseurs. Ils sont proches, pas égaux : C est estimée sur 300 points, et « autre tirage » les fait bouger un peu.</li>
+    <li>La variance totale tr C = λ₁ + λ₂ + λ₃ ne dépend pas de l'orientation : tourne le curseur d'orientation, la trace ne bouge presque pas, les axes tournent avec le nuage. L'ACP ne crée pas de variance, elle la répartit (§5).</li>
+    <li>Projeter sur le plan (u₁, u₂) : la part de variance gardée est (λ₁ + λ₂) / tr C, et l'erreur de reconstruction moyenne est exactement λ₃, la variance oubliée (§7). « Presque plat » : on ne perd presque rien ; « presque sphérique » : aucun plan n'est meilleur qu'un autre, et les axes deviennent instables d'un tirage à l'autre.</li>
+    <li>Coche la vue en coordonnées (u₁, u₂) : le nuage y est centré, le plus étalé horizontalement, sans corrélation entre les deux coordonnées (§6). C'est ce tableau à deux colonnes qu'on garde à la place des trois.</li>
+    <li>Rends σ₁ = σ₂ : le plan (u₁, u₂) reste bien défini, mais u₁ et u₂ ne le sont plus (n'importe quelle paire orthonormée du plan convient) : à chaque tirage ils tournent dans le plan. Une valeur propre double n'a pas de vecteur propre privilégié (M12c).</li>
+    <li>Le sens d'un axe est arbitraire : u₁ et −u₁ sont tous deux des vecteurs propres unitaires. Deux ACP du même nuage peuvent donner des coordonnées opposées : c'est un signe, pas une erreur.</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=2)=>(Math.abs(v)<1e-9?0:v).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d});
+let rs=11; const rnd=()=>{ rs=(rs*1664525+1013904223)>>>0; return rs/4294967296; }; const gauss=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd());
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], nrm=a=>Math.sqrt(dot(a,a)), sc=(a,k)=>a.map(x=>x*k), add=(a,b)=>a.map((x,i)=>x+b[i]), sub=(a,b)=>a.map((x,i)=>x-b[i]);
+let yaw=0.1, pitch=1.1, drag=null, seed=11, pts=[], eig=null;
+function hiddenBasis(deg){ const a=deg*Math.PI/180, b=0.9, c=0.5; // a fixed tilt plus the user's rotation
+  const R1=[[Math.cos(a),-Math.sin(a),0],[Math.sin(a),Math.cos(a),0],[0,0,1]];
+  const R2=[[1,0,0],[0,Math.cos(b),-Math.sin(b)],[0,Math.sin(b),Math.cos(b)]];
+  const R3=[[Math.cos(c),0,Math.sin(c)],[0,1,0],[-Math.sin(c),0,Math.cos(c)]];
+  const mul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s+A[i][k]*B[k][j],0)));
+  const R=mul(mul(R1,R2),R3); return [0,1,2].map(j=>[R[0][j],R[1][j],R[2][j]]); }
+function gen(){ rs=seed; const s=[+$('s1').value,+$('s2').value,+$('s3').value]; const B=hiddenBasis(+$('rot').value); pts=[];
+  for(let i=0;i<300;i++){ const z=[gauss()*s[0],gauss()*s[1],gauss()*s[2]]; pts.push(add(add(sc(B[0],z[0]),sc(B[1],z[1])),sc(B[2],z[2]))); }
+  const m=[0,1,2].map(j=>pts.reduce((a,p)=>a+p[j],0)/pts.length); pts=pts.map(p=>sub(p,m));
+  const C=[[0,0,0],[0,0,0],[0,0,0]]; pts.forEach(p=>{ for(let i=0;i<3;i++) for(let j=0;j<3;j++) C[i][j]+=p[i]*p[j]/(pts.length-1); });
+  eig=jacobi(C); eig.C=C; }
+function jacobi(M){ const A=M.map(r=>r.slice()); let V=[[1,0,0],[0,1,0],[0,0,1]];
+  for(let sweep=0;sweep<50;sweep++){ let off=0; for(let i=0;i<3;i++) for(let j=i+1;j<3;j++) off+=A[i][j]*A[i][j]; if(off<1e-18) break;
+    for(let p=0;p<3;p++) for(let q=p+1;q<3;q++){ if(Math.abs(A[p][q])<1e-15) continue; const th=(A[q][q]-A[p][p])/(2*A[p][q]); const t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)); const c=1/Math.sqrt(t*t+1), s=t*c;
+      for(let k=0;k<3;k++){ const akp=A[k][p], akq=A[k][q]; A[k][p]=c*akp-s*akq; A[k][q]=s*akp+c*akq; }
+      for(let k=0;k<3;k++){ const apk=A[p][k], aqk=A[q][k]; A[p][k]=c*apk-s*aqk; A[q][k]=s*apk+c*aqk; }
+      for(let k=0;k<3;k++){ const vkp=V[k][p], vkq=V[k][q]; V[k][p]=c*vkp-s*vkq; V[k][q]=s*vkp+c*vkq; } } }
+  const order=[0,1,2].sort((i,j)=>A[j][j]-A[i][i]); return { lam: order.map(i=>A[i][i]), U: order.map(i=>[V[0][i],V[1][i],V[2][i]]) }; }
+function proj(p){ const cy=Math.cos(yaw), sy=Math.sin(yaw), cp=Math.cos(pitch), sp=Math.sin(pitch); const x1=p[0]*cy-p[1]*sy, y1=p[0]*sy+p[1]*cy, z1=p[2]; const y2=y1*cp-z1*sp, z2=y1*sp+z1*cp; const S=48; return [W/2+x1*S, H/2+10-z2*S, y2]; }
+function line(a,b,col,w,dash){ const p=proj(a), q=proj(b); ctx.strokeStyle=col; ctx.lineWidth=w; ctx.setLineDash(dash||[]); ctx.beginPath(); ctx.moveTo(p[0],p[1]); ctx.lineTo(q[0],q[1]); ctx.stroke(); ctx.setLineDash([]); }
+function arrow(a,b,col,w,label){ line(a,b,col,w); const p=proj(a), q=proj(b); const ang=Math.atan2(q[1]-p[1],q[0]-p[0]); ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(q[0],q[1]); ctx.lineTo(q[0]-10*Math.cos(ang-0.4),q[1]-10*Math.sin(ang-0.4)); ctx.lineTo(q[0]-10*Math.cos(ang+0.4),q[1]-10*Math.sin(ang+0.4)); ctx.closePath(); ctx.fill(); if(label){ ctx.font='bold 13px system-ui'; ctx.fillText(label,q[0]+8,q[1]-6); } }
+function draw(){
+  ['s1','s2','s3'].forEach(id=>$(id+'-out').textContent=fr(+$(id).value,2)); $('rot-out').textContent=$('rot').value+'°';
+  const {lam,U,C}=eig; const tr=lam[0]+lam[1]+lam[2];
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  if($('view2d').checked){ // the cloud in its principal coordinates
+    const S=48, cx=W/2, cy=H/2; ctx.strokeStyle='#eeede9'; for(let k=-6;k<=6;k++){ ctx.beginPath(); ctx.moveTo(cx+k*S,40); ctx.lineTo(cx+k*S,H-40); ctx.stroke(); ctx.beginPath(); ctx.moveTo(40,cy+k*S); ctx.lineTo(W-40,cy+k*S); ctx.stroke(); }
+    ctx.strokeStyle='#9a9893'; ctx.beginPath(); ctx.moveTo(40,cy); ctx.lineTo(W-40,cy); ctx.moveTo(cx,40); ctx.lineTo(cx,H-40); ctx.stroke();
+    pts.forEach(p=>{ const a=dot(p,U[0]), b=dot(p,U[1]); ctx.fillStyle='rgba(42,120,214,.55)'; ctx.beginPath(); ctx.arc(cx+a*S,cy-b*S,3.5,0,7); ctx.fill(); });
+    ctx.fillStyle='#0b0b0b'; ctx.font='bold 13px system-ui'; ctx.fillText('coordonnée sur u₁ →', W-170, cy-8); ctx.fillText('↑ coordonnée sur u₂', cx+8, 54);
+    const a=pts.map(p=>dot(p,U[0])), b=pts.map(p=>dot(p,U[1])); const cov=a.reduce((s,x,i)=>s+x*b[i],0)/(pts.length-1);
+    ctx.font='13px system-ui'; ctx.fillText(`variance sur u₁ : ${fr(lam[0],3)} = λ₁ · variance sur u₂ : ${fr(lam[1],3)} = λ₂ · covariance : ${fr(cov,4)}`, 14, 22);
+  } else {
+    // plane patch (u1,u2)
+    if($('plane').checked){ const R=2*Math.sqrt(lam[0])*1.05; const R2=2*Math.sqrt(lam[1])*1.05; const cs=[add(sc(U[0],-R),sc(U[1],-R2)),add(sc(U[0],R),sc(U[1],-R2)),add(sc(U[0],R),sc(U[1],R2)),add(sc(U[0],-R),sc(U[1],R2))].map(proj); ctx.fillStyle='rgba(235,104,52,.10)'; ctx.strokeStyle='rgba(235,104,52,.5)'; ctx.lineWidth=1; ctx.beginPath(); cs.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    // points sorted by depth
+    const P=pts.map(p=>({p, q:proj(p)})).sort((x,y)=>x.q[2]-y.q[2]);
+    P.forEach(({p,q})=>{ if($('plane').checked){ const pp=add(sc(U[0],dot(p,U[0])),sc(U[1],dot(p,U[1]))); line(p,pp,'rgba(235,104,52,.35)',0.8); const qq=proj(pp); ctx.fillStyle='rgba(235,104,52,.6)'; ctx.beginPath(); ctx.arc(qq[0],qq[1],2,0,7); ctx.fill(); }
+      const depth=(q[2]+6)/12; ctx.fillStyle=`rgba(42,120,214,${0.35+0.5*Math.max(0,Math.min(1,depth))})`; ctx.beginPath(); ctx.arc(q[0],q[1],3.2,0,7); ctx.fill(); });
+    [[1,0,0,'e₁'],[0,1,0,'e₂'],[0,0,1,'e₃']].forEach(([x,y,z,n])=>arrow([0,0,0],[x*1.2,y*1.2,z*1.2],'#b8b6b1',1.1,n));
+    if($('axes').checked){ const cols=['#0b0b0b','#eb6834','#1baf7a']; U.forEach((u,i)=>{ const L=2*Math.sqrt(lam[i]); arrow(sc(u,-L),sc(u,L),cols[i],2.4,`u${'₁₂₃'[i]}`); }); }
+    ctx.fillStyle='#0b0b0b'; ctx.font='13px system-ui'; ctx.fillText(`λ₁ = ${fr(lam[0],3)}, λ₂ = ${fr(lam[1],3)}, λ₃ = ${fr(lam[2],3)} ; variance totale tr C = ${fr(tr,3)}`, 14, 22);
+    ctx.fillStyle='#52514e'; ctx.font='12px system-ui'; ctx.fillText('glisse la souris pour tourner la scène', 14, H-12);
+  }
+  // variance explained bars
+  const bx=W-190, by=H-80; ctx.fillStyle='#52514e'; ctx.font='11px system-ui'; ctx.fillText('part de variance par axe', bx, by-8);
+  const cols=['#0b0b0b','#eb6834','#1baf7a']; let x=bx; lam.forEach((l,i)=>{ const w=170*l/tr; ctx.fillStyle=cols[i]; ctx.fillRect(x,by,w,16); x+=w; }); ctx.strokeStyle='#9a9893'; ctx.strokeRect(bx,by,170,16);
+  ctx.fillStyle='#0b0b0b'; ctx.fillText(`${fr(100*lam[0]/tr,0)} % · ${fr(100*lam[1]/tr,0)} % · ${fr(100*lam[2]/tr,0)} %`, bx, by+30);
+  const rec=pts.reduce((s,p)=>s+Math.pow(dot(p,U[2]),2),0)/pts.length;
+  $('read').innerHTML=`covariance C (3 × 3) :<br>${C.map(r=>'[ '+r.map(v=>fr(v,2)).join(' ; ')+' ]').join('<br>')}<br>√λ : <b>${lam.map(l=>fr(Math.sqrt(l),2)).join(' · ')}</b> <span class="hint">(à comparer aux trois écarts-types)</span><br>plan (u₁, u₂) : part gardée <b>${fr(100*(lam[0]+lam[1])/tr,1)} %</b><br>erreur de reconstruction moyenne : <b>${fr(rec,3)}</b> ≈ λ₃ · (n−1)/n`;
+}
+['s1','s2','s3','rot'].forEach(id=>$(id).oninput=()=>{ gen(); draw(); }); ['axes','plane','view2d'].forEach(id=>$(id).onchange=draw);
+$('redraw').onclick=()=>{ seed=(seed*7919+17)>>>0; gen(); draw(); };
+$('flat').onclick=()=>{ $('s1').value=2.2; $('s2').value=1.4; $('s3').value=0.05; gen(); draw(); };
+$('round').onclick=()=>{ $('s1').value=1.5; $('s2').value=1.5; $('s3').value=1.5; gen(); draw(); };
+cv.addEventListener('mousedown',e=>{ drag=[e.clientX,e.clientY]; });
+window.addEventListener('mousemove',e=>{ if(!drag) return; yaw+=(e.clientX-drag[0])*0.01; pitch=Math.max(-1.4,Math.min(1.4,pitch+(e.clientY-drag[1])*0.01)); drag=[e.clientX,e.clientY]; draw(); });
+window.addEventListener('mouseup',()=>drag=null);
+gen(); draw();
+})();
+</script>
+</body>
+</html>

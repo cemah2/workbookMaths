@@ -37,7 +37,7 @@
 
 Parcours essentiel : tout sauf M12c.Q7, M12c.2, M12c.6, M12c.9, M12c.12, M12c.14, M12c.16, M12c.18, M12c.21 à M12c.24, M12c.E1, M12c.E2, M12c.32 et M12c.34 à M12c.36. La méthode de la puissance (§5) se fait dans le notebook ; l'élimination sur une matrice 4 × 4 et les démonstrations les plus longues sont hors parcours.
 
-🎞️ **Voir et manipuler.** Deux animations : un vecteur qui fait le tour du cercle et son image par A (§3), et la méthode de la puissance pas à pas (§5). Un explorateur interactif : [`visuels/matrice_2x2.html`](../../visuels/matrice_2x2.html) (une matrice 2 × 2 dont on tire les colonnes : quadrillage, déterminant, cercle → ellipse, droites propres ; A = (1 2 ; 3 2) y est préréglée). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("matrice_2x2")`. Sa liste « À observer » se fait après le §6.
+🎞️ **Voir et manipuler.** Trois animations : un vecteur qui fait le tour du cercle et son image par A (§3), la méthode de la puissance pas à pas (§5), et une forme quadratique dont la seconde valeur propre passe de 1 à −4 (§7 : ellipses, droites, hyperboles). Un explorateur interactif : [`visuels/matrice_2x2.html`](../../visuels/matrice_2x2.html) (une matrice 2 × 2 dont on tire les colonnes : quadrillage, déterminant, cercle → ellipse, droites propres ; A = (1 2 ; 3 2) y est préréglée). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("matrice_2x2")`. Sa liste « À observer » se fait après le §6.
 
 ## Guide de lecture de MML
 
@@ -374,6 +374,10 @@ Une **forme quadratique** (*quadratic form*) sur $\mathbb{R}^n$ est une fonction
 - deux valeurs propres de signes contraires : des **hyperboles**, et un **point selle** en $\mathbf{0}$.
 
 ![Lignes de niveau de trois formes quadratiques : S, définie positive (des ellipses) ; (x − 2y)², semi-définie positive (des droites) ; x² − 2y², indéfinie (des hyperboles)](figures/formes_quadratiques.png)
+
+![Animation : la forme quadratique Q(x) = 11 (q₁ · x)² + λ₂ (q₂ · x)², avec les vecteurs propres de S, pendant que λ₂ descend de 1 à 0 puis à −4 ; à gauche, les lignes de niveau : des ellipses, qui s'allongent, deviennent des droites parallèles quand λ₂ = 0, puis des hyperboles ; à droite, la surface z = Q(x, y), cuvette, gouttière, puis selle](figures/formes_quadratiques_anim.gif)
+
+🧭 **Image mentale.** Une forme quadratique est **un paysage dont les valeurs propres sont les courbures** le long des axes propres : deux courbures positives, une cuvette (un minimum net) ; une courbure nulle, une gouttière (un fond plat dans une direction : minimum non unique) ; une négative, une selle (on monte dans une direction, on descend dans l'autre : ni minimum ni maximum). La hessienne d'une loss (M17, M19) se lit avec exactement cette image.
 
 Pour $\mathbf{S}$, $q = 11y_1^2 + y_2^2$ : la ligne $q = 1$ est une ellipse de demi-axes $1/\sqrt{11} \approx 0{,}30$ le long de $\mathbf{q}_1 \propto (1, 3)$, et $1$ le long de $\mathbf{q}_2 \propto (3, -1)$. Attention au sens : l'image du cercle unité **par** $\mathbf{S}$ (§6) est allongée le long de $\mathbf{q}_1$ (demi-axe 11), alors que la ligne de niveau de $\mathbf{x}^\top\mathbf{S}\mathbf{x}$ y est **courte** : $q$ monte vite dans cette direction.
 

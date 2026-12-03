@@ -37,7 +37,7 @@
 
 Parcours essentiel : tout sauf M12b.Q7, M12b.Q8, M12b.5, M12b.8, M12b.11 à M12b.13, M12b.15, M12b.20 à M12b.22, M12b.E1, M12b.E2, M12b.26, M12b.27, M12b.29 et M12b.31 à M12b.33. La décomposition QR (§7) et le produit scalaire de fonctions (§8) se lisent en survol ; le chapitre 12 de workbookIA n'en a pas besoin.
 
-🎞️ **Voir et manipuler.** Un explorateur interactif : [`visuels/produit_scalaire.html`](../../visuels/produit_scalaire.html) (la projection d'un vecteur sur un autre, le reste orthogonal, le point le plus proche). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("produit_scalaire")`. Point 3 de sa liste « À observer » : la projection du §4, en dimension 2.
+🎞️ **Voir et manipuler.** Le §3 a une animation : l'exemple de Gram-Schmidt dans ℝ³, les trois vecteurs redressés un à un. Deux explorateurs interactifs : [`visuels/projection_plan.html`](../../visuels/projection_plan.html) (le plan U = Vect(a₁, a₂) du §3 et du §5, un vecteur v à régler, son projeté, la perpendiculaire, la base q₁, q₂ et la normale q₃ ; la scène se tourne à la souris) et [`visuels/produit_scalaire.html`](../../visuels/produit_scalaire.html) (la projection d'un vecteur sur un autre, le reste orthogonal, le point le plus proche, en dimension 2). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("projection_plan")`, `wbm.visuel("produit_scalaire")`. La liste « À observer » de la projection sur un plan se fait après le §5.
 
 ## Guide de lecture de MML
 
@@ -178,6 +178,10 @@ $$\mathbf{v}_k = \mathbf{a} _k - \sum _{j < k} \langle \mathbf{a}_k, \mathbf{q}_
 À chaque étape, on retire de $\mathbf{a}_k$ ses projections sur les directions déjà construites (la partie de $\mathbf{a}_k$ « déjà expliquée » par $\mathbf{a} _1, \ldots, \mathbf{a} _{k-1}$) ; ce qui reste, $\mathbf{v}_k$, est orthogonal à $\mathbf{q} _1, \ldots, \mathbf{q} _{k-1}$, et on le norme. Si $\mathbf{v}_k = \mathbf{0}$, c'est que $\mathbf{a}_k$ combinait les précédents : la famille était liée. La démonstration complète (orthogonalité, même sous-espace, $\mathbf{v}_k \ne \mathbf{0}$) est M12b.15.
 
 ![Une étape de Gram-Schmidt dans le plan : a₂ moins sa projection sur q₁ donne v₂, orthogonal à q₁, puis q₂ = v₂/‖v₂‖](figures/gram_schmidt.png)
+
+![Animation : l'exemple du §3 dans ℝ³ : a₁ = (2, 2, 1) est normé en q₁ ; de a₂ on retire sa projection sur q₁, ce qui reste, v₂, est normé en q₂ ; de a₃ on retire ses projections sur q₁ et q₂, et ce qui reste, v₃ = (−2, 1, 2)/3, est déjà de norme 1 : q₃ ; la caméra tourne lentement](figures/gram_schmidt_3d.gif)
+
+🧭 **Image mentale.** Gram-Schmidt, c'est **retirer ce qui est déjà expliqué** : de chaque nouveau vecteur on ôte sa part le long des directions déjà construites, et l'on garde le reste, perpendiculaire à tout ce qui précède. Si le reste est nul, le vecteur n'apportait rien de neuf. Le même geste, répété, est derrière la décomposition QR (§7) et derrière les résidus d'une régression (M09b).
 
 **Exemple dans $\mathbb{R}^3$** (produit usuel), avec $\mathbf{a}_1 = (2, 2, 1)$, $\mathbf{a}_2 = (2, -2, 3)$, $\mathbf{a}_3 = (2, 1, 3)$.
 1. $\lVert \mathbf{a}_1 \rVert = \sqrt{4 + 4 + 1} = 3$, donc $\mathbf{q}_1 = \frac{1}{3}(2, 2, 1)$.

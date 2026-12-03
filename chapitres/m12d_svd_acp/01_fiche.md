@@ -37,7 +37,7 @@
 
 Parcours essentiel : tout sauf M12d.2, M12d.5, M12d.11, M12d.12, M12d.15 à M12d.17, M12d.19, M12d.21 à M12d.24, M12d.E1, M12d.E2, M12d.28, M12d.32, M12d.33 et M12d.35 à M12d.37. La pseudo-inverse (§4) s'y lit sans ses démonstrations ; la compression d'images se voit dans le 🔮 M12d.31.
 
-🎞️ **Voir et manipuler.** Deux animations : la SVD d'une matrice 2 × 2 jouée en trois temps (§2) et une image reconstruite rang après rang (§3). Un explorateur interactif : [`visuels/matrice_2x2.html`](../../visuels/matrice_2x2.html) (le cercle unité et son ellipse image, pour n'importe quelle matrice que tu règles). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("matrice_2x2")`. Compare les axes de l'ellipse aux droites propres : ils coïncident pour une matrice symétrique seulement.
+🎞️ **Voir et manipuler.** Deux animations : la SVD d'une matrice 2 × 2 jouée en trois temps (§2) et une image reconstruite rang après rang (§3). Deux explorateurs interactifs : [`visuels/acp_3d.html`](../../visuels/acp_3d.html) (un nuage de ℝ³ dont tu règles l'étalement et l'orientation, ses trois axes principaux, le plan (u₁, u₂) et la projection des points, la part de variance gardée et l'erreur de reconstruction : §5 à §7, la scène se tourne à la souris) et [`visuels/matrice_2x2.html`](../../visuels/matrice_2x2.html) (le cercle unité et son ellipse image, pour n'importe quelle matrice que tu règles). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("acp_3d")`, `wbm.visuel("matrice_2x2")`. La liste « À observer » de l'ACP se fait après le §7 ; pour la matrice 2 × 2, compare les axes de l'ellipse aux droites propres : ils coïncident pour une matrice symétrique seulement.
 
 ## Guide de lecture de MML
 
@@ -295,6 +295,8 @@ $$\det(\mathbf{C} - \lambda\mathbf{I}) = (8 - \lambda)\big[(11 - \lambda)(6 - \l
 Les variances le long des axes sont $\lambda_1 = 15$, $\lambda_2 = 8$, $\lambda_3 = 2$, de somme $25 = 11 + 6 + 8$. Les axes : pour 15, $`\begin{pmatrix} -4 & 6 \cr 6 & -9 \end{pmatrix}`$ donne $2x = 3y$, $\mathbf{u}_1 = (3, 2, 0)/\sqrt{13}$ ; pour 8, $\mathbf{u} _2 = (0, 0, 1)$ ; pour 2, $\mathbf{u} _3 = (-2, 3, 0)/\sqrt{13}$ (convention de signe). Aucune direction ne fait mieux que 15 : le long de la première mesure seule, la variance est 11 ; le long de $(1, 1, 1)/\sqrt{3}$, elle vaut $\frac{1}{3}\sum _{i,j} c _{ij} = \frac{37}{3} \approx 12{,}3$.
 
 ![À gauche, un nuage de 400 points de ℝ³ tiré avec la covariance C de l'exemple, et ses trois axes principaux, de longueur ± 2√λ ; à droite, les coordonnées des points sur u₁ et u₂ : des variances égales aux deux premières valeurs propres, et aucune corrélation](figures/axes_principaux.png)
+
+🧭 **Image mentale.** L'ACP cherche **l'ombre la plus étalée** : on fait tourner un nuage de points devant une lampe et l'on garde l'orientation où son ombre sur l'écran est la plus large. Le premier axe est la direction où le nuage est le plus long, le dernier celle où il est le plus mince, et c'est cette épaisseur-là, λ₃, que l'on accepte de perdre en projetant.
 
 ⚠️ **Erreur classique.** `np.linalg.eigh(C)` rend les valeurs propres par ordre **croissant**, et les vecteurs propres en **colonnes** : le premier axe principal est la **dernière** colonne. Lire une ligne au lieu d'une colonne, ou prendre la première colonne, donne une direction qui n'a rien de principal.
 

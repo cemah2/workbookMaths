@@ -34,6 +34,8 @@ Les cinq sections sont indépendantes : chacune prépare une méthode de workboo
 
 Parcours essentiel : tout sauf M14.Q4, M14.5, M14.7, M14.8, M14.E1, M14.12 et M14.14 à M14.17. Le §5 se lit en survol.
 
+🎞️ **Voir et manipuler.** Le §1 a une animation : la loi B(n ; 0,25) quand n grandit, sa queue au-delà de 0,4 n, et cette queue en échelle logarithmique à côté des bornes de Hoeffding et de Chernoff. Deux explorateurs interactifs : [`visuels/tcl.html`](../../visuels/tcl.html) et [`visuels/echelle_log.html`](../../visuels/echelle_log.html) (la cloche qui apparaît quand on moyenne n variables : la raison pour laquelle le centre de la binomiale est gaussien, tandis que sa queue, elle, obéit à Chernoff; lire une décroissance exponentielle comme une droite). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("tcl")`, `wbm.visuel("echelle_log")`. Reviens au TCL après le §2 : la variance d'une moyenne, corrélée ou non.
+
 ## Lecture conseillée (facultatif)
 
 MML ne traite pas ces outils : cette fiche est le cours. Pour aller plus loin, en anglais (références et conditions d'accès dans `annexes/ressources.md`) :
@@ -105,6 +107,10 @@ $$\mathrm{KL}(0{,}4 \Vert 0{,}25) = 0{,}4\ln\frac{0{,}4}{0{,}25} + 0{,}6\ln\frac
 | 100 | $6{,}9 \times 10^{-4}$ | $4{,}5 \times 10^{-3}$ | $1{,}1 \times 10^{-2}$ |
 
 ![La queue exacte de B(n ; 0,25) au-delà de 0,4 n et ses bornes de Hoeffding et de Chernoff, en échelle logarithmique : trois droites, Chernoff entre les deux autres](figures/queue_binomiale.png)
+
+![Animation : la loi B(n ; 0,25) pour n = 5, 10, …, 200, en abscisse la part de succès X/n : la bosse se resserre autour de 0,25 et la queue au-delà de 0,4 n, en orange, fond ; à droite, cette queue en échelle logarithmique, point par point, sous la droite de Chernoff e^(−0,0541 n) et celle de Hoeffding e^(−0,045 n)](figures/queue_binomiale_anim.gif)
+
+🧭 **Image mentale.** Une queue binomiale est **un mur qui recule exponentiellement** : chaque fois que n augmente d'une même quantité, la probabilité d'un écart donné est divisée par le même facteur. Hoeffding donne ce facteur sans regarder p, Chernoff le donne au plus juste (la KL entre 0,4 et 0,25) : c'est la même droite en échelle log, plus ou moins bien penchée.
 
 Les trois courbes sont presque des droites en échelle logarithmique : la queue décroît **exponentiellement** en $n$. La borne de Chernoff a presque la bonne pente : la queue exacte vaut $e^{-n\thinspace\mathrm{KL}(a \Vert p)}$ à un facteur près qui ne décroît que comme une puissance de $n$. Ni Markov ni Tchebychev ne voient cette décroissance exponentielle.
 

@@ -37,6 +37,8 @@
 
 Parcours essentiel : tout sauf Q3, Q8, M13b.2, M13b.4, M13b.6, M13b.10, M13b.11, M13b.12, M13b.14, M13b.18, M13b.19, M13b.21, M13b.22, M13b.23, M13b.E1, M13b.E2, M13b.30 et M13b.32 à M13b.34. Au §4, il garde ∂ M13b.15, 🔮 M13b.29 et 🗣️ M13b.24.
 
+🎞️ **Voir et manipuler.** Le §7 a une animation : la SVM à marge souple sur les six exemples du §6 et un intrus, pendant que C va de 0,02 à 50. Deux explorateurs interactifs : [`visuels/lagrange.html`](../../visuels/lagrange.html) et [`visuels/separabilite.html`](../../visuels/separabilite.html) (x² + 3y² sous x + y = c, l'exemple du §1 : un point qui glisse sur la contrainte, la ligne de niveau qui le traverse puis le touche, ∇f et ∇g, λ, et le passage en inégalité (KKT, §3); les nuages de M10, la plus grande marge et ses vecteurs de support : ce que la SVM du §6 calcule). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("lagrange")`, `wbm.visuel("separabilite")`. La liste « À observer » de Lagrange se fait après le §3.
+
 ## Guide de lecture de MML
 
 *Mathematics for Machine Learning* (MML) traite l'optimisation sous contraintes au ch. 7 et les SVM au ch. 12, dont tu as lu le §12.1 en M10.
@@ -304,6 +306,10 @@ $$J(\mathbf{w}, b) = \frac{1}{2}\lVert\mathbf{w}\rVert^2 + C\sum _{i=1}^n \ell\b
 où $\ell$ est la **hinge loss** (« charnière »), une fonction de la marge fonctionnelle $t = y\thinspace s$. Elle est nulle dès que $t \ge 1$, vaut $1 - t$ en dessous, et majore l'erreur de classification (1 si $t \le 0$, 0 sinon). Comme maximum de deux fonctions affines, elle est convexe ; $J$, somme de fonctions convexes, l'est aussi.
 
 ![La loss 0-1 (l'erreur), la hinge max(0, 1 − t) et la log-loss log₂(1 + e⁻ᵗ), en fonction de la marge t : la hinge et la log-loss majorent l'erreur, mais seule la hinge s'annule, dès t ≥ 1](figures/pertes_hinge.png)
+
+![Animation : les six exemples du §6 et un intrus de label −1 en (5 ; 2,5) ; pour C = 0,02, une bande large de 7,9 avec quatre points dedans et leurs ξᵢ en segments jaunes ; quand C grandit, la bande se resserre, les ξᵢ disparaissent, et pour C = 50 on retrouve la marge dure, de largeur 1,57, appuyée sur (6, 1), (7, 3) et l'intrus](figures/marge_souple_C.gif)
+
+🧭 **Image mentale.** C est le **prix d'un empiètement** : chaque point dans la bande, ou du mauvais côté, coûte C fois sa profondeur ξᵢ. Un C petit achète une bande large qui ignore les cas douteux (plus de biais, moins de variance) ; un C grand refuse tout empiètement, et la bande se contorsionne pour un seul intrus. La marge dure est la limite C → ∞.
 
 **Comparée à la log-loss** de M13a (ici en bits, pour passer par 1 en $t = 0$) : les deux sont convexes et majorent l'erreur ; la log-loss est dérivable partout et ne s'annule jamais, la hinge a un **coude** en $t = 1$ et vaut **exactement 0** au-delà. C'est ce zéro qui donnera des vecteurs de support peu nombreux (§8) (💼 M13b.E2).
 

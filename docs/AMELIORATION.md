@@ -75,15 +75,17 @@ C'est là que la fluidité compte le plus : le lecteur est le moins armé et les
 - **M10** : explorateur *séparabilité* (les nuages de la fiche, w et b, scores, enveloppes convexes, bandes de marge, la plus grande marge 1,3, point ajouté qui casse la séparabilité) ; GIF *enveloppe convexe* (la ficelle enroulée sommet après sommet).
 - **M11** : explorateur *bandits* (trois machines 0,6 · 0,5 · 0,35, barres de Hoeffding de niveau δ réglable, gloutonne / ε-gloutonne / UCB / uniforme, regret cumulé, derniers tirages) ; GIF *rayon de confiance* (Hoeffding contre Tchebychev sur 2 000 lancers, échelle log).
 
-### Tranche 5 · Partie III (M12a à M14)
+### Tranche 5 · Partie III (M12a à M14) — ✅ faite (session 80, suite)
 
-- **M12a** : fait en partie (matrice 2 × 2) ; GIF *changement de base* (le même vecteur, deux grilles) ; schéma d'idée *noyau, image, rang* en un dessin.
-- **M12b** : GIF *Gram-Schmidt* (les vecteurs redressés un à un) ; explorateur *projection sur un plan de ℝ³* (un point, son ombre, la distance).
-- **M12c** : fait (tour du cercle, puissance) ; GIF *formes quadratiques* (l'ellipse qui devient hyperbole quand une valeur propre change de signe).
-- **M12d** : fait (SVD, rang faible) ; explorateur *ACP sur un nuage 2D* (on tire le nuage, les axes principaux suivent, la variance expliquée se lit).
-- **M13a** : fait (softmax, entropie) ; explorateur *régression logistique en 1D* (la sigmoïde que l'on ajuste, la log-loss en aire) ; GIF *vraisemblance d'un échantillon gaussien* (la cloche que l'on déplace et dilate, la vraisemblance qui varie).
-- **M13b** : explorateur *Lagrange* (une fonction, une contrainte, les lignes de niveau tangentes) ; GIF *SVM à marge souple* (C qui varie).
-- **M14** : GIF *vote de classifieurs* (la queue de la binomiale quand le nombre de votants grandit).
+**Fait** : 6 animations (M12a le changement de base, la grille qui se déforme autour d'un vecteur immobile ; M12b Gram-Schmidt dans ℝ³ ; M12c une forme quadratique dont λ₂ passe de 1 à −4, ellipses, droites, hyperboles, cuvette, gouttière, selle ; M13a la vraisemblance gaussienne, la loi qui se règle sur cinq données clouées ; M13b la marge souple quand C varie ; M14 la queue binomiale qui recule exponentiellement), 4 explorateurs (projection sur un plan de ℝ³, ACP sur un nuage de ℝ³, régression logistique en 1D, Lagrange et KKT), encadrés 🎞️ dans M13b, M14 (nouveaux) et M12a, M12b, M12c, M12d, M13a (étendus), 🧭 dans les sept fiches. Reliquats : le schéma d'idée *noyau, image, rang* (M12a), le GIF *vote de classifieurs* (M14, écarté : frontières 14.5 et 14.13 de workbookIA ; remplacé par la queue binomiale du §1, le cadre « k parmi n » de la fiche), l'ACP sur un nuage **2D** (écartée : frontières 12.7 et 12.22 ; l'explorateur travaille en dimension 3, comme la fiche).
+
+- **M12a** : GIF *changement de base* (v = (0, 6) immobile, la grille canonique qui devient celle de (b₁, b₂), les coordonnées (2, 2), le chemin 2 b₁ + 2 b₂) ; reste le schéma d'idée *noyau, image, rang*.
+- **M12b** : GIF *Gram-Schmidt en 3D* (l'exemple du §3, caméra lente) ; explorateur *projection sur un plan de ℝ³* (le plan du §5, v à régler, p, la perpendiculaire, q₁ q₂ q₃, Pythagore dans le cadre).
+- **M12c** : fait (tour du cercle, puissance) ; GIF *formes quadratiques* (λ₂ de 1 à −4, lignes de niveau et surface côte à côte).
+- **M12d** : fait (SVD, rang faible) ; explorateur *ACP en 3D* (trois écarts-types et une orientation cachés, axes principaux retrouvés, plan (u₁, u₂), part gardée, erreur de reconstruction = λ₃, vue en coordonnées principales).
+- **M13a** : fait (softmax, entropie) ; explorateur *régression logistique en 1D* (sigmoïde à ajuster, log-loss en barres, minimum par Newton, descente pas à pas, logit en droite, données séparables) ; GIF *vraisemblance gaussienne* (μ puis σ, le point sur les lignes de niveau de ℓ).
+- **M13b** : explorateur *Lagrange* (x² + 3y² sous x + y = c, tangence, λ, égalité ou inégalité : actif / inactif) ; GIF *marge souple* (C de 0,02 à 50 sur les six exemples et un intrus, dual résolu par SLSQP).
+- **M14** : GIF *queue binomiale* (B(n ; 0,25), n de 5 à 200, la queue au-delà de 0,4 n contre Chernoff et Hoeffding en échelle log).
 
 ### Tranche 6 · Parties IV et V (M16 à M22)
 

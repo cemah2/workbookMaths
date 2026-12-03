@@ -37,7 +37,7 @@
 
 Parcours essentiel : tout sauf M12a.Q8, M12a.R3, M12a.8, M12a.13, M12a.15, M12a.17, M12a.18, M12a.19, M12a.21 à M12a.24, M12a.E1, M12a.E2, M12a.28, M12a.31 et M12a.33 à M12a.35. La justification de $\operatorname{rg}(\mathbf{A}) = \operatorname{rg}(\mathbf{A}^\top)$ et le rang d'un produit (§4), la démonstration du théorème du rang (§6) et le changement de base entre deux espaces différents (fin du §7) se lisent en survol.
 
-🎞️ **Voir et manipuler.** Un explorateur interactif : [`visuels/matrice_2x2.html`](../../visuels/matrice_2x2.html) (l'image du quadrillage, le rang (2, 1 ou 0 selon la matrice), le noyau d'une matrice singulière). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("matrice_2x2")`. Règle une matrice de déterminant nul et observe où va tout le plan : c'est l'image, et le noyau est la direction qui s'écrase.
+🎞️ **Voir et manipuler.** Le §3 a une animation, à revoir au §7 : le vecteur v = (0, 6) ne bouge pas pendant que la grille de la base canonique se déforme en celle de (b₁, b₂), et ses coordonnées passent de (0, 6) à (2, 2). Un explorateur interactif : [`visuels/matrice_2x2.html`](../../visuels/matrice_2x2.html) (l'image du quadrillage, le rang (2, 1 ou 0 selon la matrice), le noyau d'une matrice singulière). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("matrice_2x2")`. Règle une matrice de déterminant nul et observe où va tout le plan : c'est l'image, et le noyau est la direction qui s'écrase.
 
 ## Guide de lecture de MML
 
@@ -181,6 +181,10 @@ $$\mathbf{B}\mathbf{c} = \mathbf{v}, \qquad \text{c'est-à-dire} \qquad \mathbf{
 et $\mathbf{c} = \mathbf{B}^{-1}\mathbf{v}$ : $\mathbf{B}$ est carrée et inversible, puisque ses colonnes sont libres (M09a §8). Exemple : dans la base $\mathbf{b}_1 = (1, 2)$, $\mathbf{b}_2 = (-1, 1)$ du plan, $\mathbf{v} = (0, 6)$ vérifie $c_1 - c_2 = 0$ et $2c_1 + c_2 = 6$, d'où $c_1 = c_2 = 2$ : $\mathbf{v} = 2\mathbf{b}_1 + 2\mathbf{b}_2$. Le **même** point a pour coordonnées $(0, 6)$ dans la base canonique et $(2, 2)$ dans la base $(\mathbf{b}_1, \mathbf{b}_2)$.
 
 ![Les coordonnées de v = (0, 6) dans la base b₁ = (1, 2), b₂ = (−1, 1) : on avance de 2 fois b₁, puis de 2 fois b₂](figures/coordonnees.png)
+
+![Animation : le vecteur v = (0, 6) reste immobile pendant que le quadrillage de la base canonique se déforme peu à peu en celui de la base b₁ = (1, 2), b₂ = (−1, 1) ; les coordonnées lues passent de (0, 6) à (2, 2), puis le chemin « 2 fois b₁, puis 2 fois b₂ » est tracé jusqu'à v](figures/changement_base.gif)
+
+🧭 **Image mentale.** Une base est **un quadrillage posé sur le plan**, et les coordonnées sont l'adresse d'un point dans ce quadrillage. Changer de base, c'est changer de quadrillage sans toucher aux points : les adresses changent, les distances et les flèches, non. Toute l'algèbre linéaire distingue l'objet (le vecteur) de sa description (ses coordonnées), et la matrice de passage traduit une adresse dans l'autre.
 
 Si la base est celle d'un **sous-espace** $U$ de $\mathbb{R}^m$ ($\mathbf{B}$ de forme $(m, k)$ avec $k < m$), le système $\mathbf{B}\mathbf{c} = \mathbf{v}$ a plus d'équations que d'inconnues : il a une solution unique si $\mathbf{v} \in U$, aucune sinon. On le résout par Gauss sur $[\mathbf{B} \mid \mathbf{v}]$, ou par $\mathbf{B}^\top\mathbf{B}\thinspace\mathbf{c} = \mathbf{B}^\top\mathbf{v}$ (une matrice carrée $k \times k$, inversible car les colonnes de $\mathbf{B}$ sont libres, §6), en vérifiant ensuite que $\mathbf{B}\mathbf{c}$ redonne bien $\mathbf{v}$ : c'est ce que fait `coordinates`.
 

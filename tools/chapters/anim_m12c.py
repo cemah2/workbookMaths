@@ -11,6 +11,10 @@ Writes into chapitres/m12c_valeurs_propres/figures/:
   and A x = λ x.
 * ``puissance_iteree.gif`` : the power method on the same A from x₀ = (1, 0): the iterates x ← A x / ‖A x‖ swing
   towards the direction of the dominant eigenvector v₁ ∝ (2, 3).
+* ``formes_quadratiques_anim.gif`` : the quadratic form Q(x) = λ₁ (q₁ · x)² + λ₂ (q₂ · x)² with the eigenvectors of
+  the matrix S of §6 (q₁ ∝ (1, 3), q₂ ∝ (3, −1)), λ₁ = 11 fixed, while λ₂ glides from 1 to 0 and on to −4 : the level
+  lines are ellipses (definite positive), then parallel lines (semi-definite), then hyperbolas (indefinite) ; on the
+  right, the surface z = Q(x, y) goes from a bowl to a gutter to a saddle. §7 of the fiche.
 """
 
 from __future__ import annotations
@@ -104,10 +108,59 @@ def power() -> None:
     animate(OUT / "puissance_iteree.gif", (6.4, 6.0), draw, len(frames), duration_ms=800, hold_last_ms=2500)
 
 
+Q1 = np.array([1.0, 3.0]) / np.sqrt(10)
+Q2 = np.array([3.0, -1.0]) / np.sqrt(10)
+
+
+def formes() -> None:
+    lam2 = np.concatenate([np.linspace(1, 0, 14), np.linspace(0, -4, 14)[1:]])
+    n = len(lam2)
+    g = np.linspace(-1.6, 1.6, 161)
+    X, Y = np.meshgrid(g, g)
+    P1 = Q1[0] * X + Q1[1] * Y
+    P2 = Q2[0] * X + Q2[1] * Y
+    gs = np.linspace(-1.2, 1.2, 41)
+    Xs, Ys = np.meshgrid(gs, gs)
+    P1s = Q1[0] * Xs + Q1[1] * Ys
+    P2s = Q2[0] * Xs + Q2[1] * Ys
+
+    def draw(fig, k):
+        l2 = lam2[k]
+        Z = 11 * P1 ** 2 + l2 * P2 ** 2
+        ax = fig.add_subplot(1, 2, 1)
+        levels = [-6, -4, -2, -1, -0.5, 0.5, 1, 2, 4, 6, 9]
+        ax.contour(X, Y, Z, levels=[lv for lv in levels if lv > 0], colors=C[0], linewidths=1.1)
+        if l2 < -1e-9:
+            ax.contour(X, Y, Z, levels=[lv for lv in levels if lv < 0], colors=C[1], linewidths=1.1)
+            ax.contour(X, Y, Z, levels=[0], colors="black", linewidths=1.6, linestyles="--")
+        for q, col, name in ((Q1, C[0], "q₁ (λ₁ = 11)"), (Q2, C[1], f"q₂ (λ₂ = {fr(l2, 1)})")):
+            ax.annotate("", xy=q * 1.4, xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=col, lw=2.2))
+            ax.text(*(q * 1.4 + ((0.05, 0.05) if q is Q1 else (-0.55, -0.22))), name, color=col, fontsize=9.5)
+        ax.set(xlim=(-1.6, 1.6), ylim=(-1.6, 1.6), aspect="equal", xticks=[], yticks=[])
+        kind = ("Q définie positive : des ellipses" if l2 > 1e-9 else
+                "Q semi-définie positive : des droites parallèles" if abs(l2) <= 1e-9 else
+                "Q indéfinie : des hyperboles, Q = 0 en pointillés")
+        ax.set_title(kind, fontsize=9.5)
+
+        ax3 = fig.add_subplot(1, 2, 2, projection="3d")
+        Zs = 11 * P1s ** 2 + l2 * P2s ** 2
+        ax3.plot_surface(Xs, Ys, Zs, cmap="coolwarm", vmin=-6, vmax=12, alpha=0.9, rstride=2, cstride=2,
+                         linewidth=0, antialiased=False)
+        ax3.set(zlim=(-6, 14), xticks=[], yticks=[], zticks=[])
+        ax3.view_init(elev=24, azim=-50)
+        ax3.set_title("z = Q(x, y) : " + ("une cuvette" if l2 > 1e-9 else "une gouttière" if abs(l2) <= 1e-9 else "une selle"),
+                      fontsize=9.5)
+        fig.suptitle(f"Q(x) = 11 (q₁ · x)² + λ₂ (q₂ · x)², avec λ₂ = {fr(l2, 1)}", fontsize=11)
+
+    animate(OUT / "formes_quadratiques_anim.gif", (9.0, 4.4), draw, n, duration_ms=170, hold_last_ms=2200,
+            hold_first_ms=1200)
+
+
 def main() -> int:
     print("M12c animations →", OUT.relative_to(Path.cwd()) if OUT.is_relative_to(Path.cwd()) else OUT)
     tour()
     power()
+    formes()
     return 0
 
 

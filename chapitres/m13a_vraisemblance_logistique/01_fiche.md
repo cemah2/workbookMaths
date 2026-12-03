@@ -36,7 +36,7 @@
 
 Parcours essentiel : tout sauf Q7, Q8, M13a.4, M13a.9, M13a.12, M13a.16, M13a.17, M13a.19, M13a.20, M13a.E1, M13a.E2, M13a.27 et M13a.29 à M13a.31. Le §7 s'y lit sans exercice.
 
-🎞️ **Voir et manipuler.** Deux explorateurs interactifs : [`visuels/softmax.html`](../../visuels/softmax.html) et [`visuels/entropie.html`](../../visuels/entropie.html) (cinq scores, la température, l'invariance par translation, top-k et top-p; la log-loss vue comme une cross-entropy : p certaine, q qui se trompe). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("softmax")`, `wbm.visuel("entropie")`. Les deux listes « À observer » se font après le §4.
+🎞️ **Voir et manipuler.** Le §1 a une animation : une loi normale que l'on déplace puis que l'on resserre sur les cinq durées de trajet, la vraisemblance qui monte jusqu'à (31 ; 21,2). Trois explorateurs interactifs : [`visuels/logistique_1d.html`](../../visuels/logistique_1d.html) (une seule feature, w et b à régler, la frontière −b/w, le coût −ln P(yᵢ | xᵢ) de chaque point en barres, le minimum, et des données séparables : §2 à §4), [`visuels/softmax.html`](../../visuels/softmax.html) et [`visuels/entropie.html`](../../visuels/entropie.html) (cinq scores, la température, l'invariance par translation, top-k et top-p ; la log-loss vue comme une cross-entropy : p certaine, q qui se trompe). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("logistique_1d")`, `wbm.visuel("softmax")`, `wbm.visuel("entropie")`. Les trois listes « À observer » se font après le §4.
 
 ## Guide de lecture de MML
 
@@ -115,6 +115,10 @@ $$\boxed{\hat{\mu} = \frac{1}{n}\sum_i x_i, \qquad \hat{\sigma}^2 = \frac{1}{n}\
 Le maximum de vraisemblance divise par $n$, pas par $n - 1$ : il est **biaisé** ($\mathbb{E}[\hat{\sigma}^2] = \frac{n - 1}{n}\sigma^2$, M02c), et l'estimation sans biais, $\frac{106}{4} = 26{,}5$, n'est pas celle qui rend les données les plus probables : $\ell(31 ;\ 21{,}2) \approx -14{,}730$, contre $\ell(31 ;\ 26{,}5) \approx -14{,}788$.
 
 ![À gauche, la log-vraisemblance de Bernoulli pour 5 clics sur 8 et 50 sur 80, au même maximum p̂ = 0,625, plus étroite avec plus de données ; à droite, les lignes de niveau de la log-vraisemblance gaussienne des cinq durées, maximale en (31 ; 21,2), et l'estimation en n − 1](figures/vraisemblances.png)
+
+![Animation : les cinq durées 31, 24, 38, 29, 33 sur un axe, et une densité normale dont la moyenne glisse de 20 à 31, puis dont l'écart-type descend de 8 à 3 et remonte à 4,6 ; la densité en chaque donnée est une barre, ℓ est la somme des logarithmes des barres ; à droite, le point (μ, σ²) voyage sur les lignes de niveau de ℓ et s'arrête au maximum (31 ; 21,2), ℓ ≈ −14,73](figures/vraisemblance_gaussienne.gif)
+
+🧭 **Image mentale.** Le maximum de vraisemblance, c'est **régler la loi, les données étant clouées** : on déplace et on déforme la courbe jusqu'à ce que les points observés tombent là où elle est la plus haute. Trop étroite, elle en laisse dehors (barres minuscules) ; trop large, elle est basse partout. L'estimateur est le réglage qui rend le produit des hauteurs le plus grand.
 
 La figure de gauche montre une chose de plus : avec dix fois plus de données dans la même proportion, la log-vraisemblance est dix fois plus creuse autour de $\hat{p}$. Les données désignent le paramètre avec plus de netteté, et l'estimation varie moins d'un échantillon à l'autre (🔬 M13a.27).
 

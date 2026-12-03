@@ -69,6 +69,14 @@ CATALOGUE: dict[str, tuple[str, tuple[str, ...], str]] = {
                      "les deux nuages de la fiche, une droite w · x + b = 0 à tourner, les scores, les enveloppes, les bandes de marge"),
     "bandits": ("Bandits à trois bras : explorer ou exploiter", ("M11", "M02c", "M26"),
                 "trois machines aux probabilités cachées, barres de Hoeffding, gloutonne / ε-gloutonne / UCB, le regret"),
+    "projection_plan": ("Projeter un vecteur sur un plan de ℝ³", ("M12b", "M09b", "M12d"),
+                        "le plan de la fiche, un vecteur v à régler, son projeté, la perpendiculaire, la base q₁, q₂ ; scène à tourner"),
+    "acp_3d": ("L'ACP sur un nuage de ℝ³ : axes principaux, plan, variance expliquée", ("M12d", "M12c", "M12b"),
+               "un nuage dont on règle l'étalement et l'orientation, ses trois axes, le plan (u₁, u₂), la part gardée, λ₃ perdue"),
+    "logistique_1d": ("La régression logistique en une dimension : sigmoïde et log-loss", ("M13a", "M06", "M05b"),
+                      "w et b à régler, la frontière −b/w, le coût −ln P(yᵢ | xᵢ) de chaque point, le minimum, les données séparables"),
+    "lagrange": ("Lagrange : la ligne de niveau qui touche la contrainte", ("M13b", "M05b", "M12d"),
+                 "x² + 3y² sous x + y = c, un point qui glisse, ∇f et ∇g, la tangence, λ, et KKT en inégalité"),
 }
 
 
