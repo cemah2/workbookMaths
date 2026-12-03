@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fusionner des classements : par les notes, par Borda, par la somme des 1/(c + rang) — workbookMaths · MB4</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>Fusionner des classements : quatre juges, trois méthodes, un seul gagnant ?</h1>
+  <p class="lead">Quatre juges notent quatre photos. Additionner les notes écoute surtout le juge qui étale les siennes ; les méthodes par les rangs ne voient que l'ordre de chacun, et la somme des 1/(c + rang) règle, par un seul nombre c, ce que valent les premières places. Édite les notes et regarde le gagnant changer.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/mb4_rang_faible/01_fiche.md">MB4 §5 et §6</a> (fusionner des classements, mesurer un classement) · <a href="../chapitres/mb6_shapley_equite/01_fiche.md">MB6 §6</a> (la corrélation de rangs de Spearman) · <a href="../chapitres/m02c_echantillons_estimation/01_fiche.md">M02c §2</a> (standardiser pour comparer des échelles).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="560"></canvas></div>
+  <aside class="controls">
+    <p class="hint">Le concours de photographie de la fiche MB4 §5 : quatre juges notent quatre photos sur 20. Trois façons de fusionner : la somme des notes, les points de Borda (3 au premier, 0 au dernier), et la somme des 1/(c + rang). Édite les notes ; change c.</p>
+    <div id="sgrid" class="ctl"></div>
+    <div class="row"><button class="primary" id="fiche">les notes de la fiche</button><button id="resserre">le juge 3 resserre ses notes</button><button id="etale">le juge 1 étale les siennes</button></div>
+    <div class="ctl" style="margin-top:8px"><label>c dans 1/(c + rang) <output id="c-out">1</output></label><input type="range" id="cval" min="0" max="60" step="0.01" value="1"></div>
+    <div class="row"><button data-c="0">c = 0</button><button data-c="1">c = 1</button><button data-c="4.27">c ≈ 4,27</button><button data-c="20">c = 20</button><button data-c="60">c = 60</button></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Avec les notes de la fiche, la somme des notes fait gagner C ; les rangs (Borda) et la somme des 1/(c + rang) avec c grand font gagner B. Clique « le juge 3 resserre ses notes » : son avis ne change pas (même ordre), mais la somme des notes change de gagnant, A. La somme écoute surtout le juge qui étale le plus (MB4 §5).</li>
+    <li>Les méthodes par les rangs ne voient que l'ordre de chaque juge : resserrer ou étaler les notes d'un juge ne change rien chez elles. C'est leur force (une échelle par juge ne pèse pas plus qu'une autre) et leur perte (12 contre 13 compte autant que 6 contre 17).</li>
+    <li>c petit récompense les premières places : à c = 1, A, deux fois première, passe devant B, toujours deuxième. c grand lisse les rangs : à c = 20, l'ordre est celui de Borda, et B, régulière, l'emporte. Le basculement a lieu en c = (1 + √57)/2 ≈ 4,27 : vérifie en glissant le curseur autour de cette valeur.</li>
+    <li>À c = 0, le premier rang vaut 1, le deuxième 1/2, le troisième 1/3 : être premier une fois vaut autant que deuxième deux fois. La somme des 1/(c + rang) est une famille de compromis entre « quelques coups d'éclat » et « toujours bien placé », réglée par un seul nombre.</li>
+    <li>Pour c très grand (60), 1/(c + rang) ≈ 1/c − rang/c² : la somme classe par le nombre de listes où l'on figure, puis par la somme des rangs, c'est-à-dire par Borda. Avec des classements complets comme ici, c = 60 et Borda ne diffèrent que par des ex aequo.</li>
+    <li>Le même outil fusionne des recherches : une liste rangée par mots-clés et une autre par similarité n'ont pas d'échelle commune, mais elles ont des rangs. Fusionner par 1/(c + rang) évite d'avoir à comparer un score BM25 à un cosinus (workbookIA B4).</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=3)=>(Math.abs(v)<1e-9?0:v).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d});
+const PH=['A','B','C','D'], COLS=['#2a78d6','#eb6834','#1baf7a','#eda100'];
+const FICHE=[[15,14,12,9],[16,13,12,10],[8,12,17,6],[11,13,12,14]]; let S=FICHE.map(r=>r.slice());
+function ranks(row){ // rank from 1, ties share the average rank
+  return row.map(v=>{ const better=row.filter(w=>w>v).length, equal=row.filter(w=>w===v).length; return better+(equal+1)/2; }); }
+function fuse(){ const c=+$('cval').value; const R=S.map(ranks); const sum=PH.map((_,j)=>S.reduce((a,r)=>a+r[j],0)); const borda=PH.map((_,j)=>R.reduce((a,r)=>a+(4-r[j]),0)); const rrf=PH.map((_,j)=>R.reduce((a,r)=>a+1/(c+r[j]),0)); return {R,sum,borda,rrf}; }
+function order(scores){ return PH.map((p,j)=>[p,scores[j]]).sort((a,b)=>b[1]-a[1]); }
+function draw(){
+  const c=+$('cval').value; $('c-out').textContent=fr(c,2); const {R,sum,borda,rrf}=fuse();
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  // table of scores and ranks
+  ctx.fillStyle='#0b0b0b'; ctx.font='bold 13px system-ui'; ctx.fillText('les notes (et, en petit, le rang chez chaque juge)', 20, 24);
+  const L=20, T=40, CW=90, CH=36;
+  PH.forEach((p,j)=>{ ctx.fillStyle=COLS[j]; ctx.font='bold 13px system-ui'; ctx.textAlign='center'; ctx.fillText('photo '+p, L+100+j*CW+CW/2, T+14); }); ctx.textAlign='left';
+  S.forEach((row,i)=>{ ctx.fillStyle='#52514e'; ctx.font='12px system-ui'; ctx.fillText(`juge ${i+1}`, L, T+30+i*CH+16); row.forEach((v,j)=>{ const r=R[i][j]; ctx.fillStyle=r===1?'rgba(237,161,0,.25)':'#f3f2ef'; ctx.fillRect(L+100+j*CW+2,T+24+i*CH,CW-4,CH-4); ctx.fillStyle='#0b0b0b'; ctx.font='bold 14px system-ui'; ctx.textAlign='center'; ctx.fillText(fr(v,1), L+100+j*CW+CW/2-10, T+24+i*CH+22); ctx.fillStyle='#8a8884'; ctx.font='10px system-ui'; ctx.fillText(`r=${fr(r,1)}`, L+100+j*CW+CW/2+22, T+24+i*CH+22); ctx.textAlign='left'; }); });
+  ctx.fillStyle='#8a8884'; ctx.font='10px system-ui'; ctx.fillText('(fond jaune : première place chez ce juge)', L+100, T+24+4*CH+12);
+  // three fusions
+  const Y=T+24+4*CH+40; const methods=[['somme des notes',sum,'#52514e',1],['points de Borda (3, 2, 1, 0)',borda,'#52514e',1],[`Σ 1/(${fr(c,2)} + rang)`,rrf,'#4a3aa7',4]];
+  methods.forEach(([name,sc,col,dec],m)=>{ const x0=20+m*235; ctx.fillStyle='#0b0b0b'; ctx.font='bold 12px system-ui'; ctx.fillText(name, x0, Y); const ord=order(sc); const mx=Math.max(...sc)||1; ord.forEach(([p,v],k)=>{ const j=PH.indexOf(p); const y=Y+12+k*44; const w=170*v/mx; ctx.fillStyle=COLS[j]; ctx.fillRect(x0,y,w,30); ctx.fillStyle='#fff'; ctx.font='bold 13px system-ui'; ctx.fillText(p, x0+6, y+20); ctx.fillStyle='#0b0b0b'; ctx.font='11px system-ui'; ctx.fillText(fr(v,dec), x0+Math.max(w,24)+6, y+20); if(k>0 && Math.abs(v-ord[k-1][1])<1e-9){ ctx.fillStyle='#8a8884'; ctx.fillText('ex aequo', x0+100, y-3); } }); const winner=ord[0][0]; ctx.fillStyle=COLS[PH.indexOf(winner)]; ctx.font='12px system-ui'; ctx.fillText(`→ ${winner} gagne`, x0, Y+12+4*44+10); });
+  const o1=order(sum).map(x=>x[0]).join(''), o2=order(borda).map(x=>x[0]).join(''), o3=order(rrf).map(x=>x[0]).join('');
+  $('read').innerHTML=`classements des juges : ${R.map(r=>PH.map((p,j)=>[p,r[j]]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]).join('')).join(', ')}<br>somme des notes : <b>${o1}</b> · Borda : <b>${o2}</b> · 1/(c + rang) : <b>${o3}</b><br><span class="hint">A et B échangent leurs places en c = (1 + √57)/2 ≈ 4,27 avec les notes de la fiche</span>`;
+}
+function buildS(){ const g=$('sgrid'); let h='<label>les notes sur 20 (lignes : juges ; colonnes : photos A, B, C, D)</label><div style="display:grid;grid-template-columns:52px repeat(4,1fr);gap:4px;align-items:center"><span></span>'+PH.map(p=>`<span class="hint" style="text-align:center">${p}</span>`).join('');
+  S.forEach((r,i)=>{ h+=`<span class="hint">juge ${i+1}</span>`+r.map((v,j)=>`<input type="number" min="0" max="20" step="0.5" value="${v}" data-i="${i}" data-j="${j}" style="width:100%;padding:4px;border:1px solid #d8d6d1;border-radius:6px;font:inherit">`).join(''); });
+  g.innerHTML=h+'</div>'; g.querySelectorAll('input').forEach(inp=>inp.oninput=e=>{ S[+e.target.dataset.i][+e.target.dataset.j]=Math.max(0,Math.min(20,+e.target.value||0)); draw(); }); }
+$('fiche').onclick=()=>{ S=FICHE.map(r=>r.slice()); buildS(); draw(); };
+$('resserre').onclick=()=>{ S=FICHE.map(r=>r.slice()); S[2]=[11,12,13,10]; buildS(); draw(); };
+$('etale').onclick=()=>{ S=FICHE.map(r=>r.slice()); S[0]=[20,15,8,2]; buildS(); draw(); };
+document.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{ $('cval').value=b.dataset.c; draw(); });
+$('cval').oninput=draw;
+buildS(); draw();
+})();
+</script>
+</body>
+</html>

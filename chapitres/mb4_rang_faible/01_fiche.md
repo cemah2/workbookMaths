@@ -36,6 +36,8 @@ Le chapitre a deux moitiés. Les §1 et §2 (le rang d'une matrice) se lisent da
 
 Parcours essentiel : tout sauf MB4.6, MB4.E1 et MB4.9 à MB4.13 (les énoncés du §5 en font partie ; leur démonstration, ∂ MB4.6, non).
 
+🎞️ **Voir et manipuler.** Le GIF de M12d (une image reconstruite rang après rang) est l'animation de ce chapitre : reviens-y au §1 et au §2. Deux explorateurs interactifs : [`visuels/fusion_classements.html`](../../visuels/fusion_classements.html) et [`visuels/softmax.html`](../../visuels/softmax.html) (le concours de photographie du §5 : les notes des quatre juges éditables, la somme des notes, les points de Borda et la somme des 1/(c + rang) avec c en curseur, le gagnant qui change; la saturation d'un score par une fonction croissante bornée (§4), vue sur une softmax). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("fusion_classements")`, `wbm.visuel("softmax")`. La liste « À observer » de la fusion se fait après le §5.
+
 ## Guide de lecture de MML
 
 **MML §4.6** (*Matrix Approximation*), déjà lu en M12d : relis-le **après le §1** de cette fiche et **avant le §2**.
@@ -113,6 +115,8 @@ $$\mathbf{M} = \mathbf{c}_1\mathbf{f}_1^\top + \cdots + \mathbf{c}_r\mathbf{f}_r
 $r$ **produits extérieurs** (*outer products*), chacun de rang 1. Pour les alliages, $\mathbf{c}_1\mathbf{f}_1^\top$ est la part du laiton dans chaque alliage, $\mathbf{c}_2\mathbf{f} _2^\top$ celle du bronze (figure). Inversement, une somme de $r$ produits extérieurs est de rang au plus $r$ : c'est le rappel de M12a §4 ($\operatorname{rg}(\mathbf{A}\mathbf{B}) \le \min(\operatorname{rg}\mathbf{A}, \operatorname{rg}\mathbf{B})$, ∂ M12a.18), qu'on ne redémontre pas. La SVD compacte de M12d, $\sum _{i=1}^r s_i\mathbf{u}_i\mathbf{v}_i^\top$, est une autre factorisation de rang : $\mathbf{C} = \mathbf{U}_r\mathbf{S}_r$ et $\mathbf{F} = \mathbf{V}_r^\top$.
 
 ![En haut, C fois F (les recettes) donne le tableau des alliages ; en bas, le même tableau comme somme de la part du laiton et de celle du bronze, deux matrices de rang 1](figures/factorisation.png)
+
+🧭 **Image mentale.** Une matrice de rang r, c'est **r recettes et leurs doses** : chaque ligne du tableau est un mélange des mêmes r lignes de base (F), dans des proportions qui lui sont propres (C). Stocker C et F coûte r(m + n) nombres au lieu de mn ; et appliquer la matrice à un vecteur, c'est d'abord F x (r nombres), puis C fois ce petit vecteur : l'ordre des produits fait toute la différence de coût (§2).
 
 > **Théorème** (∂ MB4.5). Soit $\mathbf{M}$ une matrice $(m, n)$ de rang $r \ge 1$.
 > 1. **Existence** : $\mathbf{M}$ est le produit d'une matrice $(m, r)$ par une matrice $(r, n)$.
@@ -309,6 +313,8 @@ Un $c$ petit donne beaucoup au premier rang ; un $c$ grand rend les rangs presqu
 Les outils, que le ∂ MB4.6 met en œuvre : la comparaison de deux fractions pour le point 1 ; l'écriture $\frac{1}{c + j} = \frac1c\cdot\frac{1}{1 + j/c}$ et l'approximation $\frac{1}{1 + u} \approx 1 - u$ de M05a pour le point 2.
 
 ![À gauche, la place de chaque photo dans la fusion selon c : A première jusqu'à c ≈ 4,27, puis B, l'ordre de Borda. À droite, la région j < c + 2 où deux fois j-ième bat une fois premier](figures/fusion.png)
+
+🧭 **Image mentale.** Fusionner par les rangs, c'est **retirer à chaque juge son échelle** : il ne reste que l'ordre dans lequel il classe, et le juge qui étale ses notes ne pèse plus que les autres. Le nombre c règle le prix d'une première place : petit, il récompense les coups d'éclat ; grand, il récompense la régularité, et l'on retrouve Borda.
 
 **Deux systèmes, deux échelles.** Le même problème se pose quand deux systèmes classent les mêmes objets : l'un additionne les poids des indices du §3, l'autre classe les objets par **cosinus** décroissant entre deux vecteurs (rappel de M07 §4). Leurs scores n'ont aucune commune mesure : on fusionne leurs rangs.
 

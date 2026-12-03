@@ -99,6 +99,8 @@ CATALOGUE: dict[str, tuple[str, tuple[str, ...], str]] = {
                            "un curseur sur l'exposant, un sur la mantisse : notation scientifique, écriture décimale, préfixe, un objet par puissance de 10"),
     "bootstrap": ("Le bootstrap : rééchantillonner avec remise, sous les yeux", ("M02c", "M08", "M11"),
                   "vingt temps de réponse, des rééchantillons tirés un à un, la distribution bootstrap d'une statistique, l'erreur type, l'intervalle à 95 %"),
+    "fusion_classements": ("Fusionner des classements : par les notes, par Borda, par la somme des 1/(c + rang)", ("MB4", "MB6", "M02c"),
+                           "quatre juges et quatre photos, les notes éditables, trois fusions côte à côte, le curseur c et le basculement en 4,27"),
 }
 
 
