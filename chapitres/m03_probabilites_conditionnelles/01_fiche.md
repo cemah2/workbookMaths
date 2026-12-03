@@ -99,6 +99,8 @@ En divisant tout le tableau par 500, on obtient la **loi jointe** de $(X, Y)$ (M
 | **ordinateur** | 0,14 | 0,16 | 0,10 | **0,4** |
 | **loi de $Y$** | **0,5** | **0,34** | **0,16** | **1** |
 
+![Schéma d'idée : le même tableau de contingence lu trois fois ; à gauche, chaque case divisée par le total de 500, la loi jointe, dont les six nombres somment à 1 ; au milieu, chaque case divisée par le total de sa ligne, la loi de l'abonnement sachant l'appareil, chaque ligne sommant à 1 ; à droite, chaque case divisée par le total de sa colonne, la loi de l'appareil sachant l'abonnement, chaque colonne sommant à 1 ; la case (mobile, standard : 90 utilisateurs) vaut 0,18, 0,30 ou 0,53 selon la lecture](figures/schema_trois_lectures.svg)
+
 Ses cases sont positives ou nulles et ont une somme de 1. Chaque **marginale** est la somme des probabilités jointes de sa ligne ou de sa colonne : $P(X = \text{mobile}) = 0{,}36 + 0{,}18 + 0{,}06 = 0{,}6$. On dit qu'on **marginalise** : pour obtenir la loi de $X$, on « oublie » $Y$ en additionnant sur toutes ses valeurs,
 
 $$P(X = x) = \sum_y P(X = x, Y = y).$$

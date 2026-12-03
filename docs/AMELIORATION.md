@@ -113,7 +113,7 @@ C'est là que la fluidité compte le plus : le lecteur est le moins armé et les
 ### Transversal, à toute tranche
 
 - ✅ **Glossaire visuel** (`annexes/glossaire_visuel.md`, généré par `tools/visuels/glossaire.py`) : trente notions, chacune avec un timbre SVG muet (`annexes/glossaire/`), une phrase, la fiche et le visuel ; fraîcheur vérifiée par le test.
-- ✅ **La carte du chapitre** en tête de chaque fiche (générée) ; reste à dessiner, chapitre par chapitre, les schémas d'idée qui ne se déduisent pas du syllabus (« une matrice vue de quatre façons », le carré logique, jointe/marginale/conditionnelle).
+- ✅ **La carte du chapitre** en tête de chaque fiche (générée). ✅ **Les schémas d'idée** qui ne se déduisent pas du syllabus (`tools/visuels/schemas.py`, SVG déterministes dans `figures/schema_*.svg`) : le carré logique (R4 §2), un tableau lu trois fois (M03 §1), une matrice vue de quatre façons (M09a §1), noyau / image / rang (M12a §6), chacun sous une légende complète et, sauf M03 qui l'avait déjà, un 🧭.
 - **Les cartes de notions** suivent le syllabus : `python tools/visuels/cartes.py` après tout changement de prérequis.
 - **Format** : GIF sous 1,5 Mo, explorateurs sans dépendance, mêmes exemples que la fiche, légende complète, liste « À observer » : règles écrites dans `anim_kit.py`, `visuels/README.md` et vérifiées par `tests/infra/test_visuels.py`.
 

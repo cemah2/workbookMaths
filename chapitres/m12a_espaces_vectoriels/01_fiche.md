@@ -290,6 +290,10 @@ Pour une application linéaire $f : V \to W$ :
 - le **noyau** (*kernel*, *null space*) $\ker f = \lbrace\mathbf{x} \in V : f(\mathbf{x}) = \mathbf{0}\rbrace$ est un sous-espace de l'espace de **départ** $V$ (M12a.16) ;
 - l'**image** (*image*, *range*) $\operatorname{Im} f = \lbrace f(\mathbf{x}) : \mathbf{x} \in V\rbrace$ est un sous-espace de l'espace d'**arrivée** $W$.
 
+![Schéma d'idée : l'espace de départ V, de dimension n, partagé en deux boîtes, le noyau ker f (tout ce qui est envoyé sur 0, dimension n − r) et un supplémentaire (dimension r) ; l'espace d'arrivée W, de dimension m, avec l'image Im f = Vect(colonnes), de dimension r ; une flèche écrase le noyau sur 0, une autre envoie le supplémentaire bijectivement sur l'image : dim V = dim ker f + rang f](figures/schema_noyau_image_rang.svg)
+
+🧭 **Image mentale.** Le théorème du rang est **un partage de la dimension de départ** : ce que f perd (le noyau, écrasé sur 0) et ce qu'elle garde (l'image, de même dimension qu'un supplémentaire du noyau) font ensemble n. Une matrice m × n de rang r perd donc n − r dimensions, et n'en atteint que r sur les m possibles.
+
 Pour $f(\mathbf{x}) = \mathbf{A}\mathbf{x}$, avec $\mathbf{A}$ de forme $(m, n)$ : $\ker\mathbf{A} \subseteq \mathbb{R}^n$ est l'ensemble des solutions du système homogène $\mathbf{A}\mathbf{x} = \mathbf{0}$, et $\operatorname{Im}\mathbf{A} \subseteq \mathbb{R}^m$ est l'espace des colonnes, de dimension $\operatorname{rg}(\mathbf{A})$.
 
 ### Les calculer par le pivot de Gauss

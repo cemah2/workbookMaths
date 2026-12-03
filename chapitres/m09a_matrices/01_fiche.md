@@ -118,6 +118,10 @@ La matrice **nulle** $\mathbf{0}$ ; une matrice **diagonale** n'a de nombres non
 
 ⚠️ **Erreur classique.** Confondre `axis=0` et `axis=1` : `axis=0` parcourt les **lignes** et rend une valeur par **colonne** (les moyennes des features) ; `axis=1` rend une valeur par **ligne** (une par exemple). Écris la forme attendue du résultat avant de lancer le calcul.
 
+![Schéma d'idée : une même matrice 2 × 2, de lignes (2, 1) et (1, 3), vue de quatre façons ; un tableau de nombres repérés par ligne et colonne ; une transformation du plan, le carré unité envoyé sur le parallélogramme dont les côtés sont les colonnes A e₁ et A e₂ ; un système de deux équations à deux inconnues, A x = b, de solution (1, 3) ; un tableau de données, une ligne par exemple et une colonne par feature](figures/schema_quatre_facons.svg)
+
+🧭 **Image mentale.** Une matrice est **un seul objet et quatre lunettes** : tableau de nombres, transformation (ses colonnes sont les images des vecteurs de base), système d'équations, tableau de données. Le reste du parcours passe sans cesse d'une lunette à l'autre : quand une formule paraît opaque, demande-toi avec laquelle elle a été écrite, et change de lunette.
+
 ## §2 · Le produit matrice-vecteur : deux lectures
 
 ### Par les lignes : des produits scalaires

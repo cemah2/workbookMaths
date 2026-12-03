@@ -149,6 +149,10 @@ Une implication porte presque toujours sur une variable, et sous-entend « pour 
 | **contraposée** | $\text{non } Q \Rightarrow \text{non } P$ | si $n$ n'est pas divisible par 5, alors $n$ ne se termine pas par 0 | oui |
 | négation | $P \text{ et non } Q$ | il existe un entier qui se termine par 0 et n'est pas divisible par 5 | non |
 
+![Schéma d'idée, le carré logique : en haut à gauche P ⇒ Q, en bas à gauche sa contraposée non Q ⇒ non P, reliées par une double flèche « équivalentes » ; à droite, la réciproque Q ⇒ P et le contraire non P ⇒ non Q, équivalentes entre elles ; entre les deux colonnes, un signe ≠ : vraie à gauche, fausse à droite sur l'exemple des multiples de 5 ; au centre, P ⇔ Q, les deux colonnes vraies à la fois](figures/schema_carre_logique.svg)
+
+🧭 **Image mentale.** Le carré logique a **deux colonnes jumelles et un fossé entre elles** : une implication et sa contraposée disent exactement la même chose (changer de colonne, c'est changer d'énoncé). Quand tu hésites, place l'énoncé dans le carré : s'il est dans la colonne de droite, tu n'as rien prouvé.
+
 Deux faits à retenir :
 - **une implication et sa contraposée ont toujours la même valeur de vérité** : elles sont équivalentes (leurs tables sont égales, c'est R4.1). Démontrer la contraposée, c'est donc démontrer l'implication (§6) ;
 - **la réciproque est une autre phrase** : elle peut être vraie ou fausse, quelle que soit la valeur de l'implication.

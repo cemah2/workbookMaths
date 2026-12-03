@@ -139,3 +139,16 @@ def test_visual_glossary_is_fresh_and_complete():
     stamps = glossaire.all_stamps()
     for slug, text in stamps.items():
         assert (glossaire.OUT_DIR / f"{slug}.svg").read_text(encoding="utf-8") == text, f"{slug}: timbre périmé : python tools/visuels/glossaire.py"
+
+
+def test_idea_diagrams_are_fresh_and_embedded():
+    import schemas
+
+    diagrams = schemas.all_schemas()
+    assert len(diagrams) == 4, len(diagrams)
+    for name, (path, text) in diagrams.items():
+        assert path.exists(), f"{name}: schéma absent ({path.relative_to(ROOT)})"
+        assert path.read_text(encoding="utf-8") == text, f"{name}: schéma périmé : python tools/visuels/schemas.py"
+        fiche = (path.parents[1] / "01_fiche.md").read_text(encoding="utf-8")
+        assert f"](figures/{name}.svg)" in fiche, f"{name}: la fiche n'affiche pas le schéma"
+        assert "<dc:date>" not in text, f"{name}: un SVG daté n'est pas reproductible"
