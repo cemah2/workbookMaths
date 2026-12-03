@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séparabilité linéaire et marge — workbookMaths · M10</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>Séparer deux nuages par une droite : score, côté, marge</h1>
+  <p class="lead">Les deux nuages de la fiche, A (ronds, label +1) et B (carrés, label −1), et une droite w · x + b = 0 que tu règles. Un point est bien classé quand yᵢ (w · xᵢ + b) &gt; 0 ; le plus petit de ces produits est la marge m, et m / ‖w‖ la marge géométrique. Les enveloppes convexes disent si une séparation est possible.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/m10_separabilite_convexite/01_fiche.md">M10 §2 et §3</a> (enveloppe convexe, séparabilité, astuce du biais, marge) · <a href="../chapitres/m07_vecteurs_rn/01_fiche.md">M07 §5</a> (hyperplans et demi-espaces) · <a href="../chapitres/m13b_lagrange_svm/01_fiche.md">M13b</a> (le SVM maximise cette marge).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="560"></canvas></div>
+  <aside class="controls">
+    <p class="hint">La droite w · x + b = 0 : fais glisser la poignée ronde (elle déplace la droite) ou la flèche w (elle la fait tourner et change la norme de w). Les points sont déplaçables aussi.</p>
+    <div class="ctl"><label>w₁ <output id="w1-out"></output></label><input type="range" id="w1" min="-6" max="6" step="0.05" value="1"></div>
+    <div class="ctl"><label>w₂ <output id="w2-out"></output></label><input type="range" id="w2" min="-6" max="6" step="0.05" value="1"></div>
+    <div class="ctl"><label>b <output id="b-out"></output></label><input type="range" id="b" min="-30" max="10" step="0.1" value="-6"></div>
+    <div class="row"><button data-p="1,1,-6">x₁ + x₂ − 6 = 0 (la fiche)</button><button data-p="4,3,-18.5">la plus grande marge : 4x₁ + 3x₂ − 18,5</button><button id="addpt">ajouter (7, 5) à B</button><button id="reset">nuages de départ</button></div>
+    <div class="ctl" style="margin-top:8px"><label class="chk"><input type="checkbox" id="hulls" checked> enveloppes convexes</label></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="margin" checked> bandes de marge (les droites w · x + b = ±m)</label></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Avec x₁ + x₂ − 6 = 0 : tous les points de A ont un score positif, ceux de B un score négatif : yᵢ (w · xᵢ + b) &gt; 0 pour tous, la droite sépare (M10 §3). Le cadre donne le plus petit de ces produits : m, la marge fonctionnelle.</li>
+    <li>La marge géométrique vaut m / ‖w‖ : la distance de la droite au point le plus proche. Multiplie w et b par 2 (deux curseurs) : la droite ne bouge pas, m double, ‖w‖ double, la marge géométrique ne change pas. Seule la direction de w et le rapport b/‖w‖ comptent.</li>
+    <li>Clique « la plus grande marge » : 4x₁ + 3x₂ − 18,5 = 0 laisse une marge de 1,3 contre 0,71 : les points (4, 3), (3, 0) et (0, 4) touchent les bandes : c'est la droite que le SVM cherchera (M13b). Essaie de faire mieux à la main : impossible, c'est la moitié de la distance entre les deux enveloppes (M10 §3, le théorème). Les points qui touchent les bandes sont les vecteurs de support.</li>
+    <li>Ajoute (7, 5) à B : les enveloppes convexes se chevauchent, et aucune position de la droite ne met tous les points du bon côté : le cadre compte toujours au moins un point mal classé. Le théorème du §3 : séparable ⇔ enveloppes disjointes.</li>
+    <li>Tourne w de 180° (w₁ et w₂ opposés, b opposé) : la même droite, les côtés échangés : tout est mal classé. La droite ne suffit pas, il faut son orientation : c'est w qui dit où est le côté +.</li>
+    <li>Déplace un point de A à l'intérieur de l'enveloppe de B : un seul point suffit à casser la séparabilité. Le perceptron ne convergera jamais (workbookIA 10) ; la marge souple (M13b) acceptera de le payer.</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=3)=>(Math.abs(v)<1e-12?0:v).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d});
+const A0=[[4,3],[8,3],[8,7],[5,7],[6,3],[6,5]], B0=[[-1,0],[3,0],[0,4],[1,2],[1,0]];
+let A=A0.map(p=>p.slice()), B=B0.map(p=>p.slice()), drag=null;
+const xl=[-3,11], yl=[-2,9]; const X=x=>40+(x-xl[0])/(xl[1]-xl[0])*(W-60), Y=y=>H-40-(y-yl[0])/(yl[1]-yl[0])*(H-70); const iX=px=>xl[0]+(px-40)/(W-60)*(xl[1]-xl[0]), iY=py=>yl[0]+(H-40-py)/(H-70)*(yl[1]-yl[0]);
+function hull(P){ const pts=P.map(p=>p.slice()).sort((a,b)=>a[0]-b[0]||a[1]-b[1]); const cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]); const lo=[]; for(const p of pts){ while(lo.length>=2&&cross(lo[lo.length-2],lo[lo.length-1],p)<=0) lo.pop(); lo.push(p);} const up=[]; for(const p of pts.slice().reverse()){ while(up.length>=2&&cross(up[up.length-2],up[up.length-1],p)<=0) up.pop(); up.push(p);} return lo.slice(0,-1).concat(up.slice(0,-1)); }
+const sg=(v,first)=>{ const a=fr(Math.abs(v),2); return v<0?(first?'−'+a:' − '+a):(first?a:' + '+a); };
+const eq=(w,b)=>`${sg(w[0],true)} x₁${sg(w[1])} x₂${sg(b)} = 0`;
+function draw(){
+  const w=[+$('w1').value,+$('w2').value], b=+$('b').value; $('w1-out').textContent=fr(w[0],2); $('w2-out').textContent=fr(w[1],2); $('b-out').textContent=fr(b,2);
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  const nw=Math.hypot(...w)||1e-9;
+  // half planes
+  ctx.save(); ctx.beginPath(); ctx.rect(40,30,W-60,H-70); ctx.clip();
+  for(let px=40;px<W-20;px+=8) for(let py=30;py<H-40;py+=8){ const s=w[0]*iX(px)+w[1]*iY(py)+b; ctx.fillStyle=s>0?'rgba(42,120,214,.07)':'rgba(235,104,52,.07)'; ctx.fillRect(px,py,8,8); }
+  ctx.strokeStyle='#eeede9'; ctx.fillStyle='#8a8884'; ctx.font='11px system-ui'; for(let x=xl[0];x<=xl[1];x++){ ctx.beginPath(); ctx.moveTo(X(x),Y(yl[0])); ctx.lineTo(X(x),Y(yl[1])); ctx.stroke(); if(x%2===0) ctx.fillText(x, X(x)-3, Y(yl[0])+14); } for(let y=yl[0];y<=yl[1];y++){ ctx.beginPath(); ctx.moveTo(X(xl[0]),Y(y)); ctx.lineTo(X(xl[1]),Y(y)); ctx.stroke(); if(y%2===0) ctx.fillText(y, X(xl[0])-16, Y(y)+4); }
+  ctx.strokeStyle='#9a9893'; ctx.beginPath(); ctx.moveTo(X(xl[0]),Y(0)); ctx.lineTo(X(xl[1]),Y(0)); ctx.moveTo(X(0),Y(yl[0])); ctx.lineTo(X(0),Y(yl[1])); ctx.stroke();
+  if($('hulls').checked){ [[A,'#2a78d6'],[B,'#eb6834']].forEach(([P,c])=>{ if(P.length<3) return; const h=hull(P); ctx.fillStyle=c+'22'; ctx.strokeStyle=c; ctx.lineWidth=1.3; ctx.beginPath(); h.forEach((p,i)=>{ i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])); }); ctx.closePath(); ctx.fill(); ctx.stroke(); }); }
+  // scores
+  const sA=A.map(p=>w[0]*p[0]+w[1]*p[1]+b), sB=B.map(p=>-(w[0]*p[0]+w[1]*p[1]+b)); const all=sA.concat(sB); const m=Math.min(...all); const wrong=all.filter(s=>s<=0).length;
+  // the line and margin bands : w·x + b = c  → points
+  const lineAt=(c)=>{ const pts=[]; const edges=[[xl[0],yl[0],xl[1],yl[0]],[xl[1],yl[0],xl[1],yl[1]],[xl[1],yl[1],xl[0],yl[1]],[xl[0],yl[1],xl[0],yl[0]]]; edges.forEach(([x0,y0,x1,y1])=>{ const s0=w[0]*x0+w[1]*y0+b-c, s1=w[0]*x1+w[1]*y1+b-c; if((s0<0)!==(s1<0)){ const t=s0/(s0-s1); pts.push([x0+t*(x1-x0),y0+t*(y1-y0)]); } }); return pts; };
+  if($('margin').checked && m>0){ [m,-m].forEach(c=>{ const p=lineAt(c); if(p.length>=2){ ctx.strokeStyle='#52514e'; ctx.setLineDash([6,5]); ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(X(p[0][0]),Y(p[0][1])); ctx.lineTo(X(p[1][0]),Y(p[1][1])); ctx.stroke(); ctx.setLineDash([]); } }); }
+  const p0=lineAt(0); if(p0.length>=2){ ctx.strokeStyle='#0b0b0b'; ctx.lineWidth=2.4; ctx.beginPath(); ctx.moveTo(X(p0[0][0]),Y(p0[0][1])); ctx.lineTo(X(p0[1][0]),Y(p0[1][1])); ctx.stroke(); }
+  // handle : the foot of the normal from a reference point, and the w arrow from it
+  const foot=[-b*w[0]/(nw*nw), -b*w[1]/(nw*nw)]; const far=[foot[0]+w[0]/nw*1.25, foot[1]+w[1]/nw*1.25];
+  ctx.strokeStyle='#4a3aa7'; ctx.fillStyle='#4a3aa7'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(X(foot[0]),Y(foot[1])); ctx.lineTo(X(far[0]),Y(far[1])); ctx.stroke(); const a=Math.atan2(Y(far[1])-Y(foot[1]),X(far[0])-X(foot[0])); ctx.beginPath(); ctx.moveTo(X(far[0]),Y(far[1])); ctx.lineTo(X(far[0])-10*Math.cos(a-0.4),Y(far[1])-10*Math.sin(a-0.4)); ctx.lineTo(X(far[0])-10*Math.cos(a+0.4),Y(far[1])-10*Math.sin(a+0.4)); ctx.closePath(); ctx.fill(); ctx.font='bold 13px system-ui'; ctx.fillText('w', X(far[0])+6, Y(far[1])-6);
+  ctx.fillStyle='#fff'; ctx.strokeStyle='#4a3aa7'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(X(foot[0]),Y(foot[1]),7,0,7); ctx.fill(); ctx.stroke();
+  // points
+  A.forEach((p,i)=>{ ctx.fillStyle=sA[i]>0?'#2a78d6':'#e34948'; ctx.beginPath(); ctx.arc(X(p[0]),Y(p[1]),6,0,7); ctx.fill(); if(sA[i]<=0){ ctx.strokeStyle='#e34948'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(X(p[0]),Y(p[1]),10,0,7); ctx.stroke(); } });
+  B.forEach((p,i)=>{ ctx.fillStyle=sB[i]>0?'#eb6834':'#e34948'; ctx.fillRect(X(p[0])-6,Y(p[1])-6,12,12); if(sB[i]<=0){ ctx.strokeStyle='#e34948'; ctx.lineWidth=2; ctx.strokeRect(X(p[0])-10,Y(p[1])-10,20,20); } });
+  ctx.restore();
+  ctx.fillStyle='#0b0b0b'; ctx.font='bold 13px system-ui'; ctx.fillText(`${eq(w,b)}   ·   ${wrong?wrong+' point(s) mal classé(s)':'tous les points du bon côté'}`, 50, 20);
+  ctx.font='12px system-ui'; ctx.fillStyle='#2a78d6'; ctx.fillText('● A : label +1 (côté bleu : w · x + b > 0)', 50, H-8); ctx.fillStyle='#eb6834'; ctx.fillText('■ B : label −1 (côté orange)', 330, H-8);
+  $('read').innerHTML=`‖w‖ = <b>${fr(nw,3)}</b><br>plus petit yᵢ (w · xᵢ + b) = <b>${fr(m,3)}</b> ${m>0?'(> 0 : la droite sépare)':'(≤ 0 : elle ne sépare pas)'}<br>marge géométrique = m / ‖w‖ = <b>${m>0?fr(m/nw,3):'—'}</b><br>distance de l'origine à la droite : |b| / ‖w‖ = ${fr(Math.abs(b)/nw,3)}`;
+}
+['w1','w2','b'].forEach(id=>$(id).oninput=draw); ['hulls','margin'].forEach(id=>$(id).onchange=draw);
+document.querySelectorAll('button[data-p]').forEach(bt=>bt.onclick=()=>{ const [a,b2,c]=bt.dataset.p.split(',').map(Number); $('w1').value=a; $('w2').value=b2; $('b').value=c; draw(); });
+$('addpt').onclick=()=>{ if(!B.some(p=>p[0]===7&&p[1]===5)) B.push([7,5]); draw(); };
+$('reset').onclick=()=>{ A=A0.map(p=>p.slice()); B=B0.map(p=>p.slice()); draw(); };
+function pos(e){ const r=cv.getBoundingClientRect(); const s=e.touches?e.touches[0]:e; return [(s.clientX-r.left)*W/r.width,(s.clientY-r.top)*H/r.height]; }
+cv.addEventListener('mousedown',e=>{ const [px,py]=pos(e); const w=[+$('w1').value,+$('w2').value], b=+$('b').value, nw=Math.hypot(...w)||1e-9; const foot=[-b*w[0]/(nw*nw),-b*w[1]/(nw*nw)], far=[foot[0]+w[0]/nw*1.25, foot[1]+w[1]/nw*1.25]; if(Math.hypot(X(far[0])-px,Y(far[1])-py)<14){ drag={t:'w'}; return; } if(Math.hypot(X(foot[0])-px,Y(foot[1])-py)<12){ drag={t:'foot'}; return; } A.forEach((p,i)=>{ if(Math.hypot(X(p[0])-px,Y(p[1])-py)<10) drag={t:'A',i}; }); B.forEach((p,i)=>{ if(Math.hypot(X(p[0])-px,Y(p[1])-py)<10) drag={t:'B',i}; }); });
+window.addEventListener('mousemove',e=>{ if(!drag) return; const [px,py]=pos(e); const x=iX(px), y=iY(py); const w=[+$('w1').value,+$('w2').value], b=+$('b').value, nw=Math.hypot(...w)||1e-9;
+  if(drag.t==='foot'){ $('b').value=Math.max(-30,Math.min(10,-(w[0]*x+w[1]*y))); }
+  else if(drag.t==='w'){ const foot=[-b*w[0]/(nw*nw),-b*w[1]/(nw*nw)]; let d=[x-foot[0],y-foot[1]]; const nd=Math.hypot(...d)||1e-9; const scale=nw*nd/1.25; const nwv=[d[0]/nd*scale, d[1]/nd*scale]; $('w1').value=Math.max(-6,Math.min(6,nwv[0])); $('w2').value=Math.max(-6,Math.min(6,nwv[1])); const w2=[+$('w1').value,+$('w2').value]; $('b').value=Math.max(-30,Math.min(10,-(w2[0]*foot[0]+w2[1]*foot[1]))); }
+  else if(drag.t==='A'){ A[drag.i]=[x,y]; } else { B[drag.i]=[x,y]; }
+  draw(); });
+window.addEventListener('mouseup',()=>drag=null);
+draw();
+})();
+</script>
+</body>
+</html>

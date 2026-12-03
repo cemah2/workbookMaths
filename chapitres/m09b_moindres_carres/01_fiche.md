@@ -37,6 +37,8 @@
 
 Parcours essentiel : tout sauf M09b.Q6, M09b.2, M09b.6, M09b.9 à M09b.12, M09b.15, M09b.18, M09b.19, M09b.21 à M09b.24, M09b.E1, M09b.E2, M09b.28 et M09b.31 à M09b.36. Le §6 (lasso), le comptage général du §4 et la double descente (fin du §8) se lisent en survol.
 
+🎞️ **Voir et manipuler.** Le §3 a une animation : la projection de y sur le plan des colonnes de X, vue sous tous les angles, jusqu'à l'instant où le plan est vu par la tranche et où l'angle droit du résidu saute aux yeux. Deux explorateurs interactifs : [`visuels/moindres_carres.html`](../../visuels/moindres_carres.html) et [`visuels/matrice_2x2.html`](../../visuels/matrice_2x2.html) (une droite à régler sur un nuage, les carrés des résidus dessinés, Σ rᵢ = 0 et Σ rᵢ xᵢ = 0 à l'optimum, un point aberrant, la droite des valeurs absolues en face; ce que fait une matrice à un vecteur : utile pour lire XᵀX et la matrice chapeau). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("moindres_carres")`, `wbm.visuel("matrice_2x2")`. La liste « À observer » des moindres carrés se fait après le §3 ; son dernier point attend le §8.
+
 ## Guide de lecture de MML
 
 *Mathematics for Machine Learning* (MML) traite la régression dans trois chapitres, et ce chapitre-ci en lit des morceaux :
@@ -188,6 +190,10 @@ Les équations normales s'écrivent aussi $\mathbf{X}^\top\mathbf{r} = \mathbf{0
 Géométriquement, les prédictions possibles $\mathbf{X}\mathbf{w}$ forment un **sous-espace** de $\mathbb{R}^n$ (l'ensemble des combinaisons des colonnes ; un plan quand il y a deux colonnes). Le vecteur $\mathbf{y}$ n'y est pas ; les moindres carrés cherchent le point de ce plan le plus proche de $\mathbf{y}$, et le trouvent au pied de la perpendiculaire : $\hat{\mathbf{y}}$ est la **projection orthogonale** de $\mathbf{y}$ sur le plan, et $\mathbf{r}$ est perpendiculaire au plan.
 
 ![La projection de y sur le plan des colonnes de X](figures/projection.png)
+
+![Animation : le vecteur y, le plan engendré par les deux colonnes de X, la projection ŷ = Hy dans le plan et le résidu r = y − ŷ en pointillés ; la caméra tourne autour de la scène et, quand le plan est vu par la tranche, le résidu lui est visiblement perpendiculaire](figures/projection_3d.gif)
+
+🧭 **Image mentale.** Les moindres carrés, c'est **l'ombre portée** de y sur le plan des prédictions possibles, le soleil au zénith : ŷ est l'ombre, r la verticale qui relie y à son ombre. Les équations normales Xᵀr = 0 disent seulement que cette verticale est perpendiculaire à chaque colonne de X. Toute la régression linéaire tient dans ce dessin, quel que soit le nombre de colonnes.
 
 C'est la généralisation de la projection sur une droite de M07 : avec une seule colonne $\mathbf{v}$, $\hat{\mathbf{y}} = \frac{\mathbf{v}^\top\mathbf{y}}{\mathbf{v}^\top\mathbf{v}}\mathbf{v}$.
 

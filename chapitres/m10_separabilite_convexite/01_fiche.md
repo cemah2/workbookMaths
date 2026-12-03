@@ -34,6 +34,8 @@
 
 Parcours essentiel : tout sauf M10.Q4, M10.R3, M10.4, M10.5, M10.8, M10.10, M10.E1 et M10.15 à M10.18. L'astuce du biais et la plus grande marge (fin du §3), le §4 et le §5 se lisent en survol.
 
+🎞️ **Voir et manipuler.** Le §2 a une animation : l'enveloppe convexe du nuage A enroulée comme une ficelle, sommet après sommet, puis un point ajouté qui fait se chevaucher les deux enveloppes. Deux explorateurs interactifs : [`visuels/separabilite.html`](../../visuels/separabilite.html) et [`visuels/produit_scalaire.html`](../../visuels/produit_scalaire.html) (les deux nuages de la fiche, une droite w · x + b = 0 que l'on tourne et déplace, le score de chaque point, les enveloppes convexes, les bandes de marge et la plus grande marge 4x₁ + 3x₂ = 18,5; le demi-plan d'un classifieur linéaire et le signe de w · x). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("separabilite")`, `wbm.visuel("produit_scalaire")`. La liste « À observer » de la séparabilité se fait après le §3.
+
 ## Guide de lecture de MML
 
 *Mathematics for Machine Learning* (MML) consacre son dernier chapitre aux machines à vecteurs de support (*support vector machines*, SVM), des classifieurs qui cherchent l'hyperplan de plus grande marge. Ce chapitre-ci n'en lit que l'entrée :
@@ -127,6 +129,10 @@ Pour un nuage fini du plan, l'enveloppe convexe est un **polygone convexe** dont
 Sur l'exemple, $\operatorname{conv}(A)$ est le quadrilatère de sommets $(4, 3)$, $(8, 3)$, $(8, 7)$ et $(5, 7)$ : le point $(6, 3)$ est au milieu du côté qui va de $(4, 3)$ à $(8, 3)$, et $(6, 5)$ est à l'intérieur. $\operatorname{conv}(B)$ est le triangle de sommets $(-1, 0)$, $(3, 0)$ et $(0, 4)$, avec $(1, 0)$ sur un côté et $(1, 2)$ à l'intérieur.
 
 ![Les deux nuages de l'exemple et leurs enveloppes convexes : un quadrilatère et un triangle](figures/enveloppes.png)
+
+![Animation : la ficelle s'enroule autour du nuage A : partie du point le plus bas, elle tourne jusqu'à toucher le point suivant, (4, 3), (8, 3), (8, 7), (5, 7), sans jamais toucher (6, 3) ni (6, 5) ; puis l'enveloppe de B apparaît, et un point ajouté à B en (7, 5) fait se chevaucher les deux enveloppes : plus aucune droite ne les sépare](figures/enveloppe_convexe.gif)
+
+🧭 **Image mentale.** L'enveloppe convexe est **l'élastique** tendu autour du nuage : il ne touche que les points saillants, et tout point intérieur ne compte plus. Deux nuages sont séparables par une droite exactement quand leurs deux élastiques ne se touchent pas, et la meilleure droite passe à mi-chemin du plus court segment qui les relie (§3).
 
 ### Tourner à gauche : le produit vectoriel du plan
 

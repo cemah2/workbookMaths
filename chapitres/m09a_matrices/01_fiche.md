@@ -37,7 +37,7 @@
 
 Parcours essentiel : tout sauf M09a.Q4, M09a.R3, M09a.4, M09a.6, M09a.10, M09a.12, M09a.14, M09a.16, M09a.18, M09a.20 à M09a.23, M09a.E1, M09a.28 et M09a.31 à M09a.36. Le coût des parenthèses (fin du §3), l'inverse $3 \times 3$ par Gauss-Jordan (§7) et le lien entre rang et solutions (fin du §8) se lisent en survol.
 
-🎞️ **Voir et manipuler.** Un explorateur interactif : [`visuels/matrice_2x2.html`](../../visuels/matrice_2x2.html) (une matrice 2 × 2 comme transformation du plan : colonnes à faire glisser, quadrillage, carré unité et déterminant, matrices singulières). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("matrice_2x2")`. Sa liste « À observer » (points 1 et 2) se fait après le §6 ; les points sur les vecteurs propres attendent M12c.
+🎞️ **Voir et manipuler.** Le §6 a une animation : le pivot de Gauss sur le système de la fiche, une opération sur les lignes à la fois, jusqu'à la forme échelonnée réduite et la solution. Un explorateur interactif : [`visuels/matrice_2x2.html`](../../visuels/matrice_2x2.html) (une matrice 2 × 2 comme transformation du plan : colonnes à faire glisser, quadrillage, carré unité et déterminant, matrices singulières). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("matrice_2x2")`. Sa liste « À observer » (points 1 et 2) se fait après le §6 ; les points sur les vecteurs propres attendent M12c.
 
 ## Guide de lecture de MML
 
@@ -324,6 +324,10 @@ En continuant, on divise chaque ligne par son pivot (les pivots valent 1), puis 
 - sinon : une infinité de solutions, avec un paramètre par variable libre.
 
 ![La forme échelonnée réduite : des pivots égaux à 1, seuls dans leur colonne, en escalier](figures/echelonnee.png)
+
+![Animation : le pivot de Gauss sur le système x + 2y + z = 3, 2x − y + 3z = 14, 3x + y − z = 2, en neuf étapes : le pivot encadré, la ligne modifiée surlignée, l'opération écrite sous le tableau (L₂ ← L₂ − 2L₁, …), les zéros qui apparaissent sous puis au-dessus des pivots, et la solution (x, y, z) = (2, −1, 3) lue sur la dernière colonne](figures/pivot_gauss.gif)
+
+🧭 **Image mentale.** Le pivot de Gauss est un **escalier que l'on creuse** : on fixe une marche (le pivot), on vide tout ce qui est sous elle, on passe à la marche suivante. Chaque opération remplace le système par un autre qui a exactement les mêmes solutions : c'est la balance de R2 avec plusieurs équations à la fois. Arrivé en bas, on remonte, et la solution se lit sans calcul.
 
 ### Le pivot partiel
 

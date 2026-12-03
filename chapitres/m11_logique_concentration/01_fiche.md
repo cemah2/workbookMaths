@@ -36,6 +36,8 @@ Le chapitre a deux moitiés. Les §1 à §3 parlent de raisonnement : la logique
 
 Parcours essentiel : tout sauf M11.Q3, M11.Q7, M11.R3, M11.3, M11.8 à M11.10, M11.13, M11.15, M11.E1, M11.19, M11.20 et M11.22 à M11.27. Le §2 et le §7 se lisent en survol.
 
+🎞️ **Voir et manipuler.** Le §6 a une animation : une pièce de biais inconnu lancée 2 000 fois, la moyenne observée et la bande de Hoeffding à 95 % qui se resserre comme 1/√n, avec la bande de Tchebychev en face. Deux explorateurs interactifs : [`visuels/bandits.html`](../../visuels/bandits.html) et [`visuels/bayes_beta.html`](../../visuels/bayes_beta.html) (trois machines aux probabilités cachées, les barres de Hoeffding de chacune, une stratégie gloutonne, ε-gloutonne, UCB ou uniforme, et le regret qui s'accumule : le §7 joué à la main; l'a posteriori Beta d'une proportion : la version bayésienne du même intervalle, et l'ingrédient de l'échantillonnage de Thompson). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("bandits")`, `wbm.visuel("bayes_beta")`. La liste « À observer » des bandits se fait après le §7.
+
 ## Lecture conseillée (facultatif)
 
 MML ne traite ni la logique ni les inégalités de concentration : cette fiche est le cours. Trois lectures en anglais, pour aller plus loin (références et conditions d'accès dans `annexes/ressources.md`) :
@@ -293,6 +295,10 @@ Pour la proportion du §5 ($t = 0{,}04$, $\delta = 0{,}05$) : $n \ge \frac{\ln 4
 - la largeur $b - a$ compte au carré dans $n$.
 
 ![Le rayon à 95 % d'une moyenne de n variables dans [0, 1], en fonction de n : Tchebychev, Hoeffding et l'approximation normale, en échelles logarithmiques ; les trois décroissent comme 1/√n, Hoeffding est au-dessus du TCL mais bien sous Tchebychev](figures/rayons.png)
+
+![Animation : une pièce de probabilité 0,6 lancée jusqu'à 2 000 fois, en échelle logarithmique ; la moyenne observée oscille puis se calme ; la bande de Hoeffding à 95 %, de rayon √(ln 40 / 2n), se resserre autour d'elle, la bande de Tchebychev, plus large, aussi ; la vraie valeur 0,6 reste dans la bande](figures/rayon_confiance_anim.gif)
+
+🧭 **Image mentale.** Une moyenne de n tirages est une **mesure avec une barre d'erreur** : la barre rétrécit en 1/√n, jamais plus vite (quatre fois plus de données pour une barre deux fois plus courte). Hoeffding donne la barre sans rien savoir de la loi, en échange d'un peu de largeur ; le TCL la donne plus courte, en échange d'une approximation. L'une comme l'autre disent la même chose : pour diviser l'incertitude par 10, il faut 100 fois plus de données.
 
 ### Plusieurs quantités à la fois : la borne de l'union
 

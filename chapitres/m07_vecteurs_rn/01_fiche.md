@@ -36,7 +36,7 @@
 
 Parcours essentiel : tout sauf M07.Q6, M07.R3, M07.9 à M07.11, M07.13, M07.15, M07.18, M07.20 à M07.22, M07.E1, M07.28 et M07.30 à M07.35. La silhouette et k-means++ (fin du §6) se lisent en survol ; les démonstrations de l'inégalité triangulaire et de la baisse de l'inertie sont hors parcours.
 
-🎞️ **Voir et manipuler.** Un explorateur interactif : [`visuels/produit_scalaire.html`](../../visuels/produit_scalaire.html) (produit scalaire, angle, similarité cosinus, projection et demi-plan, en dimension 2 ; les formules du chapitre sont les mêmes en dimension n). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("produit_scalaire")`. Sa liste « À observer » se fait après le §5.
+🎞️ **Voir et manipuler.** Le §7 a une animation : 2 000 vecteurs gaussiens de ℝⁿ pendant que n grandit de 1 à 500, leurs normes qui se concentrent et leurs angles qui se serrent autour de 90°. Deux explorateurs interactifs : [`visuels/produit_scalaire.html`](../../visuels/produit_scalaire.html) (produit scalaire, angle, similarité cosinus, projection et demi-plan, en dimension 2 ; les formules du chapitre sont les mêmes en dimension n) et [`visuels/kmeans.html`](../../visuels/kmeans.html) (k-means pas à pas : affecter au centre le plus proche, déplacer au barycentre, l'inertie qui baisse, les régions de Voronoï, les minimums locaux : le §6 joué à la main). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("produit_scalaire")`, `wbm.visuel("kmeans")`. Les listes « À observer » se font après le §5 et après le §6.
 
 ## Guide de lecture de MML
 
@@ -394,6 +394,10 @@ Tirons deux vecteurs $\mathbf{X}$ et $\mathbf{Y}$ de $\mathbb{R}^n$ dont les coo
 M02c (§9) l'a déjà rencontrée. Pour $\mathbf{X}$ comme ci-dessus, $\mathbb{E}\big[\lVert \mathbf{X} \rVert^2\big] = \sum_i \mathbb{E}[X_i^2] = n$ : la norme est de l'ordre de $\sqrt{n}$. Mieux : $\lVert \mathbf{X} \rVert^2$ est une somme de $n$ termes indépendants, donc sa variance est proportionnelle à $n$ (M07.13 la calcule, et démontre la variance de $X_i^2$ que M02c admettait) : son écart-type n'est que de l'ordre de $\sqrt{n}$, très petit devant sa moyenne $n$ quand $n$ est grand. La norme se **concentre** : en dimension 1 000, elle a un écart-type d'environ 0,71, et 99 % des tirages ont une norme entre 29,8 et 33,5, autour de $\sqrt{1000} \approx 31{,}6$.
 
 ![À gauche, l'angle entre la diagonale du cube et un axe, selon la dimension ; à droite, la norme divisée par √n de vecteurs gaussiens, de plus en plus concentrée autour de 1](figures/grande_dimension.png)
+
+![Animation : 2 000 vecteurs gaussiens de ℝⁿ pour n = 1, 2, 3, 5, …, 500 ; à gauche, l'histogramme de ‖X‖ / √n, très étalé en petite dimension, resserré autour de 1 en grande dimension (à 8 % près pour n = 80, à 3 % près pour n = 500) ; à droite, l'histogramme de l'angle entre deux vecteurs tirés au hasard, de plus en plus concentré autour de 90°](figures/grande_dimension_anim.gif)
+
+🧭 **Image mentale.** En grande dimension, un vecteur au hasard est **une coquille, pas une boule** : presque toute la masse d'une gaussienne de ℝⁿ est près de la sphère de rayon √n, et deux directions tirées au hasard sont presque perpendiculaires. Les distances se ressemblent toutes, le « plus proche voisin » n'est guère plus proche que les autres : c'est la malédiction de la dimension, et la raison de réduire la dimension (M12d) avant de mesurer des distances.
 
 ### Les distances entre points tirés au hasard
 

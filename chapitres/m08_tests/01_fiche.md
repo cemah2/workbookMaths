@@ -36,6 +36,8 @@
 
 Parcours essentiel : tout sauf M08.Q2, M08.Q6, M08.R3, M08.4, M08.9, M08.10, M08.12 à M08.14, M08.E1, M08.19, M08.20 et M08.22 à M08.26. Le calcul de taille d'échantillon (fin du §4), la démonstration de l'intervalle de Wilson et le facteur de Bayes (§7) se lisent en survol.
 
+🎞️ **Voir et manipuler.** Deux animations : le test par permutation du §3 joué répartition après répartition, et le seuil d'un test qui glisse entre les deux cloches du §4 (α baisse, β monte). Deux explorateurs interactifs : [`visuels/tcl.html`](../../visuels/tcl.html) et [`visuels/contingence.html`](../../visuels/contingence.html) (l'histogramme des moyennes de n tirages : la loi d'une statistique de test sous H₀, celle que le §1 compare à la valeur observée; le tableau attendu sous indépendance, l'écart avec le tableau observé : le raisonnement du test du χ² en effectifs). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("tcl")`, `wbm.visuel("contingence")`. Reviens au TCL après le §5, quand l'intervalle d'une proportion s'appuie sur la cloche.
+
 ## Guide de lecture de MML
 
 *Mathematics for Machine Learning* (MML) ne traite pas les tests statistiques : les §1 à §6 de la fiche sont le cours, et la ressource libre de référence est *OpenIntro Statistics* (chapitres sur l'inférence, `annexes/ressources.md`). Le livre revient en revanche au **choix d'un modèle** à la fin de son chapitre 8, *When Models Meet Data* :
@@ -157,6 +159,10 @@ Il y a $\binom{9}{5} = 126$ façons de choisir les 5 plants « engrais » parmi 
 
 ![Les 126 écarts de moyennes obtenus en rebattant la répartition des valeurs entre les groupes : l'écart observé, 1,6 cm, est dans la queue de la loi nulle](figures/permutation.png)
 
+![Animation : les 9 hauteurs rebattues au hasard entre « engrais » et « témoin », une répartition après l'autre, l'écart des moyennes de chacune ajouté à un histogramme ; puis les 126 répartitions d'un coup, avec l'écart observé de 1,6 cm dans la queue et la p-valeur 2/126 ≈ 0,016](figures/permutation_anim.gif)
+
+🧭 **Image mentale.** Un test par permutation, c'est **rebattre les cartes** : si l'engrais ne fait rien, « engrais » et « témoin » ne sont que des labels collés au hasard sur les mêmes hauteurs. On les recolle de toutes les façons possibles et on regarde combien de fois le hasard seul fait aussi bien que ce qu'on a observé. La p-valeur n'est rien d'autre que cette proportion.
+
 Avec de petits groupes, la plus petite p-valeur possible est $\frac{1}{\binom{n}{n_1}}$ : avec 3 et 3 valeurs, $\binom{6}{3} = 20$ répartitions seulement, et aucun test bilatéral ne peut descendre sous $\frac{2}{20} = 0{,}1$. M08.2 le vérifie à la main.
 
 ### Le test par tirage au hasard
@@ -193,6 +199,10 @@ Le seuil $\alpha$ contrôle le risque de type I : c'est la probabilité de rejet
 **Exemple.** Reprenons les 15 testeurs, avec la règle « rejeter $H_0 : p = \frac{1}{2}$ si $K \ge 12$ ». Son risque de type I vaut $P(K \ge 12 \mid p = \frac{1}{2}) = \frac{9}{512} \approx 0{,}018$. Si en réalité 80 % des gens préfèrent la nouvelle version, la puissance vaut $P(K \ge 12 \mid p = 0{,}8) \approx 0{,}648$, et $\beta \approx 0{,}352$ : un tiers des fois, l'étude passerait à côté d'une préférence pourtant forte. Contre $p = 0{,}7$, la puissance tombe à 0,297.
 
 ![La puissance du test « K ≥ 12 sur 15 » selon la vraie probabilité p : 0,018 en p = 1/2, puis de plus en plus haute quand p s'en éloigne](figures/puissance.png)
+
+![Animation : deux cloches, la loi de la statistique sous H₀ (centrée en 0) et sous H₁ (décalée de 2,2) ; un seuil vertical glisse de 0,3 à 2,3 et revient ; l'aire sous H₀ à droite du seuil est α, l'erreur de type I, l'aire sous H₁ à gauche du seuil est β ; pendant que α descend de 38 % à 1 %, β monte de 3 % à 54 % ; l'image finale s'arrête au seuil classique 1,65 : α = 5 %, β = 29 %](figures/erreurs_types.gif)
+
+🧭 **Image mentale.** Le seuil est un **curseur entre deux risques** : le pousser à droite protège contre les fausses alertes (α) et laisse passer plus de vrais effets (β). On ne gagne sur les deux tableaux qu'en écartant les cloches, c'est-à-dire avec un effet plus grand ou avec plus de données (l'écart-type d'une moyenne décroît en 1/√n : les cloches se resserrent).
 
 ### Le compromis
 

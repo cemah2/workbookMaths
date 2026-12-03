@@ -64,14 +64,16 @@ C'est là que la fluidité compte le plus : le lecteur est le moins armé et les
 - **M05b** : fait (descente) ; GIF *plan tangent* (la surface et son plan qui se touchent, la caméra tourne) ; explorateur *dérivée directionnelle* (on tourne la direction, la pente se lit).
 - **M06** : fait (entropie) ; GIF *construction d'un code préfixe* (l'arbre qui se remplit, Kraft) ; explorateur *perplexité d'un modèle de langue jouet*.
 
-### Tranche 4 · Partie II (M07 à M11)
+### Tranche 4 · Partie II (M07 à M11) — ✅ faite (session 80, suite)
 
-- **M07** : GIF *la malédiction de la dimension* (le volume qui fuit dans les coins, la norme d'un vecteur gaussien qui se concentre) ; explorateur *k-means en deux dimensions* (les centres qui bougent, l'inertie qui baisse).
-- **M08** : explorateur *test de permutation* (on mélange les étiquettes, l'histogramme de la statistique se construit, la p-valeur se lit) ; GIF *erreurs de type I et II* (deux cloches et un seuil qui glisse).
-- **M09a** : fait (matrice 2 × 2) ; GIF *pivot de Gauss pas à pas* (les lignes qui s'annulent) ; schéma d'idée *une matrice vue de quatre façons* (tableau, transformation, système, données).
-- **M09b** : explorateur *moindres carrés* (des points, une droite que l'on tire, la somme des carrés en aires, puis le bouton « optimum ») ; GIF *features polynomiales et overfitting* (le degré qui monte).
-- **M10** : explorateur *séparabilité* (deux nuages, un hyperplan à faire tourner, la marge) ; GIF *enveloppe convexe*.
-- **M11** : explorateur *bandit* (ε-greedy, UCB, Thompson côte à côte, le regret cumulé) ; GIF *Tchebychev contre Hoeffding* (les bornes qui se resserrent avec n).
+**Fait** : 7 animations (M07 la grande dimension, normes et angles qui se concentrent ; M08 le test par permutation joué, et le seuil entre deux cloches ; M09a le pivot de Gauss pas à pas ; M09b la projection de y en 3D, caméra tournante ; M10 l'enveloppe convexe enroulée, puis deux enveloppes qui se chevauchent ; M11 la bande de Hoeffding qui se resserre), 4 explorateurs (k-means, moindres carrés à la main, séparabilité et marge, bandits à trois bras), encadrés 🎞️ dans M08, M09b, M10, M11 (nouveaux) et M07, M09a (étendus), 🧭 dans les six fiches. Reliquats : le schéma d'idée *une matrice vue de quatre façons* (M09a), le GIF *features polynomiales et overfitting* (M09b, écarté : la frontière ∂ du chapitre 9 de workbookIA), Thompson dans l'explorateur des bandits.
+
+- **M07** : GIF *la grande dimension* (2 000 vecteurs gaussiens, n de 1 à 500 : ‖X‖/√n se concentre autour de 1, l'angle entre deux vecteurs autour de 90°) ; explorateur *k-means* (quatre nuages dont un anneau et un nuage sans groupes, k, les deux demi-pas, l'inertie, Voronoï, centres à placer au clic).
+- **M08** : GIF *test par permutation* (les 9 hauteurs rebattues, l'histogramme des écarts, les 126 répartitions, la p-valeur) ; GIF *erreurs de type I et II* (deux cloches, un seuil qui glisse, α et β en aires) ; la fiche renvoie aux explorateurs *TCL* et *contingence*.
+- **M09a** : fait (matrice 2 × 2) ; GIF *pivot de Gauss pas à pas* (pivot encadré, ligne surlignée, opération écrite, solution lue) ; reste le schéma d'idée *une matrice vue de quatre façons*.
+- **M09b** : explorateur *moindres carrés* (droite à régler par curseurs ou poignées, carrés des résidus en aires, Σ rᵢ = 0 et Σ rᵢ xᵢ = 0 à l'optimum, R², point aberrant, droite des valeurs absolues) ; GIF *projection de y sur le plan des colonnes* (3D, caméra tournante, vue par la tranche).
+- **M10** : explorateur *séparabilité* (les nuages de la fiche, w et b, scores, enveloppes convexes, bandes de marge, la plus grande marge 1,3, point ajouté qui casse la séparabilité) ; GIF *enveloppe convexe* (la ficelle enroulée sommet après sommet).
+- **M11** : explorateur *bandits* (trois machines 0,6 · 0,5 · 0,35, barres de Hoeffding de niveau δ réglable, gloutonne / ε-gloutonne / UCB / uniforme, regret cumulé, derniers tirages) ; GIF *rayon de confiance* (Hoeffding contre Tchebychev sur 2 000 lancers, échelle log).
 
 ### Tranche 5 · Partie III (M12a à M14)
 

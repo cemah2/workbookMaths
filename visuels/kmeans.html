@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>k-means pas à pas : affecter, déplacer, recommencer — workbookMaths · M07</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>k-means : affecter au centre le plus proche, déplacer au barycentre, recommencer</h1>
+  <p class="lead">Des points du plan et k centres (les étoiles). Chaque pas a deux temps : affecter chaque point au centre le plus proche, puis déplacer chaque centre au barycentre de ses points. L'inertie, la somme des carrés des distances, baisse à chaque temps jusqu'à se figer.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/m07_vecteurs_rn/01_fiche.md">M07 §3 et §6</a> (distances, barycentre, inertie, principe de k-means, silhouette) · <a href="../chapitres/m12d_svd_acp/01_fiche.md">M12d</a> (réduire la dimension avant de grouper) · <a href="../chapitres/m25b_variables_latentes/01_fiche.md">M25b</a> (l'algorithme EM : un k-means « doux »).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="560"></canvas></div>
+  <aside class="controls">
+    <div class="ctl"><label>k, le nombre de centres <output id="k-out">3</output></label><input type="range" id="k" min="1" max="6" step="1" value="3"></div>
+    <div class="ctl"><label>Nuage <span></span></label><select id="data"><option value="3">trois paquets bien séparés</option><option value="2">deux paquets allongés</option><option value="ring">un anneau et son centre (k-means échoue)</option><option value="unif">des points uniformes (pas de groupes)</option></select></div>
+    <div class="row"><button class="primary" id="step">Un pas (affecter, puis déplacer)</button><button id="run">Jusqu'à convergence</button><button id="restart">Nouveaux centres au hasard</button></div>
+    <div class="ctl" style="margin-top:8px"><label class="chk"><input type="checkbox" id="lines" checked> relier chaque point à son centre</label></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="cells"> colorer les régions de chaque centre (Voronoï)</label></div>
+    <p class="hint">Clique sur la carte pour placer un centre à la main (il remplace le plus proche).</p>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Un pas = deux demi-pas : <b>affecter</b> chaque point au centre le plus proche (les couleurs changent), puis <b>déplacer</b> chaque centre au barycentre de ses points (les étoiles bougent). L'inertie (somme des carrés des distances) baisse à chacun des deux demi-pas : c'est le principe de k-means (M07 §6).</li>
+    <li>Pourquoi le barycentre ? Parce que la moyenne est le point qui minimise la somme des carrés des distances (M07 §6, la figure de l'inertie). Déplace un centre à la main, loin du barycentre : l'inertie remonte, et le pas suivant le ramène.</li>
+    <li>« Nouveaux centres au hasard » plusieurs fois sur les trois paquets : parfois l'algorithme coince deux centres dans le même paquet. k-means trouve un <b>minimum local</b> ; en pratique on le relance plusieurs fois et on garde la plus petite inertie.</li>
+    <li>Monte k jusqu'à 6 : l'inertie baisse toujours (plus de centres, des distances plus courtes), jusqu'à 0 quand k = n. Ce n'est donc pas l'inertie seule qui choisit k : c'est le coude de la courbe, ou la silhouette (M07 §6).</li>
+    <li>L'anneau : k-means coupe l'anneau en parts de gâteau au lieu de séparer l'anneau de son centre. Il ne voit que des distances à un point ; ses régions (Voronoï) sont des polygones convexes.</li>
+    <li>Points uniformes : k-means trouve toujours k groupes, même quand il n'y en a pas. Un algorithme donne une réponse ; il ne dit pas si la question avait un sens.</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=2)=>(Math.abs(v)<1e-12?0:v).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d});
+const COLS=['#2a78d6','#eb6834','#1baf7a','#eda100','#e87ba4','#4a3aa7'];
+let rs=2024; const rnd=()=>{ rs=(rs*1664525+1013904223)>>>0; return rs/4294967296; }; const gauss=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd());
+let pts=[], centers=[], assign=[], k=3, phase='assign', steps=0, timer=null;
+function makeData(kind){ rs=2024; pts=[]; if(kind==='3'){ [[2,2],[7,6],[3,7.5]].forEach(([cx,cy])=>{ for(let i=0;i<40;i++) pts.push([cx+0.8*gauss(),cy+0.8*gauss()]); }); }
+  else if(kind==='2'){ for(let i=0;i<60;i++){ const t=rnd()*6; pts.push([1+t+0.3*gauss(), 2+0.5*t+0.3*gauss()]); } for(let i=0;i<60;i++){ const t=rnd()*6; pts.push([2+t+0.3*gauss(), 5.5+0.5*t+0.3*gauss()]); } }
+  else if(kind==='ring'){ for(let i=0;i<80;i++){ const a=rnd()*2*Math.PI, r=3.2+0.25*gauss(); pts.push([5+r*Math.cos(a),5+r*Math.sin(a)]); } for(let i=0;i<30;i++) pts.push([5+0.5*gauss(),5+0.5*gauss()]); }
+  else { for(let i=0;i<120;i++) pts.push([0.5+9*rnd(),0.5+9*rnd()]); } }
+function initCenters(){ centers=[]; const used=new Set(); while(centers.length<k){ const i=Math.floor(rnd()*pts.length); if(!used.has(i)){ used.add(i); centers.push(pts[i].slice()); } } assign=pts.map(()=>-1); phase='assign'; steps=0; }
+function doAssign(){ assign=pts.map(p=>{ let b=0,bd=Infinity; centers.forEach((c,j)=>{ const d=(p[0]-c[0])**2+(p[1]-c[1])**2; if(d<bd){bd=d;b=j;} }); return b; }); }
+function doUpdate(){ centers=centers.map((c,j)=>{ const mine=pts.filter((_,i)=>assign[i]===j); if(!mine.length) return c; return [mine.reduce((a,p)=>a+p[0],0)/mine.length, mine.reduce((a,p)=>a+p[1],0)/mine.length]; }); }
+function inertia(){ if(assign[0]<0) return null; return pts.reduce((a,p,i)=>a+(p[0]-centers[assign[i]][0])**2+(p[1]-centers[assign[i]][1])**2,0); }
+function step(){ if(phase==='assign'){ doAssign(); phase='update'; } else { const before=JSON.stringify(centers); doUpdate(); phase='assign'; steps++; if(JSON.stringify(centers)===before){ clearInterval(timer); timer=null; converged=true; } } draw(); }
+let converged=false;
+const X=x=>30+x/10*(W-60), Y=y=>H-30-y/10*(H-60);
+function draw(){
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  if($('cells').checked && assign[0]>=0){ for(let px=0;px<W;px+=6) for(let py=0;py<H;py+=6){ const x=(px-30)/(W-60)*10, y=(H-30-py)/(H-60)*10; let b=0,bd=Infinity; centers.forEach((c,j)=>{ const d=(x-c[0])**2+(y-c[1])**2; if(d<bd){bd=d;b=j;} }); ctx.fillStyle=COLS[b]+'22'; ctx.fillRect(px,py,6,6); } }
+  if($('lines').checked && assign[0]>=0){ ctx.lineWidth=0.8; pts.forEach((p,i)=>{ ctx.strokeStyle=COLS[assign[i]]+'66'; ctx.beginPath(); ctx.moveTo(X(p[0]),Y(p[1])); ctx.lineTo(X(centers[assign[i]][0]),Y(centers[assign[i]][1])); ctx.stroke(); }); }
+  pts.forEach((p,i)=>{ ctx.fillStyle=assign[i]>=0?COLS[assign[i]]:'#9a9893'; ctx.beginPath(); ctx.arc(X(p[0]),Y(p[1]),4.5,0,7); ctx.fill(); });
+  centers.forEach((c,j)=>{ star(X(c[0]),Y(c[1]),COLS[j]); });
+  ctx.fillStyle='#0b0b0b'; ctx.font='13px system-ui'; const I=inertia();
+  ctx.fillText(`pas ${steps} · prochain demi-pas : ${phase==='assign'?'AFFECTER chaque point au centre le plus proche':'DÉPLACER chaque centre au barycentre de ses points'}`, 12, 20);
+  ctx.fillText(I===null?'inertie : (affecte d\'abord)':`inertie Σ ‖xᵢ − c(xᵢ)‖² = ${fr(I,2)}`+(converged?'  — convergé : plus rien ne bouge':''), 12, 40);
+  $('read').innerHTML=`k = <b>${k}</b>, n = ${pts.length} points<br>inertie : <b>${I===null?'—':fr(I,2)}</b><br>tailles des groupes : ${assign[0]>=0?centers.map((_,j)=>assign.filter(a=>a===j).length).join(' · '):'—'}<br><span class="hint">chaque demi-pas fait baisser l'inertie ; elle ne peut que se stabiliser</span>`;
+}
+function star(x,y,c){ ctx.fillStyle=c; ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.beginPath(); for(let i=0;i<10;i++){ const r=i%2?6:13, a=-Math.PI/2+i*Math.PI/5; ctx.lineTo(x+r*Math.cos(a),y+r*Math.sin(a)); } ctx.closePath(); ctx.fill(); ctx.stroke(); }
+$('k').oninput=e=>{ k=+e.target.value; $('k-out').textContent=k; converged=false; initCenters(); draw(); };
+$('data').onchange=e=>{ makeData(e.target.value); converged=false; initCenters(); draw(); };
+$('step').onclick=()=>{ if(timer){clearInterval(timer);timer=null;} converged=false; step(); };
+$('run').onclick=()=>{ if(timer) return; converged=false; timer=setInterval(()=>{ step(); if(converged||steps>50){ clearInterval(timer); timer=null; } }, 450); };
+$('restart').onclick=()=>{ converged=false; initCenters(); draw(); };
+$('lines').onchange=draw; $('cells').onchange=draw;
+cv.addEventListener('click',e=>{ const r=cv.getBoundingClientRect(); const x=((e.clientX-r.left)*W/r.width-30)/(W-60)*10, y=(H-30-(e.clientY-r.top)*H/r.height)/(H-60)*10; let b=0,bd=Infinity; centers.forEach((c,j)=>{ const d=(x-c[0])**2+(y-c[1])**2; if(d<bd){bd=d;b=j;} }); centers[b]=[x,y]; converged=false; if(assign[0]>=0) phase='assign'; draw(); });
+makeData('3'); initCenters(); draw();
+})();
+</script>
+</body>
+</html>

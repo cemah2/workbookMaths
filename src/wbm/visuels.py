@@ -61,6 +61,14 @@ CATALOGUE: dict[str, tuple[str, tuple[str, ...], str]] = {
                     "un signal à redessiner, des noyaux tout faits, la fenêtre qui glisse, « same » et retournement"),
     "softmax": ("Softmax et température", ("M13a", "M28", "MB3"),
                 "cinq scores, la température, l'invariance par translation, top-k et top-p"),
+    "kmeans": ("k-means pas à pas : affecter, déplacer, recommencer", ("M07", "M12d", "M25b"),
+               "des nuages au choix, k centres, les deux demi-pas, l'inertie qui baisse, les régions de Voronoï, les minimums locaux"),
+    "moindres_carres": ("Les moindres carrés à la main : des carrés que l'on rétrécit", ("M09b", "M12b", "M13a"),
+                        "une droite à régler, les carrés des résidus, Σ rᵢ = 0 à l'optimum, un point aberrant, la MAE en face"),
+    "separabilite": ("Séparabilité linéaire et marge", ("M10", "M07", "M13b"),
+                     "les deux nuages de la fiche, une droite w · x + b = 0 à tourner, les scores, les enveloppes, les bandes de marge"),
+    "bandits": ("Bandits à trois bras : explorer ou exploiter", ("M11", "M02c", "M26"),
+                "trois machines aux probabilités cachées, barres de Hoeffding, gloutonne / ε-gloutonne / UCB, le regret"),
 }
 
 

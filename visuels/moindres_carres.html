@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les moindres carrés à la main : des carrés que l'on rétrécit — workbookMaths · M09b</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>Les moindres carrés : la droite qui rend les carrés les plus petits possible</h1>
+  <p class="lead">Des points, une droite que tu règles (pente, ordonnée à l'origine, ou en tirant ses poignées). Chaque point a un résidu vertical ; le carré dessiné a ce résidu pour côté. La droite des moindres carrés est celle qui minimise la somme des aires.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/m09b_moindres_carres/01_fiche.md">M09b §1 et §3</a> (risque empirique, losses, équations normales, projection) · <a href="../chapitres/m12b_orthogonalite/01_fiche.md">M12b §6</a> (les moindres carrés comme une projection) · <a href="../chapitres/m13a_vraisemblance_logistique/01_fiche.md">M13a</a> (la MSE comme vraisemblance gaussienne).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="560"></canvas></div>
+  <aside class="controls">
+    <p class="hint">Fais glisser les deux poignées de la droite (ou les points ; clic droit sur un point : il disparaît). Les carrés dessinés ont pour côté le résidu yᵢ − ŷᵢ : la somme de leurs aires est ce que les moindres carrés minimisent.</p>
+    <div class="ctl"><label>pente w <output id="w-out"></output></label><input type="range" id="w" min="-2" max="3" step="0.01" value="0.5"></div>
+    <div class="ctl"><label>ordonnée à l'origine b <output id="b-out"></output></label><input type="range" id="b" min="-4" max="8" step="0.05" value="2"></div>
+    <div class="row"><button class="primary" id="opt">la droite des moindres carrés</button><button id="rnd">autres points</button><button id="out">ajouter un point aberrant</button></div>
+    <div class="ctl" style="margin-top:8px"><label class="chk"><input type="checkbox" id="squares" checked> dessiner les carrés des résidus</label></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="abs"> comparer avec la somme des valeurs absolues (MAE)</label></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Bouge la pente et l'ordonnée à l'origine et regarde la somme des aires des carrés : elle a un seul creux, et le bouton l'y amène. La fonction (w, b) ↦ Σ (yᵢ − w xᵢ − b)² est une cuvette (convexe) : c'est pourquoi les équations normales suffisent (M09b §3).</li>
+    <li>À l'optimum, les résidus ont une somme nulle, et ils sont orthogonaux aux x (Σ rᵢ xᵢ = 0) : c'est l'orthogonalité de la projection, lue dans les nombres du cadre. La droite passe par le point moyen (x̄, ȳ).</li>
+    <li>Ajoute un point aberrant : la droite des moindres carrés court après lui (un carré grand coûte très cher). Coche la MAE : la droite qui minimise les valeurs absolues bouge beaucoup moins. C'est tout l'intérêt de Huber (M09b §1).</li>
+    <li>Le résidu n'est pas la distance du point à la droite : il est mesuré <b>verticalement</b> (l'erreur sur y, pas la distance géométrique). L'ACP (M12d) minimisera, elle, les distances perpendiculaires.</li>
+    <li>Le R² du cadre compare la somme des carrés à celle de la droite horizontale ȳ : 1 si les carrés disparaissent, 0 si la droite ne fait pas mieux que la moyenne.</li>
+    <li>Supprime des points (clic droit) jusqu'à n'en garder que deux : la droite des moindres carrés passe exactement par eux : autant de paramètres que de points, zéro résidu, et aucune information sur le bruit. Le début de l'overfitting (M09b §8).</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=3)=>(Math.abs(v)<1e-12?0:v).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d});
+let rs=31; const rnd=()=>{ rs=(rs*1664525+1013904223)>>>0; return rs/4294967296; }; const gauss=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd());
+let pts=[], drag=null;
+function newPts(){ pts=[]; const n=6+Math.floor(rnd()*5), w0=0.4+rnd()*1.2, b0=1+rnd()*3; for(let i=0;i<n;i++){ const x=1+rnd()*8; pts.push([x, b0+w0*x+gauss()*0.9]); } }
+const X=x=>50+x/10*(W-70), Y=y=>H-40-y/12*(H-70); const iX=px=>(px-50)/(W-70)*10, iY=py=>(H-40-py)/(H-70)*12;
+function ls(){ const n=pts.length, mx=pts.reduce((a,p)=>a+p[0],0)/n, my=pts.reduce((a,p)=>a+p[1],0)/n; let sxy=0,sxx=0; pts.forEach(([x,y])=>{ sxy+=(x-mx)*(y-my); sxx+=(x-mx)**2; }); const w=sxx?sxy/sxx:0; return [w, my-w*mx, mx, my]; }
+function lad(){ // least absolute deviations by a coarse-to-fine search (for the comparison only)
+  let best=[0,0,Infinity]; for(let pass=0;pass<3;pass++){ const [w0,b0,_]=best[2]===Infinity?[0.5,2,0]:best; const span=pass===0?3:(pass===1?0.4:0.05); for(let i=-20;i<=20;i++) for(let j=-20;j<=20;j++){ const w=(best[2]===Infinity?0.5:w0)+i/20*span, b=(best[2]===Infinity?2:b0)+j/20*span*3; const s=pts.reduce((a,[x,y])=>a+Math.abs(y-w*x-b),0); if(s<best[2]) best=[w,b,s]; } } return best; }
+function draw(){
+  const w=+$('w').value, b=+$('b').value; $('w-out').textContent=fr(w,2); $('b-out').textContent=fr(b,2);
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#eeede9'; ctx.fillStyle='#8a8884'; ctx.font='11px system-ui';
+  for(let x=0;x<=10;x++){ ctx.beginPath(); ctx.moveTo(X(x),Y(0)); ctx.lineTo(X(x),Y(12)); ctx.stroke(); ctx.fillText(x, X(x)-3, Y(0)+14); }
+  for(let y=0;y<=12;y+=2){ ctx.beginPath(); ctx.moveTo(X(0),Y(y)); ctx.lineTo(X(10),Y(y)); ctx.stroke(); ctx.fillText(y, X(0)-18, Y(y)+4); }
+  ctx.strokeStyle='#9a9893'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(X(0),Y(0)); ctx.lineTo(X(10),Y(0)); ctx.moveTo(X(0),Y(0)); ctx.lineTo(X(0),Y(12)); ctx.stroke();
+  // squares
+  let sse=0, sae=0, sr=0, srx=0; const sq=$('squares').checked;
+  pts.forEach(([x,y])=>{ const yh=w*x+b, r=y-yh; sse+=r*r; sae+=Math.abs(r); sr+=r; srx+=r*x; if(sq){ const side=Math.abs(Y(y)-Y(yh)); const sx=X(x), sy=Math.min(Y(y),Y(yh)); ctx.fillStyle='rgba(235,104,52,.18)'; ctx.strokeStyle='rgba(235,104,52,.8)'; ctx.lineWidth=1; const dir = r>=0?-1:1; ctx.fillRect(sx, sy, side, side); ctx.strokeRect(sx, sy, side, side); } ctx.strokeStyle='#eb6834'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(X(x),Y(y)); ctx.lineTo(X(x),Y(yh)); ctx.stroke(); });
+  // the line
+  ctx.strokeStyle='#2a78d6'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(X(0),Y(b)); ctx.lineTo(X(10),Y(b+10*w)); ctx.stroke();
+  // handles at x=1 and x=9
+  [[1,b+w],[9,b+9*w]].forEach(([x,y])=>{ ctx.fillStyle='#fff'; ctx.strokeStyle='#2a78d6'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(X(x),Y(y),7,0,7); ctx.fill(); ctx.stroke(); });
+  if($('abs').checked){ const [wl,bl]=lad(); ctx.strokeStyle='#1baf7a'; ctx.setLineDash([6,4]); ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(X(0),Y(bl)); ctx.lineTo(X(10),Y(bl+10*wl)); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle='#1baf7a'; ctx.font='12px system-ui'; ctx.fillText(`- - droite qui minimise Σ |résidu| : y = ${fr(wl,2)} x + ${fr(bl,2)}`, 60, 40); }
+  pts.forEach(([x,y])=>{ ctx.fillStyle='#0b0b0b'; ctx.beginPath(); ctx.arc(X(x),Y(y),5,0,7); ctx.fill(); });
+  const [wo,bo,mx,my]=ls(); const sst=pts.reduce((a,[x,y])=>a+(y-my)**2,0); const sseOpt=pts.reduce((a,[x,y])=>a+(y-wo*x-bo)**2,0);
+  ctx.fillStyle='#2a78d6'; ctx.font='bold 13px system-ui'; ctx.fillText(`y = ${fr(w,2)} x + ${fr(b,2)} : somme des carrés = ${fr(sse,2)}`, 60, 22);
+  $('read').innerHTML=`Σ résidus² = <b>${fr(sse,3)}</b> (minimum possible ${fr(sseOpt,3)})<br>Σ |résidus| = ${fr(sae,3)}<br>Σ rᵢ = <b>${fr(sr,3)}</b>, Σ rᵢ xᵢ = <b>${fr(srx,3)}</b> <span class="hint">(0 et 0 à l'optimum)</span><br>R² = 1 − SSE/SST = <b>${fr(1-sse/sst,3)}</b><br>moindres carrés : w = ${fr(wo,3)}, b = ${fr(bo,3)}, par (x̄, ȳ) = (${fr(mx,2)} ; ${fr(my,2)})`;
+}
+$('w').oninput=draw; $('b').oninput=draw; $('squares').onchange=draw; $('abs').onchange=draw;
+$('opt').onclick=()=>{ const [w,b]=ls(); $('w').value=w; $('b').value=b; draw(); };
+$('rnd').onclick=()=>{ newPts(); draw(); };
+$('out').onclick=()=>{ pts.push([2+rnd()*2, 10+rnd()*1.5]); draw(); };
+function pos(e){ const r=cv.getBoundingClientRect(); const s=e.touches?e.touches[0]:e; return [(s.clientX-r.left)*W/r.width,(s.clientY-r.top)*H/r.height]; }
+cv.addEventListener('mousedown',e=>{ const [px,py]=pos(e); const w=+$('w').value,b=+$('b').value; const h=[[1,b+w,'h1'],[9,b+9*w,'h9']]; for(const [x,y,n] of h){ if(Math.hypot(X(x)-px,Y(y)-py)<12){ drag=n; return; } } pts.forEach((p,i)=>{ if(Math.hypot(X(p[0])-px,Y(p[1])-py)<10) drag=i; }); });
+window.addEventListener('mousemove',e=>{ if(drag===null) return; const [px,py]=pos(e); const x=iX(px), y=iY(py); const w=+$('w').value,b=+$('b').value; if(drag==='h1'){ const y9=b+9*w; const nw=(y9-y)/8, nb=y-nw; $('w').value=nw; $('b').value=nb; } else if(drag==='h9'){ const y1=b+w; const nw=(y-y1)/8, nb=y1-nw; $('w').value=nw; $('b').value=nb; } else { pts[drag]=[Math.max(0,Math.min(10,x)),Math.max(0,Math.min(12,y))]; } draw(); });
+window.addEventListener('mouseup',()=>drag=null);
+cv.addEventListener('contextmenu',e=>{ e.preventDefault(); if(pts.length<=2) return; const [px,py]=pos(e); let b=-1,bd=14; pts.forEach((p,i)=>{ const d=Math.hypot(X(p[0])-px,Y(p[1])-py); if(d<bd){bd=d;b=i;} }); if(b>=0){ pts.splice(b,1); draw(); } });
+newPts(); draw();
+})();
+</script>
+</body>
+</html>
