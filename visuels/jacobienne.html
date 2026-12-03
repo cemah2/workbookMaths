@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La jacobienne : un petit carré et son image — workbookMaths · M17</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>La jacobienne : ce que devient un petit carré</h1>
+  <p class="lead">Une application f de ℝ² dans ℝ², un point x et un petit carré autour de lui. L'image exacte du carré est une figure courbe ; la jacobienne la remplace par un parallélogramme, construit sur ses deux colonnes. Déplace x, change f, et compare.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/m17_jacobienne/01_fiche.md">M17 §1 et §3</a> (la jacobienne, l'approximation linéaire, le déterminant comme facteur d'aire, la règle de la chaîne) · <a href="../chapitres/m05b_gradient/01_fiche.md">M05b</a> (le gradient : une ligne de la jacobienne) · <a href="../chapitres/m12c_valeurs_propres/01_fiche.md">M12c §1</a> (le déterminant, un volume orienté).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="560"></canvas></div>
+  <aside class="controls">
+    <div class="ctl"><label>L'application f : ℝ² → ℝ² <span></span></label><select id="map">
+      <option value="polar">coordonnées polaires (r, θ) ↦ (r cos θ, r sin θ)</option>
+      <option value="rect">rectangle (L, ℓ) ↦ (aire Lℓ, périmètre 2L + 2ℓ)</option>
+      <option value="norm">normalisation x ↦ x / ‖x‖</option>
+      <option value="square">le carré complexe (x, y) ↦ (x² − y², 2xy)</option>
+      <option value="wave">(x, y) ↦ (x + 0,4 sin y, y + 0,4 sin x)</option>
+    </select></div>
+    <p class="hint">À gauche, le plan de départ et un petit carré de côté 2δ autour du point x (clique ou fais glisser pour le déplacer). À droite, l'image exacte du carré (courbe) et son image par l'approximation linéaire f(x) + J h (le parallélogramme des colonnes de J).</p>
+    <div class="ctl"><label>côté du carré : δ <output id="d-out"></output></label><input type="range" id="delta" min="0.02" max="0.8" step="0.01" value="0.35"></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="grid" checked> l'image de la grille entière</label></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="cols" checked> les colonnes de J (images de δ e₁ et δ e₂)</label></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>La jacobienne est la matrice de la meilleure approximation linéaire de f près de x (M17 §1) : rapetisse δ et regarde l'image courbe du carré se coller au parallélogramme. Pour le rectangle (aire, périmètre), la composante périmètre est affine, donc exacte ; l'aire Lℓ ne l'est pas, et l'écart entre la figure courbe et le parallélogramme est en δ² : il fond quatre fois plus vite que δ.</li>
+    <li>Les deux colonnes de J sont les images de δ e₁ et δ e₂ : la première dit comment f bouge quand on avance dans la première variable seule. En polaires, la colonne « r » pointe vers l'extérieur, la colonne « θ » tourne, et sa longueur vaut r δ : plus on est loin, plus un petit angle déplace.</li>
+    <li>Le déterminant de J est le facteur d'aire : lis-le dans le cadre, et compare l'aire du parallélogramme à celle du carré. En polaires, det J = r : c'est le « r dr dθ » des intégrales en coordonnées polaires.</li>
+    <li>Normalisation x ↦ x / ‖x‖ : toute l'image est sur le cercle unité, le parallélogramme est aplati en un segment, det J = 0. La jacobienne a un noyau : la direction de x lui-même, le long de laquelle f ne change pas. Déplace x le long de sa propre direction : l'image ne bouge pas.</li>
+    <li>Le carré complexe : le parallélogramme est toujours un carré (J est une similitude, det J = 4(x² + y²)), et il tourne deux fois plus vite que x. Près de l'origine, det J → 0 : le carré image s'écrase, f n'est pas inversible en 0.</li>
+    <li>Composer deux applications, c'est multiplier leurs jacobiennes (M17 §3) : la grille déformée d'une composée serait la grille de la première, déformée à son tour par la seconde ; chaque petit parallélogramme subit les deux transformations linéaires l'une après l'autre.</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=3)=>(Math.abs(v)<1e-9?0:v).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d});
+const MAPS={
+  polar:{ f:([r,t])=>[r*Math.cos(t),r*Math.sin(t)], J:([r,t])=>[[Math.cos(t),-r*Math.sin(t)],[Math.sin(t),r*Math.cos(t)]], x0:[2,Math.PI/4], left:[[0,3.4],1.6], right:[[-3.6,3.6],1.2], names:['r','θ'], grid:[[0.2,3.0,0.2],[0,3.14,0.2]] },
+  rect:{ f:([L,l])=>[L*l,2*L+2*l], J:([L,l])=>[[l,L],[2,2]], x0:[5,3], left:[[0,8],4], right:[[0,60],22], names:['L','ℓ'], grid:[[0.5,7.5,0.5],[0.5,7.5,0.5]] },
+  norm:{ f:([x,y])=>{ const n=Math.hypot(x,y)||1e-9; return [x/n,y/n]; }, J:([x,y])=>{ const n=Math.hypot(x,y)||1e-9; return [[y*y/(n**3),-x*y/(n**3)],[-x*y/(n**3),x*x/(n**3)]]; }, x0:[1.5,1], left:[[-3,3],0], right:[[-1.6,1.6],0], names:['x','y'], grid:[[-2.75,2.75,0.5],[-2.75,2.75,0.5]] },
+  square:{ f:([x,y])=>[x*x-y*y,2*x*y], J:([x,y])=>[[2*x,-2*y],[2*y,2*x]], x0:[1,0.6], left:[[-2,2],0], right:[[-4.5,4.5],0], names:['x','y'], grid:[[-1.75,1.75,0.25],[-1.75,1.75,0.25]] },
+  wave:{ f:([x,y])=>[x+0.4*Math.sin(y),y+0.4*Math.sin(x)], J:([x,y])=>[[1,0.4*Math.cos(y)],[0.4*Math.cos(x),1]], x0:[1,1.5], left:[[-3,3],0], right:[[-3.5,3.5],0], names:['x','y'], grid:[[-2.75,2.75,0.5],[-2.75,2.75,0.5]] },
+};
+let key='polar', x=MAPS.polar.x0.slice();
+const PW=340, PH=H-40, L1=20, L2=W-PW-20;
+function mk(box,left){ const [xr,yc]=box; const hh=(xr[1]-xr[0])*PH/PW/2; const yr=[yc-hh,yc+hh]; return { X:v=>left+(v-xr[0])/(xr[1]-xr[0])*PW, Y:v=>20+PH-(v-yr[0])/(yr[1]-yr[0])*PH, iX:px=>xr[0]+(px-left)/PW*(xr[1]-xr[0]), iY:py=>yr[0]+(20+PH-py)/PH*(yr[1]-yr[0]) }; }
+function draw(){
+  const M=MAPS[key], d=+$('delta').value; $('d-out').textContent=fr(d,2);
+  const A=mk(M.left,L1), B=mk(M.right,L2);
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  [[A,L1,'le plan de départ ('+M.names.join(', ')+')'],[B,L2,'le plan d\'arrivée f(x)']].forEach(([P,left,title])=>{ ctx.strokeStyle='#d8d6d1'; ctx.strokeRect(left,20,PW,PH); ctx.fillStyle='#52514e'; ctx.font='12px system-ui'; ctx.fillText(title,left+6,14); });
+  // grid
+  const [gx,gy]=M.grid; ctx.lineWidth=0.8;
+  for(let u=gx[0];u<=gx[1]+1e-9;u+=gx[2]){ ctx.strokeStyle='#eeede9'; ctx.beginPath(); ctx.moveTo(A.X(u),A.Y(gy[0])); ctx.lineTo(A.X(u),A.Y(gy[1])); ctx.stroke(); if($('grid').checked){ ctx.strokeStyle='rgba(42,120,214,.25)'; ctx.beginPath(); for(let v=gy[0],i=0;v<=gy[1]+1e-9;v+=gy[2]/8,i++){ const p=M.f([u,v]); i?ctx.lineTo(B.X(p[0]),B.Y(p[1])):ctx.moveTo(B.X(p[0]),B.Y(p[1])); } ctx.stroke(); } }
+  for(let v=gy[0];v<=gy[1]+1e-9;v+=gy[2]){ ctx.strokeStyle='#eeede9'; ctx.beginPath(); ctx.moveTo(A.X(gx[0]),A.Y(v)); ctx.lineTo(A.X(gx[1]),A.Y(v)); ctx.stroke(); if($('grid').checked){ ctx.strokeStyle='rgba(235,104,52,.25)'; ctx.beginPath(); for(let u=gx[0],i=0;u<=gx[1]+1e-9;u+=gx[2]/8,i++){ const p=M.f([u,v]); i?ctx.lineTo(B.X(p[0]),B.Y(p[1])):ctx.moveTo(B.X(p[0]),B.Y(p[1])); } ctx.stroke(); } }
+  // the square and its images
+  const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[x[0]+a*d,x[1]+b*d]);
+  ctx.fillStyle='rgba(27,175,122,.18)'; ctx.strokeStyle='#1baf7a'; ctx.lineWidth=2; ctx.beginPath(); corners.forEach((c,i)=>i?ctx.lineTo(A.X(c[0]),A.Y(c[1])):ctx.moveTo(A.X(c[0]),A.Y(c[1]))); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#0b0b0b'; ctx.beginPath(); ctx.arc(A.X(x[0]),A.Y(x[1]),5,0,7); ctx.fill(); ctx.font='bold 12px system-ui'; ctx.fillText('x',A.X(x[0])+8,A.Y(x[1])-6);
+  // exact image : sample the boundary
+  const fx=M.f(x), J=M.J(x);
+  ctx.strokeStyle='#1baf7a'; ctx.lineWidth=2.2; ctx.beginPath(); let first=true; for(let s=0;s<4;s++){ const c0=corners[s], c1=corners[(s+1)%4]; for(let i=0;i<=20;i++){ const t=i/20; const p=M.f([c0[0]+t*(c1[0]-c0[0]),c0[1]+t*(c1[1]-c0[1])]); first?ctx.moveTo(B.X(p[0]),B.Y(p[1])):ctx.lineTo(B.X(p[0]),B.Y(p[1])); first=false; } } ctx.closePath(); ctx.stroke();
+  // linear image : parallelogram
+  const lin=corners.map(c=>{ const h=[c[0]-x[0],c[1]-x[1]]; return [fx[0]+J[0][0]*h[0]+J[0][1]*h[1], fx[1]+J[1][0]*h[0]+J[1][1]*h[1]]; });
+  ctx.strokeStyle='#eb6834'; ctx.setLineDash([6,4]); ctx.lineWidth=2; ctx.beginPath(); lin.forEach((c,i)=>i?ctx.lineTo(B.X(c[0]),B.Y(c[1])):ctx.moveTo(B.X(c[0]),B.Y(c[1]))); ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='#0b0b0b'; ctx.beginPath(); ctx.arc(B.X(fx[0]),B.Y(fx[1]),5,0,7); ctx.fill(); ctx.font='bold 12px system-ui'; ctx.fillText('f(x)',B.X(fx[0])+8,B.Y(fx[1])-6);
+  if($('cols').checked){ const arrow=(P,x0,y0,x1,y1,col,label)=>{ ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=2.2; ctx.beginPath(); ctx.moveTo(P.X(x0),P.Y(y0)); ctx.lineTo(P.X(x1),P.Y(y1)); ctx.stroke(); const a=Math.atan2(P.Y(y1)-P.Y(y0),P.X(x1)-P.X(x0)); ctx.beginPath(); ctx.moveTo(P.X(x1),P.Y(y1)); ctx.lineTo(P.X(x1)-9*Math.cos(a-0.4),P.Y(y1)-9*Math.sin(a-0.4)); ctx.lineTo(P.X(x1)-9*Math.cos(a+0.4),P.Y(y1)-9*Math.sin(a+0.4)); ctx.closePath(); ctx.fill(); ctx.font='11px system-ui'; ctx.fillText(label,P.X(x1)+5,P.Y(y1)-3); };
+    arrow(A,x[0],x[1],x[0]+d,x[1],'#2a78d6','δ e₁'); arrow(A,x[0],x[1],x[0],x[1]+d,'#eb6834','δ e₂');
+    arrow(B,fx[0],fx[1],fx[0]+d*J[0][0],fx[1]+d*J[1][0],'#2a78d6','δ · colonne 1'); arrow(B,fx[0],fx[1],fx[0]+d*J[0][1],fx[1]+d*J[1][1],'#eb6834','δ · colonne 2'); }
+  ctx.fillStyle='#52514e'; ctx.font='11px system-ui'; ctx.fillText('trait plein : image exacte du carré · pointillés : f(x) + J h, le parallélogramme', L2+6, H-6);
+  const det=J[0][0]*J[1][1]-J[0][1]*J[1][0];
+  $('read').innerHTML=`x = (${fr(x[0],2)} ; ${fr(x[1],2)}), f(x) = (${fr(fx[0],3)} ; ${fr(fx[1],3)})<br>J = [ ${fr(J[0][0],3)} ; ${fr(J[0][1],3)} ]<br>&nbsp;&nbsp;&nbsp;&nbsp;[ ${fr(J[1][0],3)} ; ${fr(J[1][1],3)} ]<br>det J = <b>${fr(det,3)}</b> : une petite aire est multipliée par |det J| = ${fr(Math.abs(det),3)}<br><span class="hint">les colonnes : ∂f/∂${M.names[0]} et ∂f/∂${M.names[1]}</span>`;
+}
+$('map').onchange=e=>{ key=e.target.value; x=MAPS[key].x0.slice(); draw(); };
+$('delta').oninput=draw; $('grid').onchange=draw; $('cols').onchange=draw;
+let dragging=false;
+function setFromEvent(e){ const r=cv.getBoundingClientRect(); const px=(e.clientX-r.left)*W/r.width, py=(e.clientY-r.top)*H/r.height; if(px<L1||px>L1+PW) return; const A=mk(MAPS[key].left,L1); x=[A.iX(px),A.iY(py)]; draw(); }
+cv.addEventListener('mousedown',e=>{ dragging=true; setFromEvent(e); });
+window.addEventListener('mousemove',e=>{ if(dragging) setFromEvent(e); });
+window.addEventListener('mouseup',()=>dragging=false);
+draw();
+})();
+</script>
+</body>
+</html>

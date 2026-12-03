@@ -37,6 +37,8 @@ Les §1 et §2 forment le socle (résoudre une récurrence, calculer des puissan
 
 Parcours essentiel : tout sauf M22.Q7, M22.Q8, M22.12, M22.14, M22.15, M22.17, M22.E1, M22.E2, M22.22, M22.24, M22.27 et M22.28.
 
+🎞️ **Voir et manipuler.** Le §2 a une animation, à revoir au §3 : trois trajectoires xₜ₊₁ = A xₜ côte à côte, spirale qui sort (ρ = √2), orbite fermée (ρ = 1), spirale qui rentre (ρ ≈ 0,87), et leurs normes en échelle log. Deux explorateurs interactifs : [`visuels/recurrence_lineaire.html`](../../visuels/recurrence_lineaire.html) et [`visuels/suites.html`](../../visuels/suites.html) (une matrice 2 × 2 réglée par sa trace et son déterminant, le point de départ au clic, la trajectoire, les valeurs propres dans le plan complexe, le triangle de stabilité; la même chose en dimension 1 : u ↦ q u + r, et le module de q qui décide). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("recurrence_lineaire")`, `wbm.visuel("suites")`. La liste « À observer » de la récurrence se fait après le §3.
+
 ## Guide de lecture de MML
 
 **MML §4.2** (*Eigenvalues and Eigenvectors*), déjà lu en M12c : relis-le **après le §2** de cette fiche et **avant le §3**.
@@ -198,6 +200,10 @@ $\mathbf{A}$ est donc **semblable** (M12c §4) à une rotation-homothétie : dan
 **Exemple.** $`\mathbf{A} = \begin{pmatrix} 1 & -1 \cr 0{,}8 & 0{,}2 \end{pmatrix}`$ : $\operatorname{tr}\mathbf{A} = 1{,}2$, $\det\mathbf{A} = 0{,}2 + 0{,}8 = 1$, discriminant $1{,}44 - 4 < 0$. Donc $r = 1$, $\cos\theta = 0{,}6$, $\theta \approx 0{,}927$ rad (environ 53°), et les valeurs propres sont $0{,}6 \pm 0{,}8\thinspace i$. La première ligne de $(\mathbf{A} - \lambda\mathbf{I})\mathbf{v} = \mathbf{0}$ donne le vecteur propre $\mathbf{v} = (1 ;\ 0{,}4 - 0{,}8\thinspace i)$ pour $\lambda = 0{,}6 + 0{,}8\thinspace i$, d'où $`\mathbf{V} = \begin{pmatrix} 1 & 0 \cr 0{,}4 & 0{,}8 \end{pmatrix}`$ (vérifie que $\mathbf{A}\mathbf{V} = \mathbf{V}\mathbf{R}_\theta$). Depuis $\mathbf{x}_0 = (1, 0)$ : $\mathbf{x}_1 = (1 ;\ 0{,}8)$, $\mathbf{x}_2 = (0{,}2 ;\ 0{,}96)$, $\mathbf{x}_3 = (-0{,}76 ;\ 0{,}352)$… Les points restent sur une **ellipse**, sans s'éteindre ni exploser ; multiplier $\mathbf{A}$ par $0{,}96$ ou par $1{,}03$ multiplie les valeurs propres par ce nombre, et la trajectoire devient une spirale qui rentre ou qui sort.
 
 ![Les trajectoires depuis (1, 0) de x ↦ 0,96 A x (une spirale qui rentre), de x ↦ A x (une ellipse, image par V du cercle que parcourt la rotation R_θ, dessiné en tirets) et de x ↦ 1,03 A x (une spirale qui sort), avec A de lignes (1, −1) et (0,8 ; 0,2), de valeurs propres 0,6 ± 0,8i](figures/spirales.png)
+
+![Animation : depuis (1, 0), les seize premiers points de xₜ₊₁ = A xₜ pour trois matrices : M = (1 −1 ; 1 1), de rayon spectral √2, une spirale qui sort (×16 en huit pas) ; A = (1 −1 ; 0,8 0,2), de rayon spectral 1, une ellipse parcourue sans fin ; A / 1,15, de rayon spectral 0,87, une spirale qui rentre ; à droite, ‖xₜ‖ en échelle logarithmique : trois droites, de pentes ln ρ](figures/puissances_matrice.gif)
+
+🧭 **Image mentale.** Une récurrence linéaire, c'est **une rotation et un zoom répétés** : chaque pas tourne de l'angle θ et multiplie par r, les deux lus sur les valeurs propres r e^{±iθ}. Le rayon spectral est le zoom par pas ; en dessous de 1 tout rentre, au-dessus tout sort, quel que soit le point de départ. Les longs produits de jacobiennes (§6) obéissent à la même loi, pas après pas.
 
 💻 **Aujourd'hui en pratique** — `np.linalg.eigvals(A)` rend `array([0.6+0.8j, 0.6-0.8j])` pour cette matrice : Python écrit `j` pour $i$. `np.abs` donne les modules, `np.angle` les arguments (entre $-\pi$ et $\pi$), et `np.exp(1j * theta)` calcule $e^{i\theta}$.
 

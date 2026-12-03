@@ -87,15 +87,17 @@ C'est là que la fluidité compte le plus : le lecteur est le moins armé et les
 - **M13b** : explorateur *Lagrange* (x² + 3y² sous x + y = c, tangence, λ, égalité ou inégalité : actif / inactif) ; GIF *marge souple* (C de 0,02 à 50 sur les six exemples et un intrus, dual résolu par SLSQP).
 - **M14** : GIF *queue binomiale* (B(n ; 0,25), n de 5 à 200, la queue au-delà de 0,4 n contre Chernoff et Hoeffding en échelle log).
 
-### Tranche 6 · Parties IV et V (M16 à M22)
+### Tranche 6 · Parties IV et V (M16 à M22) — ✅ faite (session 80, suite)
 
-- **M16** : GIF *composition d'affines* (un carré qui subit trois transformations successives) ; schéma d'idée *graphe de calcul*.
-- **M17** : explorateur *jacobienne* (une petite application de ℝ² dans ℝ² ; un petit cercle autour d'un point et son image, l'ellipse locale).
-- **M18** : GIF *mode direct contre mode inverse* (les flèches qui traversent le graphe dans un sens puis dans l'autre, avec le compte des opérations).
-- **M19** : fait en partie (descente) ; explorateur *moment* (la bille avec élan contre sans élan) ; GIF *conditionnement* (la même descente sur une cuvette ronde et sur une cuvette aplatie).
-- **M20** : schéma d'idée *axes d'un tenseur* (un cube découpé selon chaque axe, `axis=0, 1, 2`).
-- **M21** : fait (glisser, lissage) ; explorateur *convolution 2D* (une petite image, un noyau 3 × 3 à éditer : flou, bords, relief).
-- **M22** : GIF *puissances d'une matrice* (un vecteur qui spirale vers 0 ou vers l'infini selon le rayon spectral) ; explorateur *récurrence linéaire* (les deux valeurs propres et la trajectoire).
+**Fait** : 5 animations (M16 la composition d'affines geste après geste, matrice homogène à côté ; M18 le graphe du projectile parcouru en mode direct puis en mode inverse ; M19 Richardson pour trois pas, dont un au-delà du pas critique ; M20 les axes d'un tableau (3, 4, 5) allumés puis écrasés par `sum(axis=…)` ; M22 trois trajectoires xₜ₊₁ = A xₜ et leurs normes en échelle log), 4 explorateurs (jacobienne, Richardson, convolution 2D, récurrence linéaire du plan), encadrés 🎞️ dans M16, M17, M18, M20, M22 (nouveaux) et M19, M21 (étendus), 🧭 dans les sept fiches. Reliquats : le schéma d'idée *graphe de calcul* (M16, couvert en partie par le GIF de M18) ; l'explorateur *moment* (M19) est **écarté** : la méthode de la bille lourde est hors M19 (frontières 19.2 et ∂ 19.7.6 de workbookIA), remplacé par l'explorateur de Richardson (valeurs propres, pas, conditionnement).
+
+- **M16** : GIF *composition d'affines* (la maison de la fiche, cisaillement, translation, homothétie, translation, H₁H₂ écrite à mesure) ; la fiche renvoie à *matrice 2 × 2* et *suites*.
+- **M17** : explorateur *jacobienne* (polaires, aire-périmètre, normalisation, carré complexe, ondulation ; carré de côté δ, image exacte contre parallélogramme, colonnes de J, det J).
+- **M18** : GIF *mode direct contre mode inverse* (le graphe du projectile de la fiche : tangentes dans un sens, adjoints dans l'autre, une passe contre trois).
+- **M19** : GIF *Richardson pour trois pas* (0,25 ; 0,32 ; 0,35 sur les deux ressorts) ; explorateur *Richardson* (λ₁, λ₂, orientation, ω, facteurs 1 − ωλ, meilleur pas, pas critique, zigzag, divergence).
+- **M20** : GIF *axes d'un tenseur* (voxels translucides, une tranche allumée à la fois, puis la plaque).
+- **M21** : fait (glisser, lissage) ; explorateur *convolution 2D* (altitudes 12 × 12, noyau 3 × 3 éditable, presets, retournement, « same » / « valid », fenêtre au survol).
+- **M22** : GIF *puissances d'une matrice* (ρ = √2, 1, 0,87) ; explorateur *récurrence linéaire* (trace et déterminant, valeurs propres dans le plan complexe, triangle de stabilité, directions propres, départ au clic).
 
 ### Tranche 7 · Parties VI et VII (M25a à MB8)
 

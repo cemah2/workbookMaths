@@ -37,6 +37,8 @@ Les §1 à §5 forment un premier bloc (dériver un calcul : le graphe, les chem
 
 Parcours essentiel : tout sauf M18.Q7, M18.R3, M18.8, M18.10, M18.13, M18.14, M18.16, M18.17, M18.18, M18.E1, M18.E2, M18.21, M18.23, M18.25, M18.26, M18.28 et M18.29.
 
+🎞️ **Voir et manipuler.** Le §1 a une animation : le graphe du projectile parcouru deux fois, dans le sens du calcul (mode direct, une graine sur t) puis à rebours (mode inverse, un adjoint sur y). Un explorateur interactif : [`visuels/jacobienne.html`](../../visuels/jacobienne.html) (ce que chaque arête du graphe transporte, une dérivée locale, est une jacobienne 1 × 1 ; sur un graphe vectoriel ce serait une matrice). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("jacobienne")`. Reviens-y au §6 (les gradients par rapport à une matrice).
+
 ## Guide de lecture de MML
 
 **MML §5.6** (*Backpropagation and Automatic Differentiation*) : lis-le **après le §2** de cette fiche et **avant le §4**. Son premier passage (§5.6.1, les gradients dans un réseau profond) applique la règle de la chaîne à un réseau de neurones : workbookIA 18 le fera en détail, tu peux le survoler ; le second (§5.6.2) présente la différentiation automatique, ses variables intermédiaires, et les deux modes ; le 📖 M18.18 te guide.
@@ -93,6 +95,10 @@ Le **graphe de calcul** (*computation graph*) a un nœud par entrée ($v$, $\the
 Une entrée peut servir plusieurs fois : ici, **deux arêtes partent de $t$**, vers $u_2$ et vers $u_4$. C'est ce qui distingue un graphe d'une chaîne de M17, et c'est ce qui demande une règle de la chaîne un peu plus générale.
 
 ![Le graphe de calcul de y = v t sin θ − 5 t² en (20 ; π/6 ; 0,5) : sous chaque nœud, sa valeur, puis son adjoint ū = ∂y/∂u (§4) ; sur chaque arête, la dérivée locale](figures/graphe_projectile.png)
+
+![Animation : le même graphe parcouru deux fois ; en mode direct, la graine « tangente de t = 1 » est posée sur t, et les tangentes se propagent de nœud en nœud dans le sens du calcul, jusqu'à ẏ = 5, sans rien dire de v ni de θ ; en mode inverse, l'adjoint de y vaut 1, et les adjoints remontent le graphe en sens contraire, jusqu'aux trois entrées : ∂y/∂v = 0,25, ∂y/∂θ = 8,66, ∂y/∂t = 5 en une seule passe](figures/modes_direct_inverse.gif)
+
+🧭 **Image mentale.** Le mode direct **pousse une question depuis une entrée** (« et si t bougeait ? ») et la suit jusqu'à la sortie ; le mode inverse **tire une question depuis la sortie** (« de quoi y dépend-il ? ») et la remonte vers toutes les entrées à la fois. Avec une sortie et mille entrées, tirer coûte une passe, pousser en coûte mille : c'est tout le secret de la rétropropagation (§5).
 
 ⚠️ **Erreur classique.** Écrire $u_4 = t \cdot t$ comme un produit dont les **deux** arguments sont $t$, puis ne compter qu'une arête de $t$ vers $u_4$ : la dérivée locale de $t \cdot t$ par rapport à $t$ est $2t$, pas $t$. Une opération qui utilise deux fois le même nœud a deux arêtes vers lui (ou une seule arête portant la somme des deux dérivées). Dans cette fiche, le carré est une opération à un argument.
 

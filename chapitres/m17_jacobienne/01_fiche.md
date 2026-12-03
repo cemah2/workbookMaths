@@ -36,6 +36,8 @@ Les §1 à §5 forment un bloc (la jacobienne et la règle de la chaîne) ; le �
 
 Parcours essentiel : tout sauf M17.Q5, M17.R3, M17.4, M17.9, M17.11, M17.12, M17.E1, M17.16, M17.19, M17.22 et M17.23.
 
+🎞️ **Voir et manipuler.** Deux explorateurs interactifs : [`visuels/jacobienne.html`](../../visuels/jacobienne.html) et [`visuels/derivee_directionnelle.html`](../../visuels/derivee_directionnelle.html) (cinq applications de ℝ² dans ℝ² (polaires, aire et périmètre, normalisation, carré complexe, une ondulation), un petit carré de côté δ autour d'un point que tu déplaces, son image exacte et le parallélogramme des colonnes de J; la pente dans une direction, c'est-à-dire une ligne de la jacobienne appliquée à un vecteur). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("jacobienne")`, `wbm.visuel("derivee_directionnelle")`. La liste « À observer » de la jacobienne se fait après le §1 ; son dernier point attend le §3 (composer, c'est multiplier).
+
 ## Guide de lecture de MML
 
 **MML §5.3** (*Gradients of Vector-Valued Functions*) : lis-le **après le §1** de cette fiche et **avant le §3**. Il définit la jacobienne dans la même disposition qu'ici (une ligne par sortie), parle de son déterminant comme d'un facteur de changement d'aire, et dérive ses premières composées ; le 📖 M17.12 te guide. Les exercices de MML sur cette section sont conseillés, pas obligatoires. Si un rappel te manque : MML §5.2 (dérivées partielles et gradient, lu en M05b).
@@ -95,6 +97,8 @@ Pour l'exemple, de $(5, 3)$ à $(5{,}1 ;\ 2{,}9)$, $\mathbf{h} = (0{,}1 ;\ -0{,}
 **Le déterminant.** Pour $n = m$, $\mathbf{J}$ est carrée, et l'application linéaire $\mathbf{h} \mapsto \mathbf{J}\mathbf{h}$ multiplie les aires (en dimension 2) ou les volumes (en dimension 3) par $\lvert\det\mathbf{J}\rvert$ (M12c §1). Près de $\mathbf{x}$, $\mathbf{f}$ envoie donc un petit carré d'aire $\delta^2$ sur une petite figure d'aire environ $\lvert\det\mathbf{J}_{\mathbf{f}}(\mathbf{x})\rvert\thinspace\delta^2$ : la jacobienne dit de combien l'application dilate ou contracte les aires autour de chaque point, et son signe dit si elle conserve ou renverse l'orientation. Pour l'exemple, $\det = 3 \times 2 - 5 \times 2 = -4$.
 
 ![À gauche, un petit rectangle du plan (r, θ) autour de (2, π/4) ; à droite, son image par les coordonnées polaires, un quadrilatère courbe, et son image par l'approximation linéaire, un parallélogramme construit sur les deux colonnes de la jacobienne](figures/approximation_lineaire.png)
+
+🧭 **Image mentale.** La jacobienne, c'est **la loupe** : vue d'assez près, toute application lisse est linéaire, et J est cette application linéaire-là, celle qui envoie un petit carré sur un petit parallélogramme. Le déterminant de J dit de combien l'aire est multipliée ; une colonne nulle ou deux colonnes colinéaires disent que f écrase une direction. Toute la règle de la chaîne (§3) n'est que la composition de ces loupes.
 
 La figure montre l'approximation linéaire des **coordonnées polaires** $(r, \theta) \mapsto (r\cos\theta,\ r\sin\theta)$ : l'image exacte d'un petit rectangle est un quadrilatère aux côtés courbes, et l'approximation linéaire le remplace par le parallélogramme construit sur les colonnes de $\mathbf{J}$, multipliées par les côtés du rectangle (✏️ M17.1).
 

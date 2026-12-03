@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Récurrence linéaire du plan : trace, déterminant, rayon spectral — workbookMaths · M22</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>xₜ₊₁ = A xₜ : spirales, orbites et directions propres</h1>
+  <p class="lead">Une matrice 2 × 2 réglée par sa trace et son déterminant, un point de départ, et la trajectoire pas à pas. Les valeurs propres, réelles ou complexes, disent si l'on tourne, si l'on rentre vers 0 ou si l'on s'échappe : c'est le rayon spectral qui tranche.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/m22_recurrences/01_fiche.md">M22 §2 et §3</a> (valeurs propres complexes, forme exponentielle, rayon spectral, croissance transitoire) · <a href="../chapitres/m19_hessienne_convergence/01_fiche.md">M19 §3 et §6</a> (itérations linéaires, triangle de stabilité) · <a href="../chapitres/m12c_valeurs_propres/01_fiche.md">M12c §5</a> (la méthode de la puissance).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="560"></canvas></div>
+  <aside class="controls">
+    <p class="hint">La récurrence xₜ₊₁ = A xₜ dans le plan, pour une matrice A que tu règles par sa trace et son déterminant (ses valeurs propres sont les racines de λ² − tr λ + det). Clique sur la carte pour choisir x₀.</p>
+    <div class="ctl"><label>trace de A <output id="tr-out"></output></label><input type="range" id="tr" min="-2.5" max="2.5" step="0.01" value="1.2"></div>
+    <div class="ctl"><label>déterminant de A <output id="det-out"></output></label><input type="range" id="det" min="-1.5" max="2" step="0.01" value="1"></div>
+    <div class="row"><button data-p="1.2,1">l'orbite de la fiche (tr 1,2 ; det 1)</button><button data-p="2,2">1 ± i : ρ = √2</button><button data-p="1.15,0.76">spirale qui rentre</button><button data-p="0.3,0.02">le cursus (0,2 et 0,1)</button><button data-p="1.7,0.72">réelles 0,8 et 0,9</button><button data-p="0.3,-0.4">réelles 0,8 et −0,5</button></div>
+    <div class="ctl" style="margin-top:8px"><label>nombre de pas <output id="n-out">24</output></label><input type="range" id="n" min="1" max="60" step="1" value="24"></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="showeig" checked> les directions propres (si réelles)</label></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Le rayon spectral ρ = max |λᵢ| décide : ρ &lt; 1, la trajectoire rentre vers 0 quel que soit x₀ ; ρ &gt; 1, elle s'échappe ; ρ = 1, elle reste sur une courbe fermée (M22 §3). Le petit cercle unité dans le plan des valeurs propres (en bas à droite) le dit d'un coup d'œil.</li>
+    <li>Discriminant tr² − 4 det &lt; 0 : valeurs propres complexes r e^{±iθ}, et la trajectoire tourne de l'angle θ à chaque pas tout en étant multipliée par r (§2). L'orbite de la fiche : r = 1, θ ≈ 53°, une ellipse (l'image par V d'un cercle), parcourue sans fin.</li>
+    <li>Valeurs propres réelles distinctes : la trajectoire se couche sur la direction propre de la plus grande |λ| (c'est la méthode de la puissance de M12c). Avec 0,8 et 0,9, elle s'approche d'abord vite le long de 0,8, puis lentement le long de 0,9 : la composante la plus lente finit toujours par dominer.</li>
+    <li>Signes opposés : la composante de valeur propre négative change de côté à chaque pas, la trajectoire saute d'un côté à l'autre de la direction propre de l'autre. Le cursus (0,2 et 0,1) : tout s'éteint en quelques pas, la réponse impulsionnelle du §1.</li>
+    <li>Le triangle de stabilité : ρ &lt; 1 exactement quand |det| &lt; 1 et |tr| &lt; 1 + det (M19 §6). Promène le point (tr, det) : la trajectoire converge dans le triangle, diverge dehors, et la parabole det = tr²/4 sépare les spirales des trajectoires sans rotation.</li>
+    <li>Croissance transitoire (§3) : avec tr = 1,7 et det = 0,72 depuis un x₀ bien choisi (clique près de la direction propre de 0,8 mais pas dessus), la norme peut d'abord monter avant de descendre : ρ &lt; 1 promet la limite, pas la monotonie.</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=3)=>(Math.abs(v)<1e-9?0:v).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d});
+let x0=[1,0];
+function matrix(tr,det){ // the companion-like matrix of the fiche's shape : [[1, -1],[a, b]] when possible ; here A = [[tr-1, -1],[det - (tr-1)*... ]] -> use A = [[1, -1],[c, tr-1]] with det = (tr-1) + c  => c = det - tr + 1
+  const c=det-tr+1; return [[1,-1],[c,tr-1]]; }
+function draw(){
+  const tr=+$('tr').value, det=+$('det').value, n=+$('n').value; $('tr-out').textContent=fr(tr,2); $('det-out').textContent=fr(det,2); $('n-out').textContent=n;
+  const A=matrix(tr,det); const disc=tr*tr-4*det; let eig, rho, theta=null, real=disc>=0;
+  if(real){ const l1=(tr+Math.sqrt(disc))/2, l2=(tr-Math.sqrt(disc))/2; eig=[l1,l2]; rho=Math.max(Math.abs(l1),Math.abs(l2)); } else { const re=tr/2, im=Math.sqrt(-disc)/2; eig=[re,im]; rho=Math.hypot(re,im); theta=Math.atan2(im,re); }
+  // trajectory
+  let x=x0.slice(); const pts=[x.slice()]; for(let k=0;k<n;k++){ x=[A[0][0]*x[0]+A[0][1]*x[1], A[1][0]*x[0]+A[1][1]*x[1]]; pts.push(x.slice()); if(Math.hypot(...x)>1e9) break; }
+  const maxr=Math.max(1.5, ...pts.map(p=>Math.hypot(...p)))*1.1; const S=Math.min(W-260,H-60)/2/maxr; const cx=(W-230)/2, cy=H/2; const X=v=>cx+v*S, Y=v=>cy-v*S;
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#eeede9'; const step=Math.pow(10,Math.floor(Math.log10(maxr))); for(let v=-Math.ceil(maxr/step)*step; v<=maxr; v+=step){ ctx.beginPath(); ctx.moveTo(X(v),0); ctx.lineTo(X(v),H); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0,Y(v)); ctx.lineTo(W-230,Y(v)); ctx.stroke(); }
+  ctx.strokeStyle='#9a9893'; ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(W-230,cy); ctx.moveTo(cx,0); ctx.lineTo(cx,H); ctx.stroke();
+  ctx.fillStyle='#52514e'; ctx.font='11px system-ui'; ctx.fillText(`graduation : ${fr(step,2)}`, 10, H-10);
+  if(real && $('showeig').checked){ eig.forEach((l,i)=>{ // eigenvector of [[1,-1],[c,tr-1]] : (1, 1-l)
+      const v=[1,1-l]; const nv=Math.hypot(...v); const u=[v[0]/nv,v[1]/nv]; ctx.strokeStyle=i?'#eb6834':'#2a78d6'; ctx.setLineDash([5,5]); ctx.beginPath(); ctx.moveTo(X(-u[0]*maxr*2),Y(-u[1]*maxr*2)); ctx.lineTo(X(u[0]*maxr*2),Y(u[1]*maxr*2)); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle=i?'#eb6834':'#2a78d6'; ctx.font='11px system-ui'; ctx.fillText(`λ = ${fr(l,3)}`, X(u[0]*maxr*0.8)+4, Y(u[1]*maxr*0.8)-4); }); }
+  ctx.strokeStyle='rgba(74,58,167,.5)'; ctx.lineWidth=1.2; ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1]))); ctx.stroke();
+  pts.forEach((p,i)=>{ const t=i/Math.max(1,pts.length-1); ctx.fillStyle=`hsl(${260-200*t},70%,${45+10*t}%)`; ctx.beginPath(); ctx.arc(X(p[0]),Y(p[1]),i?4:7,0,7); ctx.fill(); });
+  ctx.fillStyle='#0b0b0b'; ctx.font='12px system-ui'; ctx.fillText('x₀', X(x0[0])+9, Y(x0[1])+4);
+  // eigenvalue plane (bottom right)
+  const ex=W-115, ey=H-115, R=60; ctx.strokeStyle='#d8d6d1'; ctx.beginPath(); ctx.arc(ex,ey,R,0,7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(ex-R-10,ey); ctx.lineTo(ex+R+10,ey); ctx.moveTo(ex,ey-R-10); ctx.lineTo(ex,ey+R+10); ctx.stroke(); ctx.fillStyle='#52514e'; ctx.font='11px system-ui'; ctx.fillText('valeurs propres et cercle unité', ex-85, ey-R-16);
+  const dots=real?[[eig[0],0],[eig[1],0]]:[[eig[0],eig[1]],[eig[0],-eig[1]]]; dots.forEach(([a,b])=>{ const px=ex+a*R, py=ey-b*R; if(Math.abs(a)<=2&&Math.abs(b)<=2){ ctx.fillStyle=rho<1?'#1baf7a':(rho>1?'#e34948':'#eda100'); ctx.beginPath(); ctx.arc(px,py,5,0,7); ctx.fill(); } });
+  // stability triangle (top right)
+  const tx=W-115, ty=120, Ts=38; ctx.strokeStyle='#d8d6d1'; ctx.beginPath(); ctx.moveTo(tx-2.6*Ts,ty); ctx.lineTo(tx+2.6*Ts,ty); ctx.moveTo(tx,ty+1.6*Ts); ctx.lineTo(tx,ty-2.1*Ts); ctx.stroke();
+  ctx.fillStyle='rgba(27,175,122,.15)'; ctx.strokeStyle='#1baf7a'; ctx.beginPath(); ctx.moveTo(tx-2*Ts,ty-Ts); ctx.lineTo(tx+2*Ts,ty-Ts); ctx.lineTo(tx,ty+Ts); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle='#9a9893'; ctx.setLineDash([3,3]); ctx.beginPath(); for(let t=-2.5;t<=2.5;t+=0.1){ const px=tx+t*Ts, py=ty-(t*t/4)*Ts; t<=-2.5+1e-9?ctx.moveTo(px,py):ctx.lineTo(px,py); } ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='#0b0b0b'; ctx.beginPath(); ctx.arc(tx+tr*Ts,ty-det*Ts,5,0,7); ctx.fill(); ctx.fillStyle='#52514e'; ctx.font='11px system-ui'; ctx.fillText('(tr, det) et le triangle de stabilité', tx-95, ty-2.1*Ts-8); ctx.fillText('tr', tx+2.6*Ts-10, ty+14); ctx.fillText('det', tx+6, ty-2.1*Ts+10);
+  const last=pts[pts.length-1];
+  ctx.fillStyle='#0b0b0b'; ctx.font='bold 13px system-ui'; ctx.fillText(real?`valeurs propres réelles ${fr(eig[0],3)} et ${fr(eig[1],3)} · ρ = ${fr(rho,3)} : ${rho<1?'converge vers 0':rho>1?'diverge':'reste bornée'}`:`valeurs propres ${fr(eig[0],3)} ± ${fr(eig[1],3)} i = ${fr(rho,3)} e^(±i ${fr(theta*180/Math.PI,1)}°) · ρ = ${fr(rho,3)} : ${rho<1?'spirale qui rentre':rho>1?'spirale qui sort':'orbite fermée'}`, 10, 20);
+  $('read').innerHTML=`A = [ ${fr(A[0][0],2)} ; ${fr(A[0][1],2)} ]<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ ${fr(A[1][0],2)} ; ${fr(A[1][1],2)} ]<br>tr = ${fr(tr,2)}, det = ${fr(det,2)}, discriminant ${fr(disc,3)}<br>‖x${pts.length-1}‖ = <b>${Math.hypot(...last)<1e9?fr(Math.hypot(...last),4):'énorme'}</b>, ‖x₀‖ = ${fr(Math.hypot(...x0),3)}<br>${real?'':`rotation de ${fr(theta*180/Math.PI,1)}° par pas, module × ${fr(rho,3)}`}<span class="hint">${real?'':'<br>'}stable ⇔ |det| &lt; 1 et |tr| &lt; 1 + det</span>`;
+}
+['tr','det','n'].forEach(id=>$(id).oninput=draw); $('showeig').onchange=draw;
+document.querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>{ const [t,d]=b.dataset.p.split(',').map(Number); $('tr').value=t; $('det').value=d; draw(); });
+cv.addEventListener('click',e=>{ const r=cv.getBoundingClientRect(); const px=(e.clientX-r.left)*W/r.width, py=(e.clientY-r.top)*H/r.height; if(px>W-230) return; // recompute scale as in draw : approximate by re-running with current maxr
+  const tr=+$('tr').value, det=+$('det').value, n=+$('n').value; const A=matrix(tr,det); let x=x0.slice(); const pts=[x.slice()]; for(let k=0;k<n;k++){ x=[A[0][0]*x[0]+A[0][1]*x[1], A[1][0]*x[0]+A[1][1]*x[1]]; pts.push(x.slice()); if(Math.hypot(...x)>1e9) break; } const maxr=Math.max(1.5, ...pts.map(p=>Math.hypot(...p)))*1.1; const S=Math.min(W-260,H-60)/2/maxr; const cx=(W-230)/2, cy=H/2; x0=[(px-cx)/S,(cy-py)/S]; draw(); });
+draw();
+})();
+</script>
+</body>
+</html>

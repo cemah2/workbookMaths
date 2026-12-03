@@ -77,6 +77,14 @@ CATALOGUE: dict[str, tuple[str, tuple[str, ...], str]] = {
                       "w et b à régler, la frontière −b/w, le coût −ln P(yᵢ | xᵢ) de chaque point, le minimum, les données séparables"),
     "lagrange": ("Lagrange : la ligne de niveau qui touche la contrainte", ("M13b", "M05b", "M12d"),
                  "x² + 3y² sous x + y = c, un point qui glisse, ∇f et ∇g, la tangence, λ, et KKT en inégalité"),
+    "jacobienne": ("La jacobienne : un petit carré et son image", ("M17", "M05b", "M12c"),
+                   "cinq applications de ℝ² dans ℝ², un carré de côté δ autour d'un point à déplacer, l'image exacte et le parallélogramme de J"),
+    "richardson": ("L'itération de Richardson : le pas, les valeurs propres, le conditionnement", ("M19", "M12c", "M05b"),
+                   "A x = b résolu par x ← x + ω (b − A x) : λ₁, λ₂, l'orientation, le pas, les facteurs 1 − ωλ, le zigzag et la divergence"),
+    "convolution_2d": ("La convolution 2D : un noyau 3 × 3 sur une grille de mesures", ("M21", "M05b", "M17"),
+                       "une grille d'altitudes, un noyau à éditer (moyenne, gradients, laplacien, relief), le retournement, « same » et « valid »"),
+    "recurrence_lineaire": ("Récurrence linéaire du plan : trace, déterminant, rayon spectral", ("M22", "M19", "M12c"),
+                            "xₜ₊₁ = A xₜ pour une matrice réglée par (tr, det) : spirales, orbites, directions propres, le triangle de stabilité"),
 }
 
 

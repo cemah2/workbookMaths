@@ -37,7 +37,7 @@ Les §1 et §2 forment un premier bloc (la courbure : la hessienne, Taylor, les 
 
 Parcours essentiel : tout sauf M19.Q8, M19.R3, M19.12, M19.13, M19.14, M19.15, M19.16, M19.17, M19.E1, M19.E2, M19.21, M19.22, M19.24, M19.27 et M19.28.
 
-🎞️ **Voir et manipuler.** Un explorateur interactif : [`visuels/descente_gradient.html`](../../visuels/descente_gradient.html) (la cuvette allongée du chapitre : règle l'allongement b/a et le pas η, et trouve le pas critique 2/λmax à la main avant de le lire). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("descente_gradient")`. Points 2, 3 et 6 de sa liste « À observer », après le §3.
+🎞️ **Voir et manipuler.** Le §4 a une animation : l'itération de Richardson sur les deux ressorts pour trois pas, 0,25, 0,32 et 0,35, les itérés apparaissant un à un sur les lignes de niveau. Deux explorateurs interactifs : [`visuels/richardson.html`](../../visuels/richardson.html) (A x = b résolu par x ← x + ω (b − A x) : règle λ₁, λ₂, l'orientation des axes propres et le pas, lis les deux facteurs 1 − ωλ, vois le zigzag et la divergence : §3 à §5) et [`visuels/descente_gradient.html`](../../visuels/descente_gradient.html) (la cuvette allongée du chapitre : règle l'allongement b/a et le pas η, et trouve le pas critique 2/λmax à la main avant de le lire). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("richardson")`, `wbm.visuel("descente_gradient")`. La liste « À observer » de Richardson se fait après le §5 ; points 2, 3 et 6 de celle de la descente, après le §3.
 
 ## Guide de lecture de MML
 
@@ -206,6 +206,10 @@ Ses valeurs propres sont $1$ (vecteur $(1, 2){}$) et $6$ (vecteur $(2, -1){}$) :
 - Avec $\omega = 0{,}35 > \frac13$ : $1 - 2{,}1 = -1{,}1$, l'itération diverge.
 
 ![Les itérés de Richardson pour les deux ressorts, sur les lignes de niveau de ½ xᵀAx − bᵀx : avec ω = 0,25, ils avancent régulièrement ; avec ω = 2/7, ils vont plus vite ; avec ω = 0,32, ils sautent de part et d'autre de la solution](figures/richardson_ressorts.png)
+
+![Animation : les itérés de Richardson depuis 0 sur les deux ressorts, apparaissant un à un pendant vingt pas, pour trois valeurs du pas : ω = 0,25, facteurs 0,75 et −0,50, une marche régulière vers (1 ; 1,5) ; ω = 0,32, facteurs 0,68 et −0,92, un zigzag qui se resserre à peine ; ω = 0,35, facteur −1,10, un zigzag qui grandit : l'itération diverge](figures/richardson_pas.gif)
+
+🧭 **Image mentale.** Le pas d'une itération se règle **sur la direction la plus raide** : c'est elle qui fixe le pas critique 2/λmax, et c'est elle qui zigzague quand on s'en approche ; pendant ce temps la direction la plus douce avance à pas de fourmi. Le rapport des deux, κ, dit combien de pas il faudra : c'est le conditionnement (§5), et le préconditionnement consiste à rendre les deux directions aussi raides l'une que l'autre.
 
 ### Richardson est une descente de gradient
 

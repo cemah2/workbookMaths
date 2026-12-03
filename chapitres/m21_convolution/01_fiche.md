@@ -37,7 +37,7 @@ Les §1 et §2 forment le socle (calculer une convolution et une corrélation à
 
 Parcours essentiel : tout sauf M21.Q8, M21.R3, M21.12, M21.13, M21.15, M21.16, M21.E1, M21.21, M21.22, M21.25, M21.28 et M21.29. Le théorème des convolutions circulaires (§4) se lit en survol.
 
-🎞️ **Voir et manipuler.** Deux animations au §2 : la fenêtre qui glisse sur le petit signal de la fiche, et une moyenne mobile sur un signal bruité. Un explorateur interactif : [`visuels/convolution.html`](../../visuels/convolution.html) (un signal à redessiner, des noyaux tout faits (moyenne, dérivée, détecteur de bord), le retournement, le mode « same »). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("convolution")`. Sa liste « À observer » se fait après le §4.
+🎞️ **Voir et manipuler.** Deux animations au §2 : la fenêtre qui glisse sur le petit signal de la fiche, et une moyenne mobile sur un signal bruité. Deux explorateurs interactifs : [`visuels/convolution.html`](../../visuels/convolution.html) (un signal à redessiner, des noyaux tout faits (moyenne, dérivée, détecteur de bord), le retournement, le mode « same ») et [`visuels/convolution_2d.html`](../../visuels/convolution_2d.html) (une grille d'altitudes 12 × 12 et un noyau 3 × 3 à éditer : moyenne, gradients, laplacien, relief ; le retournement, « same » et « valid », la fenêtre au survol : §2, §5 et §6). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("convolution")`, `wbm.visuel("convolution_2d")`. Les listes « À observer » se font après le §4 et après le §6.
 
 ## Lecture conseillée
 
@@ -447,6 +447,8 @@ $J_\ell$ est l'écart, compté en cases du signal d'origine, entre deux sorties 
 **Exemple.** Trois étages, $(k, s, d) = (4, 2, 1)$, $(3, 2, 1)$ et $(3, 1, 2)$ : $r$ passe de 1 à $1 + 3 \times 1 = 4$, puis à $4 + 2 \times 2 = 8$, puis à $8 + (2 \times 2) \times 4 = 24$, et le pas total vaut $S = 2 \times 2 \times 1 = 4$. La sortie $z_0$ dépend des cases 0 à 23, la sortie $z_1$ des cases 4 à 27.
 
 ![Une pile de trois sommes glissantes sur un signal de 36 cases, chaque case d'un étage dessinée au-dessus du milieu de son champ : la sortie z₀ du dernier étage lit 3 cases de l'étage 2, qui lisent 9 cases de l'étage 1, qui lisent les 24 premières cases du signal ; en bleu, les cases que lit z₁ en plus](figures/champ_recepteur.png)
+
+🧭 **Image mentale.** Une convolution est **un tampon encreur** : le même petit motif de poids, pressé à chaque position, et la sortie dit à quel point le signal, là, ressemble au motif. Empiler des convolutions, c'est tamponner le résultat d'un tamponnage : le motif équivalent s'élargit (le champ récepteur) sans que le nombre de poids explose. Un noyau qui somme à 1 lisse, un noyau qui somme à 0 ne voit que les variations.
 
 ⚠️ **Erreur classique.** Additionner les tailles des noyaux sans tenir compte des pas (ici $4 + 3 + 3$, ou $4 + 3 + 5$ avec l'étendue dilatée) : un pas ne change pas sa propre contribution, mais il multiplie celles de tous les étages suivants. Ou oublier la dilatation, qui remplace $k_\ell - 1$ par $d_\ell(k_\ell - 1)$.
 

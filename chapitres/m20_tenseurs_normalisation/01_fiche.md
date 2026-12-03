@@ -35,6 +35,8 @@ Les §1 à §3 forment un premier bloc (manier un tableau à plusieurs axes : sa
 
 Parcours essentiel : tout sauf M20.R3, M20.6, M20.E1, M20.12, M20.14, M20.17 et M20.18.
 
+🎞️ **Voir et manipuler.** Le §2 a une animation : un tableau de forme (3, 4, 5) dont on allume les tranches le long de chaque axe, puis que l'on écrase par `sum(axis=…)` : l'axe sommé disparaît, les autres restent. Deux explorateurs interactifs : [`visuels/contingence.html`](../../visuels/contingence.html) et [`visuels/tcl.html`](../../visuels/tcl.html) (un tableau à deux axes et ses deux marginales : `sum(axis=0)` et `sum(axis=1)` sur l'exemple le plus simple; la moyenne le long d'un axe de tirages : ce qu'une réduction calcule, et pourquoi elle se concentre). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("contingence")`, `wbm.visuel("tcl")`. Reviens au tableau de contingence au §2 : ses marginales sont des réductions.
+
 ## Lecture conseillée
 
 Pas de lecture de MML pour ce chapitre : le livre range les dérivées d'ordre supérieur dans des tableaux à plusieurs indices (MML §5.8, que tu as lu en M19), mais ne traite ni des axes d'un tableau, ni de la notation d'Einstein, ni des sondages. Pour `einsum`, la documentation de NumPy (`numpy.einsum`) donne beaucoup d'exemples ; lis-la **après le §3**.
@@ -112,6 +114,10 @@ Ajouter un axe de longueur 1 (`x[:, None]` ou `np.expand_dims`) ou en retirer un
 Avec **`keepdims=True`**, l'axe réduit reste, avec la longueur 1 : `T.mean(axis=2, keepdims=True)` a la forme $(4, 7, 1)$. Ce n'est pas un détail : la forme gardée dit à quels éléments du tableau d'origine chaque résultat correspond, et permet de l'y recombiner (plus bas).
 
 ![Les températures synthétiques des quatre stations : à gauche, la station 0 (7 jours × 24 heures) en couleurs ; au milieu, la moyenne le long de l'axe des jours, un profil horaire par station ; à droite, la moyenne le long de l'axe des heures, une moyenne journalière par station](figures/reductions.png)
+
+![Animation : un tableau de forme (3, 4, 5) dessiné comme un bloc de petits cubes ; pour axis = 0, puis 1, puis 2, les tranches le long de cet axe s'allument l'une après l'autre (les autres cubes deviennent translucides), puis le bloc s'écrase le long de l'axe en une plaque : la forme devient (4, 5), (3, 5) ou (3, 4)](figures/axes_tenseur.gif)
+
+🧭 **Image mentale.** `axis = k`, c'est **la direction dans laquelle on écrase** : la somme le long d'un axe fait disparaître cet axe-là et laisse les autres intacts, dans leur ordre. Pour ne pas se tromper, ne pense pas « lignes ou colonnes », pense « quel indice disparaît » : `T.sum(axis=1)` d'un tableau de forme (3, 4, 5) a la forme (3, 5), le 4 a été avalé.
 
 **Réduire en plusieurs fois.** Pour une somme, réduire les axes 1 et 2 d'un coup ou l'un après l'autre donne le même résultat ; pour une moyenne aussi, parce que tous les groupes ont la même taille : la moyenne des 7 moyennes journalières, chacune sur 24 heures, est la moyenne des 168 relevés. Pour une **variance**, non. Sur les valeurs d'un tableau réparties en groupes de même taille, la variance de toutes les valeurs est la **moyenne des variances des groupes** plus la **variance des moyennes des groupes**, toutes trois avec ddof = 0 : calculer la variance de chaque groupe puis leur moyenne oublie le second terme ; calculer la moyenne de chaque groupe puis la variance de ces moyennes oublie le premier.
 

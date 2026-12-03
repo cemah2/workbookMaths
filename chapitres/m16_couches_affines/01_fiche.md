@@ -36,6 +36,8 @@ Les trois blocs sont indépendants : §1 et §2 (applications affines), §3 et �
 
 Parcours essentiel : tout sauf M16.R3, M16.7, M16.9, M16.E1, M16.14, M16.16, M16.19 et M16.20.
 
+🎞️ **Voir et manipuler.** Le §2 a une animation : la petite maison qui subit f₁ puis f₂, geste après geste, pendant que la matrice homogène de ce qui a été fait s'écrit à côté. Deux explorateurs interactifs : [`visuels/matrice_2x2.html`](../../visuels/matrice_2x2.html) et [`visuels/suites.html`](../../visuels/suites.html) (la partie linéaire d'une application affine du plan : ce que fait la matrice au quadrillage, avant la translation; une récurrence affine u ↦ q u + r en une dimension : la version la plus simple d'un étage, et son point fixe). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("matrice_2x2")`, `wbm.visuel("suites")`. Reviens à la matrice 2 × 2 au §1, et aux suites au §7, quand les facteurs se multiplient d'étage en étage.
+
 ## Lecture conseillée (facultatif)
 
 Aucune section de MML n'est nouvelle ici. Si un rappel te manque : MML §2.8 (espaces et applications affines, déjà lu en M12a) avant le §1, et MML §6.4 (espérance, variance, sommes de variables aléatoires, déjà lu en M02b) avant le §5. MML ne parle pas de graphes : pour eux, cette fiche est le cours. Ces lectures ne sont nécessaires à aucun exercice.
@@ -123,6 +125,10 @@ Faire $f_1$, puis $f_2$ : $[\mathbf{x}, 1] \mapsto [\mathbf{x}, 1]\mathbf{H}_1 \
 Donc $(f_2 \circ f_1)(x, y) = (3x + 6y - 1,\ 3y + 3)$. Vérification sur le point $(1, 1)$ : $f_1(1, 1) = (3, 2)$, puis $f_2(3, 2) = (8, 6)$ ; et $[1, 1, 1]\thinspace\mathbf{H}_1\mathbf{H}_2 = (3 + 6 - 1,\ 3 + 3,\ 1) = (8, 6, 1)$.
 
 ![Une petite maison, son image par f₁ (cisaillement puis translation), puis par f₂ ∘ f₁ : chaque image se lit sur la matrice homogène](figures/coordonnees_homogenes.png)
+
+![Animation : la petite maison subit le cisaillement (x, y) ↦ (x + 2y, y) puis la translation de (0, 1), c'est f₁, puis l'homothétie de rapport 3 et la translation de (−1, 0), c'est f₂ ; le sommet du toit (1 ; 2,5) est suivi, et la matrice homogène de ce qui a été appliqué jusqu'ici s'écrit à chaque instant, jusqu'à H₁H₂, la matrice de f₂ ∘ f₁](figures/composition_affines.gif)
+
+🧭 **Image mentale.** Les coordonnées homogènes, c'est **ajouter un 1 au bout du vecteur** pour que la translation devienne une multiplication comme les autres. Dès lors, composer dix gestes (tourner, agrandir, déplacer), c'est multiplier dix matrices une fois pour toutes, et appliquer le produit à chaque point : c'est ainsi que travaillent les logiciels de dessin et les moteurs de jeu.
 
 **L'ordre compte.** $`\mathbf{H}_2\mathbf{H}_1 = \begin{pmatrix} 3 & 0 & 0 \cr 6 & 3 & 0 \cr -1 & 1 & 1 \end{pmatrix}`$ : faire $f_2$ d'abord envoie $(1, 1)$ sur $(2, 3)$, puis $f_1$ sur $(8, 4)$. Les deux translations ne sont pas transformées de la même façon.
 
