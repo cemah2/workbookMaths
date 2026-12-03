@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le bootstrap : rééchantillonner avec remise, sous les yeux — workbookMaths · M02c</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>Le bootstrap : tirer dans son propre échantillon pour mesurer l'incertitude</h1>
+  <p class="lead">Vingt temps de réponse. Chaque rééchantillon en tire vingt avec remise, certains plusieurs fois, d'autres jamais, et recalcule la statistique. L'histogramme de ces valeurs donne l'erreur type et un intervalle à 95 %, même pour une médiane ou un percentile, qui n'ont pas de formule simple.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/m02c_echantillons_estimation/01_fiche.md">M02c §3 et §7</a> (tirages avec remise, erreur type, intervalle de confiance, bootstrap) · <a href="../chapitres/m08_tests/01_fiche.md">M08 §5</a> (intervalles d'une proportion) · <a href="../chapitres/m11_logique_concentration/01_fiche.md">M11 §6</a> (un intervalle garanti sans simulation).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="560"></canvas></div>
+  <aside class="controls">
+    <p class="hint">Un échantillon de 20 temps de réponse d'un serveur (en ms), asymétrique. Un rééchantillon bootstrap tire 20 valeurs <b>avec remise</b> dans ces 20 : certaines sortent deux ou trois fois, d'autres pas du tout. On recalcule la statistique à chaque fois ; l'histogramme de ces valeurs dit de combien elle bouge.</p>
+    <div class="ctl"><label>Statistique <span></span></label><select id="stat"><option value="mean">la moyenne</option><option value="median">la médiane</option><option value="p90">le percentile 90</option><option value="max">le maximum</option></select></div>
+    <div class="row"><button class="primary" id="one">un rééchantillon</button><button id="hundred">100 rééchantillons</button><button id="thousand">1 000 rééchantillons</button><button id="reset">repartir de zéro</button></div>
+    <div class="row"><button id="newdata">un autre échantillon de départ</button></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Clique « un rééchantillon » plusieurs fois : les points empilés montrent combien de fois chaque valeur a été tirée ; à chaque fois, une partie des 20 valeurs est absente et d'autres comptent double. La statistique du rééchantillon change un peu : c'est cette variation que le bootstrap mesure (M02c §7).</li>
+    <li>Pour la moyenne, l'écart-type des valeurs bootstrap retrouve la formule s/√n : compare les deux nombres du cadre après 1 000 rééchantillons. Le bootstrap ne fait rien de magique sur la moyenne ; son intérêt est qu'il marche pareil quand il n'y a pas de formule.</li>
+    <li>Passe à la médiane : l'histogramme est en escalier, parce que la médiane d'un rééchantillon est toujours l'une des valeurs de départ (ou le milieu de deux). L'intervalle à 95 % se lit tout de même sur les percentiles 2,5 et 97,5.</li>
+    <li>Le percentile 90 et le maximum sont instables : le maximum d'un rééchantillon vaut le maximum de départ dès que celui-ci est tiré au moins une fois, sinon moins. Le bootstrap avoue ses limites sur les extrêmes : il ne peut pas inventer de valeur au-delà de ce qu'il a vu.</li>
+    <li>Le bootstrap ne réduit pas l'incertitude, il la mesure : tirer 1 000 rééchantillons au lieu de 100 lisse l'histogramme mais ne resserre pas l'intervalle. Pour resserrer, il faut plus de données de départ, pas plus de rééchantillons.</li>
+    <li>Un autre échantillon de départ (bouton) donne un autre intervalle : l'intervalle lui-même est aléatoire, et « 95 % » parle de la fréquence avec laquelle la procédure encadre la vraie valeur, pas d'une probabilité sur ce seul intervalle (M02c §7, la figure des 50 intervalles).</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=2)=>(Math.abs(v)<1e-9?0:v).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d});
+let rs=17; const rnd=()=>{ rs=(rs*1664525+1013904223)>>>0; return rs/4294967296; };
+let data=[], boots=[], lastCounts=null, lastStat=null;
+function newData(){ data=[]; for(let i=0;i<20;i++){ const u=rnd(); data.push(Math.round(20+60*(-Math.log(1-u))/1.6)); } data.sort((a,b)=>a-b); boots=[]; lastCounts=null; lastStat=null; }
+function statOf(v){ const s=v.slice().sort((a,b)=>a-b); const k=$('stat').value; if(k==='mean') return s.reduce((a,b)=>a+b,0)/s.length; if(k==='median') return (s[9]+s[10])/2; if(k==='p90'){ const i=0.9*(s.length-1); const lo=Math.floor(i); return s[lo]+(i-lo)*(s[Math.min(lo+1,19)]-s[lo]); } return s[s.length-1]; }
+function resample(){ const counts=new Array(20).fill(0); const v=[]; for(let i=0;i<20;i++){ const j=Math.floor(rnd()*20); counts[j]++; v.push(data[j]); } lastCounts=counts; lastStat=statOf(v); boots.push(lastStat); }
+const L=50, R=W-30;
+function draw(){
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  const xmin=Math.min(...data)-5, xmax=Math.max(...data)+10; const X=x=>L+(x-xmin)/(xmax-xmin)*(R-L);
+  // top : the sample with resample counts
+  const Y0=150; ctx.fillStyle='#0b0b0b'; ctx.font='bold 12px system-ui'; ctx.fillText('l\'échantillon de départ (20 temps de réponse, ms) ; en orange : combien de fois chaque valeur sort du dernier rééchantillon', 14, 22);
+  ctx.strokeStyle='#9a9893'; ctx.beginPath(); ctx.moveTo(L,Y0); ctx.lineTo(R,Y0); ctx.stroke(); ctx.fillStyle='#8a8884'; ctx.font='10px system-ui'; for(let t=Math.ceil(xmin/10)*10;t<=xmax;t+=10){ ctx.fillText(t, X(t)-6, Y0+14); }
+  data.forEach((x,i)=>{ ctx.fillStyle='#2a78d6'; ctx.beginPath(); ctx.arc(X(x),Y0-8,4.5,0,7); ctx.fill(); const c=lastCounts?lastCounts[i]:0; for(let k=0;k<c;k++){ ctx.fillStyle='#eb6834'; ctx.beginPath(); ctx.arc(X(x),Y0-24-k*12,4.5,0,7); ctx.fill(); } if(lastCounts&&c===0){ ctx.strokeStyle='#eb6834'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(X(x)-4,Y0-28); ctx.lineTo(X(x)+4,Y0-20); ctx.moveTo(X(x)+4,Y0-28); ctx.lineTo(X(x)-4,Y0-20); ctx.stroke(); } });
+  const s0=statOf(data); ctx.strokeStyle='#2a78d6'; ctx.setLineDash([4,3]); ctx.beginPath(); ctx.moveTo(X(s0),Y0-80); ctx.lineTo(X(s0),Y0+4); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle='#2a78d6'; ctx.font='11px system-ui'; ctx.fillText(`statistique de départ : ${fr(s0,1)}`, X(s0)+5, Y0-72);
+  if(lastStat!==null){ ctx.strokeStyle='#eb6834'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(X(lastStat),Y0-95); ctx.lineTo(X(lastStat),Y0-82); ctx.stroke(); ctx.fillStyle='#eb6834'; ctx.fillText(`dernier rééchantillon : ${fr(lastStat,1)}`, X(lastStat)+5, Y0-90); }
+  ctx.fillStyle='#52514e'; ctx.font='10px system-ui'; ctx.fillText('× : valeur absente du rééchantillon', R-170, Y0+28);
+  // bottom : histogram of bootstrap stats
+  const T=230, B=H-50; ctx.fillStyle='#0b0b0b'; ctx.font='bold 13px system-ui'; ctx.fillText(`la distribution bootstrap de ${$('stat').options[$('stat').selectedIndex].text} (${boots.length} rééchantillon${boots.length>1?'s':''})`, 14, T-10);
+  ctx.strokeStyle='#9a9893'; ctx.beginPath(); ctx.moveTo(L,B); ctx.lineTo(R,B); ctx.stroke(); ctx.fillStyle='#8a8884'; ctx.font='10px system-ui'; for(let t=Math.ceil(xmin/10)*10;t<=xmax;t+=10){ ctx.fillText(t, X(t)-6, B+14); }
+  let info='';
+  if(boots.length){ const nb=40; const bins=new Array(nb).fill(0); boots.forEach(v=>{ const i=Math.max(0,Math.min(nb-1,Math.floor((v-xmin)/(xmax-xmin)*nb))); bins[i]++; }); const mx=Math.max(...bins); const bw=(R-L)/nb;
+    const sorted=boots.slice().sort((a,b)=>a-b); const q=p=>sorted[Math.min(sorted.length-1,Math.max(0,Math.round(p*(sorted.length-1))))]; const lo=q(0.025), hi=q(0.975);
+    bins.forEach((c,i)=>{ const x0=L+i*bw; const centre=xmin+(i+0.5)*(xmax-xmin)/nb; ctx.fillStyle=(centre>=lo&&centre<=hi)?'rgba(74,58,167,.7)':'rgba(74,58,167,.25)'; ctx.fillRect(x0+1,B-c/mx*(B-T-20),bw-2,c/mx*(B-T-20)); });
+    const mean=boots.reduce((a,b)=>a+b,0)/boots.length; const sd=Math.sqrt(boots.reduce((a,b)=>a+(b-mean)**2,0)/Math.max(1,boots.length-1));
+    if(boots.length>=20){ ctx.strokeStyle='#4a3aa7'; ctx.lineWidth=2; [lo,hi].forEach(v=>{ ctx.beginPath(); ctx.moveTo(X(v),T); ctx.lineTo(X(v),B); ctx.stroke(); }); ctx.fillStyle='#4a3aa7'; ctx.font='11px system-ui'; ctx.textAlign='right'; ctx.fillText(`intervalle à 95 % (percentiles 2,5 et 97,5) : [${fr(lo,1)} ; ${fr(hi,1)}]`, R-4, T+12); ctx.textAlign='left'; }
+    ctx.strokeStyle='#2a78d6'; ctx.setLineDash([4,3]); ctx.beginPath(); ctx.moveTo(X(s0),T); ctx.lineTo(X(s0),B); ctx.stroke(); ctx.setLineDash([]);
+    const n=data.length, m0=data.reduce((a,b)=>a+b,0)/n, s=Math.sqrt(data.reduce((a,b)=>a+(b-m0)**2,0)/(n-1));
+    info=`écart-type des valeurs bootstrap (≈ erreur type) : <b>${fr(sd,2)}</b><br>${$('stat').value==='mean'?`formule s/√n = ${fr(s,2)}/√20 = <b>${fr(s/Math.sqrt(n),2)}</b> (à comparer)<br>`:'(pas de formule simple pour cette statistique : c\'est là que le bootstrap sert)<br>'}${boots.length>=20?`intervalle à 95 % : [${fr(lo,1)} ; ${fr(hi,1)}]`:'au moins 20 rééchantillons pour un intervalle'}`; }
+  else info='<span class="hint">clique sur « un rééchantillon »</span>';
+  $('read').innerHTML=`statistique sur l'échantillon : <b>${fr(s0,2)}</b><br>rééchantillons : ${boots.length}<br>${info}`;
+}
+$('one').onclick=()=>{ resample(); draw(); }; $('hundred').onclick=()=>{ for(let i=0;i<100;i++) resample(); draw(); }; $('thousand').onclick=()=>{ for(let i=0;i<1000;i++) resample(); draw(); };
+$('reset').onclick=()=>{ boots=[]; lastCounts=null; lastStat=null; draw(); };
+$('newdata').onclick=()=>{ newData(); draw(); };
+$('stat').onchange=()=>{ boots=[]; lastCounts=null; lastStat=null; draw(); };
+newData(); draw();
+})();
+</script>
+</body>
+</html>

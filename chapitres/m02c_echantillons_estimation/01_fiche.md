@@ -38,7 +38,7 @@
 
 Parcours essentiel : tout sauf M02c.R3, M02c.3, M02c.4, M02c.10, M02c.11, M02c.14, M02c.15, M02c.16, M02c.19, M02c.21, M02c.24, M02c.25, M02c.26, M02c.27 et M02c.28. Lis tout de même la fin du §3 (tirages sans remise) en survol, et le §9 en entier : il est court, et ses pièges reviennent dans tout workbookIA.
 
-🎞️ **Voir et manipuler.** Deux animations : la loi des grands nombres sur cinq séries de lancers (§4) et le théorème central limite quand n grandit (§5). Un explorateur interactif : [`visuels/tcl.html`](../../visuels/tcl.html) (la loi d'un tirage au choix, n, l'histogramme des moyennes et la cloche σ/√n). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("tcl")`. Sa liste « À observer » se fait après le §5.
+🎞️ **Voir et manipuler.** Deux animations : la loi des grands nombres sur cinq séries de lancers (§4) et le théorème central limite quand n grandit (§5). Deux explorateurs interactifs : [`visuels/tcl.html`](../../visuels/tcl.html) (la loi d'un tirage au choix, n, l'histogramme des moyennes et la cloche σ/√n : §4 et §5) et [`visuels/bootstrap.html`](../../visuels/bootstrap.html) (vingt temps de réponse, des rééchantillons avec remise tirés sous tes yeux, la distribution bootstrap de la moyenne, de la médiane ou d'un percentile, l'erreur type et l'intervalle à 95 % : §7). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("tcl")`, `wbm.visuel("bootstrap")`. Les listes « À observer » se font après le §5 et après le §7.
 
 ## Guide de lecture de MML
 

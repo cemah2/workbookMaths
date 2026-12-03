@@ -350,6 +350,10 @@ Exemple avec $f(x) = \frac{1}{x}$ et $g(x) = x + 4$ :
 
 En $x = 1$ : $(f \circ g)(1) = \frac{1}{5}$, mais $(g \circ f)(1) = 5$. **L'ordre compte** : en général, $f \circ g \ne g \circ f$. Même les ensembles de définition diffèrent : $f \circ g$ demande $x \ne -4$, $g \circ f$ demande $x \ne 0$.
 
+![Schéma d'idée : composer, c'est brancher une machine à la sortie d'une autre ; en haut, x = 1 entre dans « g : ajouter 4 », qui donne 5, puis dans « f : prendre l'inverse », qui donne 1/5 : c'est f ∘ g, une seule machine x ↦ 1/(x + 4) ; en bas, les mêmes machines dans l'autre ordre donnent 1 puis 5 : g ∘ f, x ↦ 1/x + 4](figures/schema_machine_dans_machine.svg)
+
+🧭 **Image mentale.** Une fonction est **une machine** : quelque chose entre, quelque chose sort. Composer, c'est brancher la sortie de la première sur l'entrée de la seconde, et le résultat est une machine comme les autres. Dans f ∘ g, la machine la plus proche du x, c'est g : elle travaille la première. Brancher dans l'autre ordre donne en général une autre machine.
+
 Pour calculer une composée en un point, on fait les étapes une par une : $(f \circ g)(1)$, c'est $g(1) = 5$, puis $f(5) = \frac{1}{5}$. Pour trouver sa formule, on **remplace la variable de $f$ par toute l'expression de $g(x)$**, entre parenthèses.
 
 ### Décomposer

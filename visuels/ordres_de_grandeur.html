@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les ordres de grandeur : une règle graduée par puissances de 10 — workbookMaths · R1</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>Les ordres de grandeur : dix fois plus grand à chaque cran</h1>
+  <p class="lead">Un curseur sur l'exposant, un autre sur la mantisse : le nombre s'écrit en notation scientifique, en toutes lettres, avec un préfixe, et un objet de cette taille apparaît. La règle du haut compte en puissances de 10 ; la règle ordinaire, en dessous, montre pourquoi on en a besoin.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/r1_nombres_calcul/01_fiche.md">R1 §4, §6 et §9</a> (puissances, notation scientifique et ordres de grandeur, estimations de Fermi) · <a href="../chapitres/r6_exp_log/01_fiche.md">R6</a> (le logarithme, qui compte les crans) · <a href="../chapitres/m05a_derivees_taylor/01_fiche.md">M05a</a> (les petits nombres des pas h et des erreurs d'arrondi).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="560"></canvas></div>
+  <aside class="controls">
+    <p class="hint">Une règle graduée par puissances de 10, de 10⁻¹⁵ à 10¹⁵. Fais glisser le curseur de l'exposant : à chaque cran, le nombre est dix fois plus grand, son écriture décimale gagne un zéro, sa notation scientifique change d'un dans l'exposant, et un objet de cette taille apparaît.</p>
+    <div class="ctl"><label>exposant k (le nombre vaut 10ᵏ mètres) <output id="k-out"></output></label><input type="range" id="k" min="-15" max="15" step="1" value="0"></div>
+    <div class="ctl"><label>mantisse m (le nombre vaut m × 10ᵏ) <output id="m-out"></output></label><input type="range" id="m" min="1" max="9.99" step="0.01" value="1"></div>
+    <div class="row"><button class="primary" data-k="-10">un atome</button><button data-k="-6">une bactérie</button><button data-k="0">un humain</button><button data-k="7">la Terre</button><button data-k="13">le système solaire</button></div>
+    <div class="ctl" style="margin-top:8px"><label class="chk"><input type="checkbox" id="lin"> montrer aussi la règle ordinaire (linéaire) : où se retrouvent ces nombres</label></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Chaque cran du curseur multiplie par 10 : sur la règle du haut, graduée par puissances de 10, c'est toujours le même pas. Sur une règle ordinaire (case à cocher), 10¹² et 10¹⁵ sont à l'autre bout du monde et 10⁻³, 10⁻⁶, 10⁻⁹ s'écrasent tous sur le zéro : c'est pour cela qu'on compte en exposants (R1 §6).</li>
+    <li>L'ordre de grandeur, c'est l'exposant une fois la mantisse arrondie : 7 × 10⁶ m (la Terre) a pour ordre de grandeur 10⁷ parce que 7 est plus proche de 10 que de 1. Bouge la mantisse de 1 à 9,99 : le nombre est multiplié par presque 10, mais l'exposant ne change pas tant qu'on ne dépasse pas 10 ; le cadre dit vers quelle puissance l'arrondi penche.</li>
+    <li>Un préfixe SI tous les trois crans : kilo, méga, giga, téra, péta vers le haut ; milli, micro, nano, pico, femto vers le bas. Le nombre de zéros est l'exposant : 10⁹ s'écrit 1 suivi de neuf zéros, 10⁻⁹ s'écrit 0, huit zéros, puis 1.</li>
+    <li>Compare deux objets en comptant les crans : de la bactérie (10⁻⁶) à l'humain (10⁰), six crans, un facteur un million ; de l'humain à la Terre (10⁷), sept crans. L'humain est donc « plus proche » de la Terre que de la bactérie, en ordres de grandeur. C'est ce que calcule un logarithme (R6).</li>
+    <li>Multiplier deux nombres en notation scientifique, c'est additionner les exposants (et multiplier les mantisses) : 3 × 10⁴ fois 2 × 10⁵ = 6 × 10⁹. Fais-le de tête sur la règle : les crans s'additionnent. C'est la règle des puissances de R1 §4, et le cœur d'une estimation de Fermi (R1 §9).</li>
+    <li>En machine learning, tout se mesure en ordres de grandeur : des données en gigaoctets, des paramètres par milliards (10⁹), des learning rates en 10⁻³ ou 10⁻⁴, des losses en 10⁻². Savoir lire 3e-4 comme « trois dix-millièmes » sans y penser est une compétence de base.</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const frn=(v,d=2)=>v.toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d});
+const OBJ={ '-15':'le rayon d\'un proton (≈ 10⁻¹⁵ m, un femtomètre)', '-14':'le noyau d\'un atome lourd', '-13':'— entre le noyau et l\'atome, le vide', '-12':'un picomètre : la longueur d\'onde des rayons gamma', '-11':'— encore du vide autour du noyau', '-10':'un atome (≈ 10⁻¹⁰ m, un ångström)', '-9':'un nanomètre : une petite molécule, une finesse de gravure', '-8':'une protéine, un virus de 10 à 100 nm', '-7':'la longueur d\'onde de la lumière visible (0,4 à 0,8 µm)', '-6':'une bactérie (≈ 1 µm)', '-5':'une cellule humaine, un cheveu fait 50 à 100 µm', '-4':'un grain de sel, l\'épaisseur d\'une feuille de papier', '-3':'un millimètre : une fourmi, la pointe d\'un stylo', '-2':'un centimètre : un ongle, un dé', '-1':'un décimètre : une main', '0':'un mètre : un enfant, une table (un humain : 1,7 m)', '1':'dix mètres : un immeuble de trois étages, une baleine', '2':'cent mètres : un terrain de football, une tour', '3':'un kilomètre : une promenade de douze minutes', '4':'dix kilomètres : une ville, l\'altitude d\'un avion', '5':'cent kilomètres : une région, Paris–Chartres', '6':'mille kilomètres : la France du nord au sud', '7':'le diamètre de la Terre (1,3 × 10⁷ m)', '8':'la distance Terre–Lune (3,8 × 10⁸ m)', '9':'le diamètre du Soleil (1,4 × 10⁹ m)', '10':'— une dizaine de Soleils', '11':'la distance Terre–Soleil (1,5 × 10¹¹ m)', '12':'l\'orbite de Jupiter', '13':'le système solaire jusqu\'à Neptune (≈ 10¹³ m)', '14':'le nuage de comètes proche', '15':'un dixième d\'année-lumière (une année-lumière ≈ 9,5 × 10¹⁵ m)' };
+const PREFIX={ '-15':'femto (f)', '-12':'pico (p)', '-9':'nano (n)', '-6':'micro (µ)', '-3':'milli (m)', '0':'—', '3':'kilo (k)', '6':'méga (M)', '9':'giga (G)', '12':'téra (T)', '15':'péta (P)' };
+const sup=n=>String(n).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+function decimal(m,k){ // write m × 10^k in full decimal, m with 2 decimals
+  const digits=Math.round(m*100); // integer, value = digits × 10^(k−2)
+  let s=String(digits); const e=k-2;
+  if(e>=0) return s+'0'.repeat(e);
+  const pos=s.length+e; if(pos>0) return s.slice(0,pos)+','+s.slice(pos);
+  return '0,'+'0'.repeat(-pos)+s; }
+function spaced(s){ const [a,b]=s.split(','); const ia=a.replace(/\B(?=(\d{3})+(?!\d))/g,' '); return b!==undefined? ia+','+b.replace(/(\d{3})(?=\d)/g,'$1 '): ia; }
+function draw(){
+  const k=+$('k').value, m=+$('m').value; $('k-out').textContent=k; $('m-out').textContent=frn(m,2);
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  const L=40, R=W-40, Y1=110; const X=e=>L+(e+15)/30*(R-L);
+  ctx.fillStyle='#0b0b0b'; ctx.font='bold 13px system-ui'; ctx.fillText('la règle des puissances de 10 (chaque cran : × 10)', L, 28);
+  ctx.strokeStyle='#9a9893'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(L,Y1); ctx.lineTo(R,Y1); ctx.stroke();
+  for(let e=-15;e<=15;e++){ const big=e%3===0; ctx.strokeStyle=big?'#52514e':'#b8b6b1'; ctx.lineWidth=big?2:1; ctx.beginPath(); ctx.moveTo(X(e),Y1-(big?14:8)); ctx.lineTo(X(e),Y1+(big?14:8)); ctx.stroke(); if(big){ ctx.fillStyle='#52514e'; ctx.font='11px system-ui'; ctx.textAlign='center'; ctx.fillText('10'+sup(e),X(e),Y1+30); ctx.fillStyle='#8a8884'; ctx.font='9px system-ui'; ctx.fillText(PREFIX[String(e)],X(e),Y1+43); ctx.textAlign='left'; } }
+  // marker : k + log10(m)
+  const pos=k+Math.log10(m); ctx.fillStyle='#eb6834'; ctx.beginPath(); ctx.moveTo(X(pos),Y1-22); ctx.lineTo(X(pos)-8,Y1-36); ctx.lineTo(X(pos)+8,Y1-36); ctx.closePath(); ctx.fill();
+  const label=`${frn(m,2)} × 10${sup(k)} m`; ctx.font='bold 12px system-ui'; ctx.textAlign='center'; ctx.fillText(label, Math.max(L+50,Math.min(R-50,X(pos))), Y1-42); ctx.textAlign='left';
+  // the big card
+  const value=m*Math.pow(10,k); const dec=spaced(decimal(m,k));
+  ctx.fillStyle='#f3f2ef'; ctx.fillRect(L,180,R-L,200);
+  ctx.fillStyle='#0b0b0b'; ctx.font='bold 26px system-ui'; ctx.fillText(`${frn(m,2)} × 10${sup(k)}`, L+20, 222); ctx.font='13px system-ui'; ctx.fillStyle='#52514e'; ctx.fillText('notation scientifique : une mantisse entre 1 et 10, fois une puissance de 10', L+20, 244);
+  ctx.fillStyle='#0b0b0b'; ctx.font=(dec.length>28?'bold 15px':'bold 20px')+' monospace'; ctx.fillText(dec+' m', L+20, 290); ctx.font='13px system-ui'; ctx.fillStyle='#52514e'; ctx.fillText(`écriture décimale : la virgule de la mantisse décalée de ${Math.abs(k)} rang${Math.abs(k)>1?'s':''} vers la ${k>=0?'droite':'gauche'}`, L+20, 312);
+  const ordre=m<Math.sqrt(10)?k:k+1; ctx.fillStyle='#0b0b0b'; ctx.font='14px system-ui'; ctx.fillText(`ordre de grandeur : 10${sup(ordre)}  (${m<Math.sqrt(10)?frn(m,2)+' est plus proche de 1 que de 10':frn(m,2)+' est plus proche de 10 que de 1 : on arrondit à 10'+sup(k+1)})`, L+20, 345);
+  const pk=Math.floor(k/3)*3; const rest=k-pk; ctx.fillText(`avec un préfixe : ${frn(m*Math.pow(10,rest),2)} ${PREFIX[String(pk)]==='—'?'m':PREFIX[String(pk)].split(' ')[1].replace('(','').replace(')','')+'m'}  (${PREFIX[String(pk)]==='—'?'mètre':PREFIX[String(pk)].split(' ')[0]+'mètre'})`, L+20, 368);
+  // the object
+  ctx.fillStyle='#2a78d6'; ctx.font='bold 14px system-ui'; ctx.fillText('à cette échelle : '+OBJ[String(k)], L, 410);
+  if($('lin').checked){ const Y2=480; ctx.fillStyle='#0b0b0b'; ctx.font='bold 13px system-ui'; ctx.fillText('la règle ordinaire, de 0 à 10¹⁵ m : presque tout s\'écrase à gauche', L, Y2-26); ctx.strokeStyle='#9a9893'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(L,Y2); ctx.lineTo(R,Y2); ctx.stroke(); for(let e=0;e<=15;e++){ const x=L+Math.pow(10,e)/1e15*(R-L); ctx.strokeStyle='#52514e'; ctx.beginPath(); ctx.moveTo(x,Y2-8); ctx.lineTo(x,Y2+8); ctx.stroke(); if(e>=14){ ctx.fillStyle='#52514e'; ctx.font='10px system-ui'; ctx.textAlign='center'; ctx.fillText('10'+sup(e),x,e===14?Y2-12:Y2+22); ctx.textAlign='left'; } } ctx.fillStyle='#52514e'; ctx.font='10px system-ui'; ctx.fillText('0, 10⁻¹⁵ … 10¹³ : tous ici', L, Y2+22); const xv=L+Math.min(1,value/1e15)*(R-L); ctx.fillStyle='#eb6834'; ctx.beginPath(); ctx.moveTo(xv,Y2-10); ctx.lineTo(xv-7,Y2-24); ctx.lineTo(xv+7,Y2-24); ctx.closePath(); ctx.fill(); }
+  $('read').innerHTML=`10${sup(k)} = ${k>=0?'1 suivi de '+k+' zéro(s)':'0, puis '+(-k-1)+' zéro(s), puis 1'}<br>le cran suivant, 10${sup(k+1)}, est <b>dix fois</b> plus grand ; 10${sup(k+3)} mille fois<br>log₁₀(${frn(m,2)} × 10${sup(k)}) = ${frn(pos,2)} : la position sur la règle du haut`;
+}
+$('k').oninput=draw; $('m').oninput=draw; $('lin').onchange=draw;
+document.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{ $('k').value=b.dataset.k; $('m').value=1; draw(); });
+draw();
+})();
+</script>
+</body>
+</html>

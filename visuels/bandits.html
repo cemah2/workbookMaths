@@ -52,7 +52,7 @@ kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-r
   <aside class="controls">
     <p class="hint">Trois machines, chacune rend 1 avec une probabilité cachée (0,6 · 0,5 · 0,35) et 0 sinon. À chaque tour tu choisis une machine (ou tu laisses une stratégie choisir), et tu regardes la moyenne observée, sa barre de confiance de Hoeffding, et le regret.</p>
     <div class="row"><button class="primary" data-m="0">tirer la machine 1</button><button class="primary" data-m="1">machine 2</button><button class="primary" data-m="2">machine 3</button></div>
-    <div class="ctl" style="margin-top:8px"><label>Stratégie automatique <span></span></label><select id="strat"><option value="greedy">gloutonne : toujours la meilleure moyenne observée</option><option value="eps">ε-gloutonne (ε = 0,1)</option><option value="ucb">UCB : moyenne + rayon de confiance</option><option value="unif">uniforme : chacune à son tour</option></select></div>
+    <div class="ctl" style="margin-top:8px"><label>Stratégie automatique <span></span></label><select id="strat"><option value="greedy">gloutonne : toujours la meilleure moyenne observée</option><option value="eps">ε-gloutonne (ε = 0,1)</option><option value="ucb">UCB : moyenne + rayon de confiance</option><option value="thompson">Thompson : un tirage dans chaque loi a posteriori Beta</option><option value="unif">uniforme : chacune à son tour</option></select></div>
     <div class="row"><button id="s1">1 tour</button><button id="s10">10 tours</button><button id="s100">100 tours</button><button id="reset">recommencer</button></div>
     <div class="ctl" style="margin-top:8px"><label class="chk"><input type="checkbox" id="truth"> montrer les vraies probabilités</label></div>
     <div class="ctl"><label>niveau des barres : δ <output id="d-out">0,05</output></label><input type="range" id="delta" min="0.01" max="0.5" step="0.01" value="0.05"></div>
@@ -69,6 +69,7 @@ kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-r
     <li>ε-gloutonne : 10 % de tirages au hasard garantissent qu'aucune machine n'est oubliée, mais ces 10 % coûtent pour toujours : le regret croît linéairement, à pente douce.</li>
     <li>Uniforme : les barres sont les plus étroites possible sur les trois bras (c'est l'idéal pour <b>estimer</b>), mais un tour sur trois va au pire bras : le dilemme exploration / exploitation n'a pas de solution gratuite.</li>
     <li>Monte δ à 0,5 : les barres se resserrent, UCB devient plus pressé et se trompe plus souvent. Descends-le à 0,01 : il explore plus longtemps. La largeur des barres est le réglage du courage.</li>
+    <li>Thompson tire, pour chaque machine, une valeur dans sa loi a posteriori Beta(1 + gains, 1 + pertes) (M04) et joue la plus grande : une machine peu tirée a une loi large, donc une chance d'être choisie ; une machine décevante et bien connue n'en a presque plus. Même optimisme qu'UCB, mais par le hasard : le regret reste logarithmique.</li>
   </ol>
 </section>
 <footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
@@ -86,7 +87,10 @@ function choose(){ const st=$('strat').value; const mean=i=>n[i]?s[i]/n[i]:0;
   if(st==='unif') return t%3;
   if(st==='eps'){ if(rnd()<0.1||n.some(k=>!k)) return n.some(k=>!k)?n.indexOf(0):Math.floor(rnd()*3); return argmax([0,1,2].map(mean)); }
   if(st==='ucb'){ if(n.some(k=>!k)) return n.indexOf(0); return argmax([0,1,2].map(i=>mean(i)+radius(n[i]))); }
+  if(st==='thompson'){ return argmax([0,1,2].map(i=>betaS(1+s[i],1+n[i]-s[i]))); }
   if(n.some(k=>!k)) return n.indexOf(0); return argmax([0,1,2].map(mean)); }
+function gammaS(k){ if(k<1){ return gammaS(k+1)*Math.pow(rnd(),1/k); } const d=k-1/3, c=1/Math.sqrt(9*d); for(;;){ let x,v; do{ x=Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd()); v=1+c*x; }while(v<=0); v=v*v*v; const u=rnd(); if(u<1-0.0331*x*x*x*x) return d*v; if(Math.log(u)<0.5*x*x+d*(1-v+Math.log(v))) return d*v; } }
+function betaS(a,b){ const x=gammaS(a), y=gammaS(b); return x/(x+y); }
 function argmax(a){ let b=0; a.forEach((v,i)=>{ if(v>a[b]) b=i; }); return b; }
 function draw(){
   $('d-out').textContent=fr(+$('delta').value,2);
@@ -110,7 +114,7 @@ function draw(){
   const last=hist.slice(-60); last.forEach(([m,r],i)=>{ const x=40+i*11, y=410; ctx.fillStyle=COLS[m]; ctx.strokeStyle=COLS[m]; ctx.lineWidth=1.5; if(r){ ctx.fillRect(x,y,9,18); } else { ctx.strokeRect(x+0.5,y+0.5,8,17); } });
   const tot=s[0]+s[1]+s[2];
   ctx.fillStyle='#0b0b0b'; ctx.font='13px system-ui'; ctx.fillText(`${t} tours, ${tot} gains (moyenne ${t?fr(tot/t,3):'—'} ; la meilleure machine aurait donné ${fr(Math.max(...P),2)} en moyenne)`, 40, 470);
-  const st=$('strat').value; const names={greedy:'gloutonne',eps:'ε-gloutonne',ucb:'UCB',unif:'uniforme'};
+  const st=$('strat').value; const names={greedy:'gloutonne',eps:'ε-gloutonne',ucb:'UCB',thompson:'Thompson',unif:'uniforme'};
   const ucbs=[0,1,2].map(i=>n[i]?(s[i]/n[i]+radius(n[i])):Infinity);
   ctx.fillStyle='#52514e'; ctx.font='12px system-ui'; ctx.fillText(`stratégie ${names[st]} · bornes supérieures UCB : ${ucbs.map(u=>isFinite(u)?fr(u,2):'∞').join(' · ')}`, 40, 495);
   $('read').innerHTML=`tours : <b>${t}</b> · gains : <b>${tot}</b><br>regret cumulé : <b>${fr(regret[regret.length-1],2)}</b><br>moyennes observées : ${[0,1,2].map(i=>n[i]?fr(s[i]/n[i],3):'—').join(' · ')}<br><span class="hint">rayon = √(ln(2/δ) / 2n) (Hoeffding, M11 §6)</span>`;

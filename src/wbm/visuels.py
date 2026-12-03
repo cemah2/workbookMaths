@@ -95,6 +95,10 @@ CATALOGUE: dict[str, tuple[str, tuple[str, ...], str]] = {
                         "les cinq essais du vélo, une température demandée, les poids softmax, la courbe de prévision selon h"),
     "shapley": ("La valeur de Shapley à trois joueurs : ordres d'arrivée et contributions marginales", ("MB6", "R4", "R8"),
                 "le concert de la fiche, v(S) éditable, les six ordres, le télescopage, φ, jeu additif, joueur nul, vote pondéré"),
+    "ordres_de_grandeur": ("Les ordres de grandeur : une règle graduée par puissances de 10", ("R1", "R6", "M05a"),
+                           "un curseur sur l'exposant, un sur la mantisse : notation scientifique, écriture décimale, préfixe, un objet par puissance de 10"),
+    "bootstrap": ("Le bootstrap : rééchantillonner avec remise, sous les yeux", ("M02c", "M08", "M11"),
+                  "vingt temps de réponse, des rééchantillons tirés un à un, la distribution bootstrap d'une statistique, l'erreur type, l'intervalle à 95 %"),
 }
 
 

@@ -145,7 +145,7 @@ def test_idea_diagrams_are_fresh_and_embedded():
     import schemas
 
     diagrams = schemas.all_schemas()
-    assert len(diagrams) == 4, len(diagrams)
+    assert len(diagrams) == 5, len(diagrams)
     for name, (path, text) in diagrams.items():
         assert path.exists(), f"{name}: schéma absent ({path.relative_to(ROOT)})"
         assert path.read_text(encoding="utf-8") == text, f"{name}: schéma périmé : python tools/visuels/schemas.py"

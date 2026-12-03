@@ -37,7 +37,7 @@
 
 Parcours essentiel : tout sauf M06.Q4, M06.Q6, M06.R3, M06.2, M06.4, M06.7, M06.9 à M06.11, M06.13, M06.14, M06.E1, M06.18 à M06.20 et M06.22 à M06.26. L'inégalité de Jensen (§6) et la fin du §7 (longueur moyenne et entropie) se lisent en survol ; la divergence de Jensen-Shannon et les démonstrations sont hors parcours.
 
-🎞️ **Voir et manipuler.** Le §2 a une animation : l'entropie d'une pièce truquée, de 0 à 1 bit, avec les deux informations pondérées qui la composent. Un explorateur interactif : [`visuels/entropie.html`](../../visuels/entropie.html) (deux lois p et q à régler : le coût en bits de chaque issue, H(p), H(p, q), KL(p‖q) et sa positivité). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("entropie")`. Sa liste « À observer » se fait après le §4.
+🎞️ **Voir et manipuler.** Deux animations : l'entropie d'une pièce truquée, de 0 à 1 bit, avec les deux informations pondérées qui la composent (§2), et l'arbre d'un code préfixe qui se remplit mot après mot jusqu'à ce que la somme de Kraft atteigne 1 (§7). Un explorateur interactif : [`visuels/entropie.html`](../../visuels/entropie.html) (deux lois p et q à régler : le coût en bits de chaque issue, H(p), H(p, q), KL(p‖q) et sa positivité). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("entropie")`. Sa liste « À observer » se fait après le §4.
 
 ## Lecture conseillée : MacKay (facultatif)
 
@@ -327,6 +327,10 @@ Pour faire mieux, un code de **longueur variable** adapte la longueur de chaque 
 On range les mots d'un code binaire dans un **arbre** : chaque bit choisit une branche (0 d'un côté, 1 de l'autre), et un mot est un chemin qui part de la racine. Le code est préfixe exactement quand aucun mot n'est sur le chemin d'un autre, c'est-à-dire quand tous les mots sont des **feuilles**.
 
 ![L'arbre du code préfixe {00, 01, 10, 110, 111} : chaque mot est une feuille ; un mot de longueur ℓ « possède » la part 2^(−ℓ) de l'intervalle [0, 1], et ces parts ne se chevauchent pas](figures/arbre_code.png)
+
+![Animation : l'arbre binaire du code se remplit mot après mot, 00, 01, 10, 110, 111 ; chaque mot allume une feuille et prend, dans le segment [0, 1] en dessous, la part 2^(−ℓ) de sa longueur, 1/4, 1/4, 1/4, 1/8, 1/8 ; la somme de Kraft monte à 1, et un sixième mot ne trouve plus de place](figures/code_prefixe.gif)
+
+🧭 **Image mentale.** Un code préfixe, c'est **un partage du segment [0, 1]** : un mot de longueur ℓ en réserve la part 2^(−ℓ), et deux mots ne peuvent pas se partager la même part, sinon l'un commencerait l'autre. L'inégalité de Kraft dit seulement que les parts tiennent dans le segment ; un code optimal le remplit, et donne les parts les plus grandes (les mots les plus courts) aux issues les plus probables : c'est l'entropie qui fixe la longueur moyenne (§7).
 
 ### L'inégalité de Kraft
 

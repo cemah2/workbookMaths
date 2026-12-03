@@ -5,8 +5,8 @@
     python tools/visuels/schemas.py --check   # exit 1 if one is out of date (infrastructure test)
 
 A « schéma d'idée » is a drawing that cannot be generated from the syllabus (unlike the chapter cards) and that is
-not a figure of an example (unlike the PNG figures): it shows how to *think* a notion. Four of them, from
-``docs/AMELIORATION.md`` §3 : the logical square (R4), one table read three ways (M03), one matrix seen four ways
+not a figure of an example (unlike the PNG figures): it shows how to *think* a notion. Five of them, from
+``docs/AMELIORATION.md`` §3 : a machine inside a machine (R3), the logical square (R4), one table read three ways (M03), one matrix seen four ways
 (M09a), kernel / image / rank in one picture (M12a). Deterministic SVG (no date), so that a test can check freshness.
 """
 
@@ -189,7 +189,35 @@ def noyau_image_rang(fig):
             "r = n ⇔ noyau nul ⇔ f injective ;  r = m ⇔ f surjective.", ha="center", fontsize=8.5, color="#52514e")
 
 
+# ------------------------------------------------------------------ R3 : a machine inside a machine
+def machine_dans_machine(fig):
+    ax = fig.add_subplot()
+    bare(ax)
+    ax.set_title("Composer, c'est brancher une machine à la sortie d'une autre : l'ordre compte", fontsize=11)
+
+    def machine(x, y, text):
+        plus = "ajouter" in text
+        box(ax, x, y - 0.075, 0.19, 0.15, text, fc="#e3edfa" if plus else "#fde7df", ec=BLUE if plus else ORANGE, fs=10)
+
+    def chain(y, first, second, mid, out, col, frame_text):
+        ax.add_patch(FancyBboxPatch((0.14, y - 0.14), 0.56, 0.3, boxstyle="round,pad=0.02", fill=False, ec=col, lw=1, ls="--"))
+        ax.text(0.42, y + 0.19, frame_text, ha="center", fontsize=9.5, color=col, fontweight="bold")
+        ax.text(0.06, y, "x = 1", ha="center", va="center", fontsize=12)
+        arrow(ax, (0.09, y), (0.17, y), color=GREY)
+        machine(0.17, y, first)
+        arrow(ax, (0.36, y), (0.48, y), color=GREY)
+        ax.text(0.42, y + 0.025, mid, ha="center", va="bottom", fontsize=9, color="#52514e")
+        machine(0.48, y, second)
+        arrow(ax, (0.67, y), (0.76, y), color=GREY)
+        ax.text(0.77, y, out, va="center", fontsize=11, color=col, fontweight="bold")
+
+    chain(0.66, "g : ajouter 4", "f : prendre l'inverse", "5", "1/(x + 4) = 1/5", BLUE, "f ∘ g : g d'abord, puis f  —  une seule machine, x ↦ 1/(x + 4)")
+    chain(0.26, "f : prendre l'inverse", "g : ajouter 4", "1", "1/x + 4 = 5", ORANGE, "g ∘ f : f d'abord, puis g  —  une autre machine, x ↦ 1/x + 4")
+    ax.text(0.5, 0.02, "(f ∘ g)(x) = f(g(x)) se lit de droite à gauche : la machine la plus proche de x travaille la première. "
+            "Même entrée, 1 : sorties 1/5 et 5.", ha="center", fontsize=8.5, color="#52514e")
+
 SCHEMAS = [
+    ("R3", "schema_machine_dans_machine", (8.6, 4.4), machine_dans_machine),
     ("R4", "schema_carre_logique", (8.4, 4.8), carre_logique),
     ("M03", "schema_trois_lectures", (10.0, 3.9), table_trois_lectures),
     ("M09a", "schema_quatre_facons", (9.0, 6.6), matrice_quatre_facons),
