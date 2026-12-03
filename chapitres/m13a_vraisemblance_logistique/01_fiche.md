@@ -32,6 +32,8 @@
 
 Parcours essentiel : tout sauf Q7, Q8, M13a.4, M13a.9, M13a.12, M13a.16, M13a.17, M13a.19, M13a.20, M13a.E1, M13a.E2, M13a.27 et M13a.29 à M13a.31. Le §7 s'y lit sans exercice.
 
+🎞️ **Voir et manipuler.** Deux explorateurs interactifs : [`visuels/softmax.html`](../../visuels/softmax.html) et [`visuels/entropie.html`](../../visuels/entropie.html) (cinq scores, la température, l'invariance par translation, top-k et top-p; la log-loss vue comme une cross-entropy : p certaine, q qui se trompe). Ouvre-les dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("softmax")`, `wbm.visuel("entropie")`. Les deux listes « À observer » se font après le §4.
+
 ## Guide de lecture de MML
 
 *Mathematics for Machine Learning* (MML) a déjà été lu pour ce chapitre en M04 : sa **§8.3**, *Parameter Estimation*, se relit maintenant avec un autre regard.

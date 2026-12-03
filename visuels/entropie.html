@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entropie, cross-entropy et divergence KL — workbookMaths · M06</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+.sl{display:grid;grid-template-columns:22px 1fr 48px;gap:6px;align-items:center;font-size:.9rem;margin:3px 0}
+.sl output{text-align:right;font-variant-numeric:tabular-nums}
+.p .sl input{accent-color:var(--blue)} .q .sl input{accent-color:var(--orange)}
+h3{font-size:.95rem;margin:10px 0 2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Entropie, cross-entropy et divergence KL : combien de bits pour coder une surprise ?</h1>
+  <p class="lead">Quatre issues (une météo : soleil, nuages, pluie, neige). <b>p</b> est la vraie loi, <b>q</b> celle que ton modèle croit. Chaque issue coûte −log₂ q(i) bits si on la code selon q ; la <b>cross-entropy</b> (<i>entropie croisée</i>) H(p, q) est le coût moyen quand la réalité suit p. Elle vaut au moins H(p) : l'excédent est la <b>divergence KL</b>.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/m06_information/01_fiche.md">M06 §1 à §5</a> (information, entropie, cross-entropy, KL, Jensen) · <a href="../chapitres/m13a_vraisemblance_logistique/01_fiche.md">M13a</a> (la log-loss est une cross-entropy) · <a href="../chapitres/m25a_gaussienne/01_fiche.md">M25a</a> (KL entre gaussiennes).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="520"></canvas></div>
+  <aside class="controls">
+    <div class="p"><h3>p, la vraie loi <span class="hint">(renormalisée à 1)</span></h3>
+      <div class="sl"><span>☀️</span><input type="range" id="p0" min="0" max="1" step="0.005" value="0.5"><output id="p0o"></output></div>
+      <div class="sl"><span>☁️</span><input type="range" id="p1" min="0" max="1" step="0.005" value="0.25"><output id="p1o"></output></div>
+      <div class="sl"><span>🌧️</span><input type="range" id="p2" min="0" max="1" step="0.005" value="0.125"><output id="p2o"></output></div>
+      <div class="sl"><span>❄️</span><input type="range" id="p3" min="0" max="1" step="0.005" value="0.125"><output id="p3o"></output></div>
+    </div>
+    <div class="q"><h3>q, la loi du modèle</h3>
+      <div class="sl"><span>☀️</span><input type="range" id="q0" min="0.005" max="1" step="0.005" value="0.25"><output id="q0o"></output></div>
+      <div class="sl"><span>☁️</span><input type="range" id="q1" min="0.005" max="1" step="0.005" value="0.25"><output id="q1o"></output></div>
+      <div class="sl"><span>🌧️</span><input type="range" id="q2" min="0.005" max="1" step="0.005" value="0.25"><output id="q2o"></output></div>
+      <div class="sl"><span>❄️</span><input type="range" id="q3" min="0.005" max="1" step="0.005" value="0.25"><output id="q3o"></output></div>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="primary" id="qeqp">q ← p</button><button id="unif">q uniforme</button><button id="punif">p uniforme</button><button id="pcert">p certaine</button></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Clique « q ← p » : la KL tombe à 0 et H(p, q) = H(p). Avec p = (1/2, 1/4, 1/8, 1/8), H(p) = 1,75 bit : c'est la longueur moyenne du code 0, 10, 110, 111 (M06 §5, Kraft).</li>
+    <li>« p uniforme » : H(p) = 2 bits, le maximum pour 4 issues. L'entropie mesure l'<b>incertitude</b> : rien n'est plus incertain qu'une loi plate.</li>
+    <li>« p certaine » : H(p) = 0. Puis baisse q(☀️) : H(p, q) = −log₂ q(☀️) explose quand q(☀️) → 0. <b>Être sûr et se tromper coûte sans limite</b> : c'est pour cela que la log-loss punit si fort une prédiction confiante et fausse (M13a).</li>
+    <li>La KL n'est pas symétrique : note KL(p‖q), échange les rôles (mets p ← ancienne q, q ← ancienne p) et compare. Les deux nombres diffèrent.</li>
+    <li>Regarde les barres du bas : la contribution p(i) · log₂(p(i)/q(i)) peut être négative pour une issue, mais la <b>somme</b> ne l'est jamais (inégalité de Jensen, M06 §4).</li>
+    <li>Une issue de p nulle ne coûte rien, même si q lui donne du poids : la KL ne regarde que ce qui arrive vraiment.</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=3)=>Number.isFinite(v)?v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}):'∞';
+const EMO=['☀️','☁️','🌧️','❄️'];
+const log2=x=>Math.log(x)/Math.LN2;
+function get(prefix){ const raw=[0,1,2,3].map(i=>+$(prefix+i).value); const s=raw.reduce((a,b)=>a+b,0)||1; return raw.map(v=>v/s); }
+function draw(){
+  const p=get('p'), q=get('q');
+  [0,1,2,3].forEach(i=>{ $('p'+i+'o').textContent=fr(p[i],3); $('q'+i+'o').textContent=fr(q[i],3); });
+  const Hp=-p.reduce((a,pi)=>a+(pi>0?pi*log2(pi):0),0);
+  const Hpq=-p.reduce((a,pi,i)=>a+(pi>0?pi*log2(q[i]):0),0);
+  const kl=Hpq-Hp, contrib=p.map((pi,i)=>pi>0?pi*log2(pi/q[i]):0);
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  const cols=4, gw=W/cols;
+  // panel 1: p and q bars
+  title('les deux lois : p (bleu) et q (orange)', 14, 18);
+  [0,1,2,3].forEach(i=>{ const cx=40+i*gw; const h1=p[i]*120, h2=q[i]*120; ctx.fillStyle='#2a78d6'; ctx.fillRect(cx, 150-h1, 50, h1); ctx.fillStyle='#eb6834'; ctx.fillRect(cx+56, 150-h2, 50, h2); ctx.fillStyle='#0b0b0b'; ctx.font='18px system-ui'; ctx.fillText(EMO[i], cx+40, 172); ctx.font='11.5px system-ui'; ctx.fillStyle='#2a78d6'; ctx.fillText(fr(p[i],2), cx+8, 146-h1); ctx.fillStyle='#eb6834'; ctx.fillText(fr(q[i],2), cx+64, 146-h2); });
+  baseline(150);
+  // panel 2: code lengths −log2 q and −log2 p
+  title('le coût d\'une issue : −log₂ q(i) bits (orange) ; −log₂ p(i), le coût idéal (bleu)', 14, 205);
+  const cap=8;
+  [0,1,2,3].forEach(i=>{ const cx=40+i*gw; const lp=p[i]>0?-log2(p[i]):cap, lq=-log2(q[i]); const h1=Math.min(lp,cap)/cap*110, h2=Math.min(lq,cap)/cap*110; ctx.fillStyle='rgba(42,120,214,.55)'; ctx.fillRect(cx, 330-h1, 50, h1); ctx.fillStyle='rgba(235,104,52,.75)'; ctx.fillRect(cx+56, 330-h2, 50, h2); ctx.fillStyle='#0b0b0b'; ctx.font='11.5px system-ui'; ctx.fillText(p[i]>0?fr(lp,2):'—', cx+8, 326-h1); ctx.fillText(fr(lq,2)+(lq>cap?' ↑':''), cx+60, 326-h2); });
+  baseline(330);
+  // panel 3: contributions to KL
+  title('contribution de chaque issue à la KL : p(i) · log₂(p(i) / q(i))', 14, 365);
+  const cmax=Math.max(0.5,...contrib.map(Math.abs));
+  [0,1,2,3].forEach(i=>{ const cx=40+i*gw; const h=contrib[i]/cmax*55; ctx.fillStyle=contrib[i]>=0?'#1baf7a':'#e34948'; ctx.fillRect(cx+20, h>=0?440-h:440, 66, Math.abs(h)); ctx.fillStyle='#0b0b0b'; ctx.font='11.5px system-ui'; ctx.fillText(fr(contrib[i],3), cx+30, h>=0?436-h:440+Math.abs(h)+12); });
+  ctx.strokeStyle='#9a9893'; ctx.beginPath(); ctx.moveTo(30,440); ctx.lineTo(W-20,440); ctx.stroke();
+  ctx.font='bold 13px system-ui'; ctx.fillStyle='#0b0b0b'; ctx.fillText(`somme = KL(p‖q) = ${fr(kl,3)} bit ≥ 0`, 30, 505);
+  $('read').innerHTML=`H(p) = <b>${fr(Hp,3)}</b> bit<br>H(p, q) = <b>${fr(Hpq,3)}</b> bit<br>KL(p‖q) = H(p, q) − H(p) = <b>${fr(kl,3)}</b> bit<br><span class="hint">H(p) ≤ H(p, q) : coder avec la mauvaise loi coûte toujours plus</span>`;
+}
+function title(t,x,y){ ctx.fillStyle='#52514e'; ctx.font='12.5px system-ui'; ctx.fillText(t,x,y); }
+function baseline(y){ ctx.strokeStyle='#9a9893'; ctx.beginPath(); ctx.moveTo(30,y); ctx.lineTo(W-20,y); ctx.stroke(); }
+[0,1,2,3].forEach(i=>{ $('p'+i).oninput=draw; $('q'+i).oninput=draw; });
+$('qeqp').onclick=()=>{ const p=get('p'); [0,1,2,3].forEach(i=>$('q'+i).value=Math.max(0.005,p[i])); draw(); };
+$('unif').onclick=()=>{ [0,1,2,3].forEach(i=>$('q'+i).value=0.25); draw(); };
+$('punif').onclick=()=>{ [0,1,2,3].forEach(i=>$('p'+i).value=0.25); draw(); };
+$('pcert').onclick=()=>{ [0,1,2,3].forEach(i=>$('p'+i).value=i?0:1); draw(); };
+draw();
+})();
+</script>
+</body>
+</html>

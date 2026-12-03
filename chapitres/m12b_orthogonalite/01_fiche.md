@@ -33,6 +33,8 @@
 
 Parcours essentiel : tout sauf M12b.Q7, M12b.Q8, M12b.5, M12b.8, M12b.11 à M12b.13, M12b.15, M12b.20 à M12b.22, M12b.E1, M12b.E2, M12b.26, M12b.27, M12b.29 et M12b.31 à M12b.33. La décomposition QR (§7) et le produit scalaire de fonctions (§8) se lisent en survol ; le chapitre 12 de workbookIA n'en a pas besoin.
 
+🎞️ **Voir et manipuler.** Un explorateur interactif : [`visuels/produit_scalaire.html`](../../visuels/produit_scalaire.html) (la projection d'un vecteur sur un autre, le reste orthogonal, le point le plus proche). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("produit_scalaire")`. Point 3 de sa liste « À observer » : la projection du §4, en dimension 2.
+
 ## Guide de lecture de MML
 
 *Mathematics for Machine Learning* (MML) consacre son chapitre 3, *Analytic Geometry*, à ce chapitre (ses §3.1, §3.3 et §3.4, normes, distances et angles, ont été lus en M07) :

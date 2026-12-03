@@ -35,6 +35,8 @@ Le chapitre a deux moitiés. Les §1 à §4 (les rotations) se lisent dans l'ord
 
 Parcours essentiel : tout sauf MB3.9, MB3.12, MB3.18, MB3.21 et MB3.22 (l'énoncé de l'équivariance, au §6, en fait partie ; sa démonstration, ∂ MB3.9, non).
 
+🎞️ **Voir et manipuler.** Un explorateur interactif : [`visuels/softmax.html`](../../visuels/softmax.html) (la saturation d'une softmax quand les scores s'écartent, et le rôle d'une température, donc du 1/√d). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("softmax")`. Point 6 de sa liste « À observer », après le §7.
+
 ## Guide de lecture de MML
 
 MML §3.9 (*Rotations*) donne des définitions et des matrices : il lit les images de $\mathbf{e}_1$ et $\mathbf{e}_2$ sur une figure et énonce le §3.9.4 en renvoyant aux matrices orthogonales de son §3.4 ((3.31)-(3.32)) ; il ne démontre ni les formules d'addition ni la commutativité dans le plan, que la fiche démontre. Lis-le en deux fois.

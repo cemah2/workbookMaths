@@ -32,6 +32,8 @@
 
 Parcours essentiel : tout sauf M07.Q6, M07.R3, M07.9 à M07.11, M07.13, M07.15, M07.18, M07.20 à M07.22, M07.E1, M07.28 et M07.30 à M07.35. La silhouette et k-means++ (fin du §6) se lisent en survol ; les démonstrations de l'inégalité triangulaire et de la baisse de l'inertie sont hors parcours.
 
+🎞️ **Voir et manipuler.** Un explorateur interactif : [`visuels/produit_scalaire.html`](../../visuels/produit_scalaire.html) (produit scalaire, angle, similarité cosinus, projection et demi-plan, en dimension 2 ; les formules du chapitre sont les mêmes en dimension n). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("produit_scalaire")`. Sa liste « À observer » se fait après le §5.
+
 ## Guide de lecture de MML
 
 *Mathematics for Machine Learning* (MML) consacre son chapitre 3, *Analytic Geometry*, à la géométrie des vecteurs. Ce chapitre en lit le début, en trois fois :

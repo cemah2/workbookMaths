@@ -33,6 +33,8 @@
 
 Parcours essentiel : tout sauf M09a.Q4, M09a.R3, M09a.4, M09a.6, M09a.10, M09a.12, M09a.14, M09a.16, M09a.18, M09a.20 à M09a.23, M09a.E1, M09a.28 et M09a.31 à M09a.36. Le coût des parenthèses (fin du §3), l'inverse $3 \times 3$ par Gauss-Jordan (§7) et le lien entre rang et solutions (fin du §8) se lisent en survol.
 
+🎞️ **Voir et manipuler.** Un explorateur interactif : [`visuels/matrice_2x2.html`](../../visuels/matrice_2x2.html) (une matrice 2 × 2 comme transformation du plan : colonnes à faire glisser, quadrillage, carré unité et déterminant, matrices singulières). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("matrice_2x2")`. Sa liste « À observer » (points 1 et 2) se fait après le §6 ; les points sur les vecteurs propres attendent M12c.
+
 ## Guide de lecture de MML
 
 *Mathematics for Machine Learning* (MML) ouvre son chapitre 2, *Linear Algebra*, exactement sur les notions de ce chapitre :

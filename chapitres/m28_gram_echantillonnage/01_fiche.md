@@ -41,6 +41,8 @@ Parcours essentiel : tout sauf M28.8, M28.9, M28.E1, M28.13, M28.18 et M28.19.
 
 Vocabulaire anglais de ce chapitre : *Gram matrix*, *second-moment matrix*, *classical multidimensional scaling*, *double centering*, *Euclidean distance matrix*, *configuration*, *up to an isometry*, *gradient ascent*, *normalized gradient*, *root mean square*, *sign gradient*, *projected gradient ascent*, *box constraints*, *frozen coordinates*, *power iteration*, *total variation*, *graph Laplacian*, *diffusion*, *critical step size*, *spatial frequency*, *period*, *phase*, *Nyquist frequency*, *aliasing*, *checkerboard*, *low-pass filter*, *gain*, *discrete Fourier transform*, *temperature*, *tempered distribution*, *top-k sampling*, *nucleus sampling*, *highest-probability set*, *truncation*, *total variation distance*, *eventually periodic*, *preperiod*, *cycle length*, *cycle detection*, *tortoise and hare*, *greedy decoding*.
 
+🎞️ **Voir et manipuler.** Un explorateur interactif : [`visuels/softmax.html`](../../visuels/softmax.html) (la température, top-k et top-p sur cinq scores). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("softmax")`. Sa liste « À observer » (points 2 et 4) se fait après le §5.
+
 ## Objectifs d'apprentissage
 
 À la fin du chapitre, tu sais :

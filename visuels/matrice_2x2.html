@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une matrice 2 × 2 vue comme une transformation du plan — workbookMaths · M09a, M12a, M12c</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+/* specific */
+.matrix{display:grid;grid-template-columns:auto 1fr 1fr auto;align-items:center;gap:4px 6px;margin:6px 0}
+.matrix .br{font-size:2.6rem;font-weight:200;line-height:1}
+.matrix input{width:100%;font:inherit;font-size:1rem;text-align:center;padding:4px;border:1px solid #cfcdc6;border-radius:6px}
+.legend{font-size:.85rem;color:var(--muted);margin-top:4px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Une matrice 2 × 2 est une transformation du plan</h1>
+  <p class="lead">Les deux colonnes de <b>A</b> sont les images de e₁ et e₂ : <b>fais-les glisser</b> (les poignées bleue et orange), ou tape les coefficients. Le quadrillage, le carré unité et le cercle unité suivent. Le vecteur noir x se déplace aussi : compare x et Ax.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/m09a_matrices/01_fiche.md">M09a</a> (produit, déterminant, inverse) · <a href="../chapitres/m12a_espaces_vectoriels/01_fiche.md">M12a</a> (application linéaire, noyau, image, rang) · <a href="../chapitres/m12c_valeurs_propres/01_fiche.md">M12c</a> (valeurs et vecteurs propres) · <a href="../chapitres/m12d_svd_acp/01_fiche.md">M12d</a> (l'ellipse et la SVD).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="700" height="700"></canvas></div>
+  <aside class="controls">
+    <div class="matrix">
+      <span class="br">(</span><input id="a" type="number" step="0.1" value="1"><input id="b" type="number" step="0.1" value="2"><span class="br">)</span>
+      <span class="br">(</span><input id="c2" type="number" step="0.1" value="3"><input id="d" type="number" step="0.1" value="2"><span class="br">)</span>
+    </div>
+    <div class="legend">A = (a b ; c d). Colonne 1 = A e₁ = (a, c) <span class="sw" style="background:#2a78d6"></span> ; colonne 2 = A e₂ = (b, d) <span class="sw" style="background:#eb6834"></span>.</div>
+    <div class="ctl">
+      <label>Exemples <span></span></label>
+      <select id="preset">
+        <option value="1,2,3,2">A = (1 2 ; 3 2), λ = 4 et −1 (fiche M12c)</option>
+        <option value="2,0,0,0.5">diagonale (2, 0,5) : étirer les axes</option>
+        <option value="rot">rotation de 30°</option>
+        <option value="1,1,0,1">cisaillement (1 1 ; 0 1)</option>
+        <option value="2,3,3,10">symétrique (2 3 ; 3 10), λ = 11 et 1</option>
+        <option value="0,1,1,0">symétrie par rapport à y = x</option>
+        <option value="0.5,0.5,0.5,0.5">projection sur y = x (rang 1)</option>
+        <option value="3,6,1,2">singulière (3 6 ; 1 2) : det = 0</option>
+        <option value="0,-1,1,0">rotation de 90° : pas de vecteur propre réel</option>
+      </select>
+    </div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="eig" checked> droites et vecteurs propres (si réels)</label></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="circle" checked> cercle unité → ellipse</label></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="gridchk" checked> quadrillage transformé</label></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="anim"> animer : de l'identité à A</label></div>
+    <div class="ctl" id="tctl" style="display:none"><label>t <output id="t-out">1,00</output></label><input type="range" id="t" min="0" max="1" step="0.01" value="1"></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li><b>Les colonnes.</b> Tire la poignée bleue : seule l'image de e₁ bouge, et tout le quadrillage suit. Une application linéaire est entièrement décidée par les images de la base (M12a).</li>
+    <li><b>Le déterminant.</b> L'aire du parallélogramme (le carré unité transformé) vaut |det A|. Rends-le négatif : le parallélogramme s'est « retourné » (l'orientation change, le bleu passe à droite de l'orange). Rends-le nul : le plan s'écrase sur une droite, l'image a la dimension 1, le noyau n'est plus réduit à 0 : A n'est pas inversible.</li>
+    <li><b>Les vecteurs propres.</b> Avec A = (1 2 ; 3 2), place x sur la droite pointillée : Ax reste sur la droite, multiplié par 4 (ou par −1 sur l'autre). Partout ailleurs, Ax tourne par rapport à x.</li>
+    <li><b>Symétrique.</b> Choisis (2 3 ; 3 10) : les deux droites propres sont <b>perpendiculaires</b>, et ce sont les axes de l'ellipse. Pour (1 2 ; 3 2), ce n'est plus vrai : les axes de l'ellipse (les vecteurs singuliers, M12d) ne sont pas les vecteurs propres.</li>
+    <li><b>Rotation de 90°.</b> Aucune droite n'est conservée : pas de valeur propre réelle (elles valent ±i). La rotation de 30° non plus.</li>
+    <li><b>Animer.</b> Coche « animer » et fais glisser t : la transformation (1 − t) I + t A se déploie. Le cisaillement glisse, la rotation tourne, la singulière s'écrase progressivement.</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=2)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+let A={a:1,b:2,c:3,d:2}, x=[1,0.5], t=1, drag=null;
+const S=W/11; // pixels per unit, range ±5.5
+const toPx=(u,v)=>[W/2+u*S, H/2-v*S], toXY=(px,py)=>[(px-W/2)/S, (H/2-py)/S];
+function M(){ // the matrix drawn: (1−t) I + t A
+  return [[1-t+t*A.a, t*A.b],[t*A.c, 1-t+t*A.d]];
+}
+const mul=(m,v)=>[m[0][0]*v[0]+m[0][1]*v[1], m[1][0]*v[0]+m[1][1]*v[1]];
+function line(p,q,color,w=1,dash=[]){ ctx.strokeStyle=color; ctx.lineWidth=w; ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(...toPx(...p)); ctx.lineTo(...toPx(...q)); ctx.stroke(); ctx.setLineDash([]); }
+function arrow(v,color,w=3,label){ const [x0,y0]=toPx(0,0),[x1,y1]=toPx(...v); ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=w; ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1); ctx.stroke(); const a=Math.atan2(y1-y0,x1-x0), L=10; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x1-L*Math.cos(a-0.4),y1-L*Math.sin(a-0.4)); ctx.lineTo(x1-L*Math.cos(a+0.4),y1-L*Math.sin(a+0.4)); ctx.closePath(); ctx.fill(); if(label){ ctx.font='bold 14px system-ui'; ctx.fillText(label, x1+8, y1-6); } }
+function eigen(m){ const tr=m[0][0]+m[1][1], det=m[0][0]*m[1][1]-m[0][1]*m[1][0], disc=tr*tr/4-det; if(disc<-1e-12) return null; const s=Math.sqrt(Math.max(0,disc)); const ls=[tr/2+s, tr/2-s]; return ls.map(l=>{ let v; const p=m[0][0]-l, q=m[0][1], r=m[1][0], u=m[1][1]-l; if(Math.abs(q)>1e-9||Math.abs(p)>1e-9) v=[-q,p]; else if(Math.abs(u)>1e-9||Math.abs(r)>1e-9) v=[-u,r]; else v=[1,0]; if(Math.hypot(...v)<1e-12) v=[1,0]; const n=Math.hypot(...v); v=[v[0]/n, v[1]/n]; if(v[Math.abs(v[0])>=Math.abs(v[1])?0:1]<0) v=[-v[0],-v[1]]; return {l, v}; }); }
+function draw(){
+  const m=M(); ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  // original grid (light)
+  for(let k=-6;k<=6;k++){ line([k,-6],[k,6],'#eeede9',1); line([-6,k],[6,k],'#eeede9',1); }
+  // transformed grid
+  if($('gridchk').checked) for(let k=-6;k<=6;k++){ line(mul(m,[k,-8]),mul(m,[k,8]),'rgba(42,120,214,.25)',1); line(mul(m,[-8,k]),mul(m,[8,k]),'rgba(235,104,52,.25)',1); }
+  line([-6,0],[6,0],'#9a9893',1.2); line([0,-6],[0,6],'#9a9893',1.2);
+  // unit square → parallelogram
+  const det=m[0][0]*m[1][1]-m[0][1]*m[1][0];
+  const P=[[0,0],[1,0],[1,1],[0,1]].map(p=>mul(m,p));
+  ctx.fillStyle = det>=0 ? 'rgba(27,175,122,.18)' : 'rgba(227,73,72,.18)'; ctx.beginPath(); P.forEach((p,i)=>{ const q=toPx(...p); i?ctx.lineTo(...q):ctx.moveTo(...q); }); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle='#52514e'; ctx.lineWidth=1; ctx.setLineDash([3,3]); ctx.beginPath(); [[0,0],[1,0],[1,1],[0,1]].forEach((p,i)=>{ const q=toPx(...p); i?ctx.lineTo(...q):ctx.moveTo(...q); }); ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
+  // circle → ellipse
+  if($('circle').checked){ ctx.strokeStyle='#bdbbb4'; ctx.lineWidth=1; ctx.beginPath(); for(let i=0;i<=120;i++){ const a=i/120*2*Math.PI; const q=toPx(Math.cos(a),Math.sin(a)); i?ctx.lineTo(...q):ctx.moveTo(...q);} ctx.stroke(); ctx.strokeStyle='#4a3aa7'; ctx.lineWidth=2; ctx.beginPath(); for(let i=0;i<=120;i++){ const a=i/120*2*Math.PI; const q=toPx(...mul(m,[Math.cos(a),Math.sin(a)])); i?ctx.lineTo(...q):ctx.moveTo(...q);} ctx.stroke(); }
+  // eigen lines
+  const eg=$('eig').checked?eigen(m):null;
+  if(eg){ eg.forEach(({l,v},i)=>{ line([-7*v[0],-7*v[1]],[7*v[0],7*v[1]],'#1baf7a',1.5,[6,5]); const q=toPx(3.9*v[0],3.9*v[1]); ctx.fillStyle='#1baf7a'; ctx.font='13px system-ui'; ctx.fillText(`λ = ${fr(l)}`, q[0]+6, q[1]-6); }); }
+  // columns
+  arrow(mul(m,[1,0]),'#2a78d6',3,'A e₁'); arrow(mul(m,[0,1]),'#eb6834',3,'A e₂');
+  // x and Ax
+  const Ax=mul(m,x); arrow(x,'#0b0b0b',2.5,'x'); arrow(Ax,'#7a7772',2.5,'A x');
+  // handles
+  [[mul(m,[1,0]),'#2a78d6'],[mul(m,[0,1]),'#eb6834'],[x,'#0b0b0b']].forEach(([p,c])=>{ const q=toPx(...p); ctx.fillStyle='#fff'; ctx.strokeStyle=c; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(q[0],q[1],7,0,7); ctx.fill(); ctx.stroke(); });
+  readout(m,det,eg,Ax);
+}
+function readout(m,det,eg,Ax){
+  const rank = Math.abs(det)>1e-9 ? 2 : (Math.abs(m[0][0])+Math.abs(m[0][1])+Math.abs(m[1][0])+Math.abs(m[1][1])>1e-9 ? 1 : 0);
+  const tr=m[0][0]+m[1][1];
+  let eigTxt;
+  if(eg){ eigTxt = `λ₁ = <b>${fr(eg[0].l)}</b>, v₁ ∝ (${fr(eg[0].v[0])} ; ${fr(eg[0].v[1])})<br>λ₂ = <b>${fr(eg[1].l)}</b>, v₂ ∝ (${fr(eg[1].v[0])} ; ${fr(eg[1].v[1])})`; }
+  else { const re=tr/2, im=Math.sqrt(det-tr*tr/4); eigTxt=`valeurs propres complexes : ${fr(re)} ± ${fr(im)} i (aucune droite conservée)`; }
+  const cross = x[0]*Ax[1]-x[1]*Ax[0], aligned = Math.abs(cross) < 0.03*Math.hypot(...x)*Math.hypot(...Ax)+1e-9;
+  $('read').innerHTML = `det A = <b>${fr(det)}</b> (aire ${fr(Math.abs(det))}, ${det<0?'orientation renversée':det===0?'plan écrasé':'orientation gardée'}) · trace = <b>${fr(tr)}</b> · rang <b>${rank}</b><br>${eigTxt}<br>x = (${fr(x[0])} ; ${fr(x[1])}) → A x = (${fr(Ax[0])} ; ${fr(Ax[1])})` + (aligned && Math.hypot(...x)>0.05 ? ' <b style="color:#1baf7a">— aligné : x est (presque) un vecteur propre</b>' : '');
+}
+function readInputs(){ A={a:+$('a').value||0, b:+$('b').value||0, c:+$('c2').value||0, d:+$('d').value||0}; draw(); }
+['a','b','c2','d'].forEach(id=>$(id).addEventListener('input', readInputs));
+function setA(a,b,c,d){ A={a,b,c,d}; $('a').value=+a.toFixed(3); $('b').value=+b.toFixed(3); $('c2').value=+c.toFixed(3); $('d').value=+d.toFixed(3); draw(); }
+$('preset').onchange=e=>{ const v=e.target.value; if(v==='rot'){ const th=Math.PI/6; setA(Math.cos(th),-Math.sin(th),Math.sin(th),Math.cos(th)); } else { const [a,b,c,d]=v.split(',').map(Number); setA(a,b,c,d); } };
+['eig','circle','gridchk'].forEach(id=>$(id).onchange=draw);
+$('anim').onchange=e=>{ $('tctl').style.display=e.target.checked?'':'none'; if(!e.target.checked){ t=1; $('t').value=1; $('t-out').textContent='1,00'; } draw(); };
+$('t').oninput=e=>{ t=+e.target.value; $('t-out').textContent=fr(t); draw(); };
+function pos(e){ const r=cv.getBoundingClientRect(); const src=e.touches?e.touches[0]:e; return [(src.clientX-r.left)*W/r.width,(src.clientY-r.top)*H/r.height]; }
+function down(e){ const [px,py]=pos(e); const m=M(); const cands=[['e1',mul(m,[1,0])],['e2',mul(m,[0,1])],['x',x]]; let best=null,bd=18; cands.forEach(([n,p])=>{ const q=toPx(...p); const d=Math.hypot(q[0]-px,q[1]-py); if(d<bd){bd=d;best=n;} }); drag=best; if(drag) e.preventDefault(); }
+function move(e){ if(!drag) return; const [u,v]=toXY(...pos(e)); const snap=w=>Math.round(w*10)/10; if(drag==='x'){ x=[u,v]; draw(); } else if(t===1){ if(drag==='e1'){ setA(snap(u),A.b,snap(v),A.d); } else { setA(A.a,snap(u),A.c,snap(v)); } } e.preventDefault(); }
+function up(){ drag=null; }
+cv.addEventListener('mousedown',down); window.addEventListener('mousemove',move); window.addEventListener('mouseup',up);
+cv.addEventListener('touchstart',down,{passive:false}); window.addEventListener('touchmove',move,{passive:false}); window.addEventListener('touchend',up);
+draw();
+})();
+</script>
+</body>
+</html>

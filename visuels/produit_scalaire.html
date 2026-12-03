@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produit scalaire, angle et projection — workbookMaths · R9, M07</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>Produit scalaire : un nombre qui dit si deux vecteurs « vont dans le même sens »</h1>
+  <p class="lead">Fais glisser les pointes de <b>u</b> (bleu) et <b>v</b> (orange). Le produit scalaire u · v = u₁v₁ + u₂v₂ = ‖u‖ ‖v‖ cos θ se lit de trois façons : par les coordonnées, par l'angle, et comme la longueur de la <b>projection</b> de v sur u multipliée par ‖u‖.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/r9_geometrie_vecteurs/01_fiche.md">R9 §4 à §6</a> (norme, produit scalaire, angle) · <a href="../chapitres/m07_vecteurs_rn/01_fiche.md">M07</a> (similarité cosinus, Cauchy-Schwarz, projection, hyperplans) · <a href="../chapitres/m12b_orthogonalite/01_fiche.md">M12b</a> (projections orthogonales).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="700" height="600"></canvas></div>
+  <aside class="controls">
+    <div class="ctl"><label class="chk"><input type="checkbox" id="proj" checked> la projection de v sur u</label></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="grid" checked> quadrillage et coordonnées</label></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="half" > le demi-plan u · x &gt; 0 (un classifieur linéaire)</label></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="unit"> normaliser u et v (similarité cosinus)</label></div>
+    <div class="row"><button id="orth">v ⟂ u</button><button id="same">v ∥ u</button><button id="opp">v = −u</button><button id="rnd">au hasard</button></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Tourne v autour de u : le produit scalaire est <b>positif</b> quand l'angle est aigu, <b>nul</b> à 90°, <b>négatif</b> au-delà. Le signe ne dépend que de l'angle, pas des longueurs.</li>
+    <li>Allonge v sans changer sa direction : u · v grandit proportionnellement, l'angle ne bouge pas. Coche « normaliser » : la similarité cosinus ne retient que l'angle. C'est elle qui compare deux embeddings de mots (MB2).</li>
+    <li>La projection (le point vert sur la droite de u) : sa longueur signée vaut (u · v)/‖u‖. C'est « ce que v a dans la direction de u ». Le reste, v − proj, est orthogonal à u : vérifie que son produit scalaire avec u vaut 0 dans le cadre.</li>
+    <li>Cauchy-Schwarz : |u · v| ≤ ‖u‖ ‖v‖, avec égalité seulement si v ∥ u. Essaie de dépasser 1 avec la similarité cosinus : impossible.</li>
+    <li>Coche « demi-plan » : la droite u · x = 0 (perpendiculaire à u) coupe le plan en deux. Un neurone sans biais décide exactement cela : u · x &gt; 0 ou non (M10, workbookIA 10). Tourne u : la frontière tourne avec lui.</li>
+    <li>En dimension n (M07), rien ne change : u · v = Σ uᵢvᵢ, cos θ = u · v / (‖u‖ ‖v‖). La figure, elle, n'est plus dessinable ; les formules restent.</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=2)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+let u=[3,1], v=[1,2.5], drag=null; const S=W/12;
+const toPx=(x,y)=>[W/2+x*S,H/2-y*S], toXY=(px,py)=>[(px-W/2)/S,(H/2-py)/S];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1], norm=a=>Math.hypot(a[0],a[1]);
+function arrow(vec,color,label,w=3){ const [x0,y0]=toPx(0,0),[x1,y1]=toPx(...vec); ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=w; ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1); ctx.stroke(); const a=Math.atan2(y1-y0,x1-x0),L=11; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x1-L*Math.cos(a-0.4),y1-L*Math.sin(a-0.4)); ctx.lineTo(x1-L*Math.cos(a+0.4),y1-L*Math.sin(a+0.4)); ctx.closePath(); ctx.fill(); if(label){ ctx.font='bold 15px system-ui'; ctx.fillText(label,x1+8,y1-8); } }
+function vecs(){ if(!$('unit').checked) return [u,v]; return [[u[0]/norm(u),u[1]/norm(u)],[v[0]/norm(v),v[1]/norm(v)]]; }
+function draw(){
+  const [U,V]=vecs(); ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  if($('grid').checked){ ctx.strokeStyle='#eeede9'; ctx.lineWidth=1; for(let k=-6;k<=6;k++){ const [px]=toPx(k,0),[,py]=toPx(0,k); ctx.beginPath(); ctx.moveTo(px,0); ctx.lineTo(px,H); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0,py); ctx.lineTo(W,py); ctx.stroke(); ctx.fillStyle='#8a8884'; ctx.font='11px system-ui'; if(k) { ctx.fillText(fr(k,0), px+3, H/2+13); ctx.fillText(fr(k,0), W/2+4, py-3); } } }
+  ctx.strokeStyle='#9a9893'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(0,H/2); ctx.lineTo(W,H/2); ctx.moveTo(W/2,0); ctx.lineTo(W/2,H); ctx.stroke();
+  const d=dot(U,V), nu=norm(U), nv=norm(V), cos=d/(nu*nv||1), th=Math.acos(Math.max(-1,Math.min(1,cos)))*180/Math.PI;
+  if($('half').checked){ // half-plane u·x > 0
+    const n=[U[0]/nu,U[1]/nu], t=[-n[1],n[0]]; ctx.fillStyle='rgba(42,120,214,.08)'; ctx.beginPath(); const far=20; const p1=toPx(t[0]*far,t[1]*far), p2=toPx(-t[0]*far,-t[1]*far), p3=toPx(-t[0]*far+n[0]*far,-t[1]*far+n[1]*far), p4=toPx(t[0]*far+n[0]*far,t[1]*far+n[1]*far); ctx.moveTo(...p1); ctx.lineTo(...p2); ctx.lineTo(...p3); ctx.lineTo(...p4); ctx.closePath(); ctx.fill(); ctx.strokeStyle='#2a78d6'; ctx.setLineDash([6,5]); ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(...toPx(t[0]*far,t[1]*far)); ctx.lineTo(...toPx(-t[0]*far,-t[1]*far)); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle='#2a78d6'; ctx.font='12.5px system-ui'; const lp=toPx(n[0]*4.5+t[0]*0.3,n[1]*4.5+t[1]*0.3); ctx.fillText('u · x > 0', lp[0], lp[1]); const ln=toPx(-n[0]*4.5,-n[1]*4.5); ctx.fillText('u · x < 0', ln[0], ln[1]); const l0=toPx(t[0]*4.8,t[1]*4.8); ctx.fillText('u · x = 0', l0[0], l0[1]); }
+  // angle arc
+  const a1=Math.atan2(U[1],U[0]), a2=Math.atan2(V[1],V[0]); ctx.strokeStyle='#4a3aa7'; ctx.lineWidth=1.5; ctx.beginPath(); const r=28; let s=a1,e=a2; let delta=e-s; while(delta>Math.PI) delta-=2*Math.PI; while(delta<-Math.PI) delta+=2*Math.PI; ctx.arc(W/2,H/2,r,-s,-(s+delta),delta>0); ctx.stroke(); const am=s+delta/2; ctx.fillStyle='#4a3aa7'; ctx.font='13px system-ui'; ctx.fillText(`θ = ${fr(th,1)}°`, W/2+Math.cos(am)*(r+14)-10, H/2-Math.sin(am)*(r+14)+5);
+  // projection
+  if($('proj').checked){ const k=d/(nu*nu); const P=[U[0]*k,U[1]*k]; ctx.strokeStyle='#bdbbb4'; ctx.setLineDash([4,4]); ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(...toPx(-U[0]*10,-U[1]*10)); ctx.lineTo(...toPx(U[0]*10,U[1]*10)); ctx.stroke(); ctx.strokeStyle='#1baf7a'; ctx.beginPath(); ctx.moveTo(...toPx(...V)); ctx.lineTo(...toPx(...P)); ctx.stroke(); ctx.setLineDash([]); ctx.strokeStyle='#1baf7a'; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(...toPx(0,0)); ctx.lineTo(...toPx(...P)); ctx.stroke(); const pp=toPx(...P); ctx.fillStyle='#1baf7a'; ctx.beginPath(); ctx.arc(pp[0],pp[1],5,0,7); ctx.fill(); ctx.font='12.5px system-ui'; ctx.fillText(`proj, longueur ${fr(d/nu)}`, pp[0]+8, pp[1]+16); // right angle mark
+    const n=[U[0]/nu,U[1]/nu], w=[(V[0]-P[0]),(V[1]-P[1])], nw=norm(w); if(nw>0.05){ const t=[w[0]/nw*0.25,w[1]/nw*0.25], m=[n[0]*0.25*Math.sign(k||1),n[1]*0.25*Math.sign(k||1)]; ctx.strokeStyle='#1baf7a'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(...toPx(P[0]+t[0],P[1]+t[1])); ctx.lineTo(...toPx(P[0]+t[0]-m[0],P[1]+t[1]-m[1])); ctx.lineTo(...toPx(P[0]-m[0],P[1]-m[1])); ctx.stroke(); } }
+  arrow(U,'#2a78d6','u'); arrow(V,'#eb6834','v');
+  [[U,'#2a78d6'],[V,'#eb6834']].forEach(([p,c])=>{ const q=toPx(...p); ctx.fillStyle='#fff'; ctx.strokeStyle=c; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(q[0],q[1],7,0,7); ctx.fill(); ctx.stroke(); });
+  const sign = d>0.01?'positif : angle aigu':d<-0.01?'négatif : angle obtus':'nul : orthogonaux';
+  const rest=[V[0]-U[0]*d/(nu*nu), V[1]-U[1]*d/(nu*nu)];
+  $('read').innerHTML=`u = (${fr(U[0])} ; ${fr(U[1])}), ‖u‖ = <b>${fr(nu)}</b><br>v = (${fr(V[0])} ; ${fr(V[1])}), ‖v‖ = <b>${fr(nv)}</b><br>u · v = ${fr(U[0])}×${fr(V[0])} + ${fr(U[1])}×${fr(V[1])} = <b>${fr(d)}</b><br>= ‖u‖ ‖v‖ cos θ = ${fr(nu)} × ${fr(nv)} × ${fr(cos,3)}<br>cos θ = <b>${fr(cos,3)}</b>, θ = <b>${fr(th,1)}°</b> — ${sign}<br>projection de v sur u : (u · v)/‖u‖ = <b>${fr(d/nu)}</b><br>(v − proj) · u = <b>${fr(dot(rest,U),3)}</b>`;
+}
+function pos(e){ const r=cv.getBoundingClientRect(); const s=e.touches?e.touches[0]:e; return [(s.clientX-r.left)*W/r.width,(s.clientY-r.top)*H/r.height]; }
+cv.addEventListener('mousedown',e=>{ const [px,py]=pos(e); const [U,V]=vecs(); const du=Math.hypot(...[toPx(...U)[0]-px,toPx(...U)[1]-py]), dv=Math.hypot(...[toPx(...V)[0]-px,toPx(...V)[1]-py]); drag = du<dv ? (du<25?'u':null) : (dv<25?'v':null); });
+window.addEventListener('mousemove',e=>{ if(!drag) return; let [x,y]=toXY(...pos(e)); x=Math.round(x*4)/4; y=Math.round(y*4)/4; if(Math.hypot(x,y)<0.25) return; if(drag==='u') u=[x,y]; else v=[x,y]; draw(); });
+window.addEventListener('mouseup',()=>drag=null);
+cv.addEventListener('touchstart',e=>{ const [px,py]=pos(e); const du=Math.hypot(toPx(...u)[0]-px,toPx(...u)[1]-py), dv=Math.hypot(toPx(...v)[0]-px,toPx(...v)[1]-py); drag=du<dv?'u':'v'; e.preventDefault(); },{passive:false});
+window.addEventListener('touchmove',e=>{ if(!drag) return; let [x,y]=toXY(...pos(e)); if(Math.hypot(x,y)<0.25) return; if(drag==='u') u=[x,y]; else v=[x,y]; draw(); e.preventDefault(); },{passive:false});
+window.addEventListener('touchend',()=>drag=null);
+['proj','grid','half','unit'].forEach(id=>$(id).onchange=draw);
+$('orth').onclick=()=>{ const n=norm(v); v=[-u[1]/norm(u)*n, u[0]/norm(u)*n]; draw(); };
+$('same').onclick=()=>{ const n=norm(v); v=[u[0]/norm(u)*n, u[1]/norm(u)*n]; draw(); };
+$('opp').onclick=()=>{ v=[-u[0],-u[1]]; draw(); };
+$('rnd').onclick=()=>{ const r=()=>Math.round((Math.random()*8-4)*4)/4||1; u=[r(),r()]; v=[r(),r()]; draw(); };
+draw();
+})();
+</script>
+</body>
+</html>

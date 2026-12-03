@@ -33,6 +33,8 @@ Les §1 et §2 forment un premier bloc (la courbure : la hessienne, Taylor, les 
 
 Parcours essentiel : tout sauf M19.Q8, M19.R3, M19.12, M19.13, M19.14, M19.15, M19.16, M19.17, M19.E1, M19.E2, M19.21, M19.22, M19.24, M19.27 et M19.28.
 
+🎞️ **Voir et manipuler.** Un explorateur interactif : [`visuels/descente_gradient.html`](../../visuels/descente_gradient.html) (la cuvette allongée du chapitre : règle l'allongement b/a et le pas η, et trouve le pas critique 2/λmax à la main avant de le lire). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("descente_gradient")`. Points 2, 3 et 6 de sa liste « À observer », après le §3.
+
 ## Guide de lecture de MML
 
 **MML §5.7 et §5.8** (*Higher-Order Derivatives*, *Linearization and Multivariate Taylor Series*) : lis-les **après le §1** de cette fiche et **avant le §2**. Le §5.7 définit la hessienne et ses notations ; le §5.8 écrit le développement de Taylor à plusieurs variables avec des tableaux à plusieurs indices (des *tensors*), et le termine par un exemple calculé jusqu'à l'ordre 3 ; le 📖 M19.16 te guide.

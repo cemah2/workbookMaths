@@ -7,19 +7,21 @@
 >>> X, y = wbm.synth.make_blobs(200)        # synthetic data
 >>> A = wbm.datasets.load_image("tasse")    # a public-domain photograph in grey levels (data/cards/)
 >>> mymath = wbm.load_mymath("learner")     # your own library (or "ref" in solutions)
+>>> wbm.visuel("descente_gradient")        # an interactive explorer of visuels/, inside the notebook
 >>> from wbm.nbtools import checked, same, run_pytest_group   # tools of the check cells
 
 The package is called ``wbm`` (not ``wb``) and the library ``mymath`` (not ``mylearn``), so that workbookMaths
 and workbookIA can be installed in the same environment.
 """
 
-from wbm import chapters, datasets, plot, synth
+from wbm import chapters, datasets, plot, synth, visuels
 from wbm._versions import __version__
 from wbm.checker import attempt, check, record
 from wbm.core import Config, by_mode, ensure, environment_report, get_device, is_colab, repo_root, seed_everything, setup, timer
 from wbm.impl import load_mymath
 from wbm import nbtools  # noqa: E402  (after wbm.checker, which it uses)
 from wbm.testing import run_pytest
+from wbm.visuels import visuel
 
 __all__ = [
     "__version__",
@@ -43,4 +45,6 @@ __all__ = [
     "datasets",
     "plot",
     "nbtools",
+    "visuels",
+    "visuel",
 ]

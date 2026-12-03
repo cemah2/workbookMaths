@@ -34,6 +34,8 @@ Si le test de positionnement t'a donné « tu peux sauter » pour R9, lis « L'e
 
 Parcours essentiel : tout sauf R9.Q7, R9.R3, R9.6, R9.11, R9.12, R9.18, R9.22 et R9.24.
 
+🎞️ **Voir et manipuler.** Un explorateur interactif : [`visuels/produit_scalaire.html`](../../visuels/produit_scalaire.html) (deux vecteurs à faire glisser : produit scalaire, angle, projection). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("produit_scalaire")`. Sa liste « À observer » se fait après le §6 (le dernier point, sur ℝⁿ, attend M07).
+
 ## Objectifs d'apprentissage
 
 À la fin du chapitre, tu sais :

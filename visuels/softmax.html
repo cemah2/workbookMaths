@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Softmax et température — workbookMaths · M13a, M28, MB3</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+.sl{display:grid;grid-template-columns:38px 1fr 44px;gap:6px;align-items:center;font-size:.9rem;margin:3px 0}
+.sl output{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header>
+  <h1>Softmax et température : des scores aux probabilités</h1>
+  <p class="lead">Cinq scores z (les « logits » d'un modèle, un par mot candidat). La softmax les transforme en probabilités : p(i) = e<sup>z(i)/T</sup> / Σ e<sup>z(j)/T</sup>. La <b>température</b> T aplatit (T grand) ou aiguise (T petit) la loi, sans changer l'ordre des scores.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/m13a_vraisemblance_logistique/01_fiche.md">M13a</a> (sigmoïde, softmax, log-loss) · <a href="../chapitres/m28_gram_echantillonnage/01_fiche.md">M28 §4 et §5</a> (température, top-k, top-p) · <a href="../chapitres/mb3_rotations_attention/01_fiche.md">MB3</a> (attention : une softmax de similarités) · <a href="../chapitres/m05a_derivees_taylor/01_fiche.md">M05a</a> (log-sum-exp).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="500"></canvas></div>
+  <aside class="controls">
+    <h3 style="font-size:.95rem;margin:4px 0">les scores z</h3>
+    <div class="sl"><span>chat</span><input type="range" id="z0" min="-6" max="6" step="0.1" value="2"><output id="z0o"></output></div>
+    <div class="sl"><span>chien</span><input type="range" id="z1" min="-6" max="6" step="0.1" value="1"><output id="z1o"></output></div>
+    <div class="sl"><span>lapin</span><input type="range" id="z2" min="-6" max="6" step="0.1" value="0.5"><output id="z2o"></output></div>
+    <div class="sl"><span>poule</span><input type="range" id="z3" min="-6" max="6" step="0.1" value="-1"><output id="z3o"></output></div>
+    <div class="sl"><span>vache</span><input type="range" id="z4" min="-6" max="6" step="0.1" value="-2"><output id="z4o"></output></div>
+    <div class="ctl"><label>température T <output id="T-out">1,00</output></label><input type="range" id="T" min="-1.3" max="1" step="0.01" value="0"><div class="hint">échelle logarithmique : de 0,05 à 10</div></div>
+    <div class="ctl"><label>décalage commun c (ajouté à tous les z) <output id="c-out">0,0</output></label><input type="range" id="shift" min="-5" max="5" step="0.1" value="0"></div>
+    <div class="ctl"><label>top-k : ne garder que les k meilleurs <output id="k-out">5</output></label><input type="range" id="k" min="1" max="5" step="1" value="5"></div>
+    <div class="ctl"><label>top-p : plus petit ensemble de masse ≥ p <output id="p-out">1,00</output></label><input type="range" id="p" min="0.1" max="1" step="0.01" value="1"></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Déplace le décalage c : <b>rien ne change</b>. La softmax est invariante par translation des scores (le facteur e<sup>c</sup> se simplifie) ; c'est ce qui permet de soustraire le max avant de calculer, pour éviter l'overflow (M05a, log-sum-exp).</li>
+    <li>Température vers 0,05 : toute la masse va au meilleur score, la loi devient un argmax. Vers 10 : la loi devient uniforme. L'entropie (dans le cadre) va de 0 à log₂ 5 ≈ 2,32 bits.</li>
+    <li>Écarte deux scores de 1 point : leur rapport de probabilités vaut toujours e<sup>1/T</sup>, où qu'ils soient. La softmax ne voit que les <b>différences</b> de scores.</li>
+    <li>top-k = 2 : les trois derniers mots sont supprimés et les deux restants renormalisés. top-p = 0,9 : le nombre de mots gardés dépend de la forme de la loi, pas d'un k fixé. Compare les deux avec une loi plate (T grand) et une loi pointue.</li>
+    <li>Deux scores seulement comptent ? Mets les trois autres à −6 : la softmax devient la sigmoïde de leur différence, σ(z₁ − z₂) (M13a).</li>
+    <li>Attention (MB3) : les scores sont des produits scalaires requête·clé divisés par √d. Diviser par √d, c'est choisir une température : sans elle, la softmax saturerait dès que d est grand.</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=3)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const NAMES=['chat','chien','lapin','poule','vache'];
+function draw(){
+  const T=Math.pow(10,+$('T').value), c=+$('shift').value, k=+$('k').value, ptop=+$('p').value;
+  const z=[0,1,2,3,4].map(i=>+$('z'+i).value+c);
+  [0,1,2,3,4].forEach(i=>$('z'+i+'o').textContent=fr(+$('z'+i).value,1));
+  $('T-out').textContent=fr(T,2); $('c-out').textContent=fr(c,1); $('k-out').textContent=k; $('p-out').textContent=fr(ptop,2);
+  const m=Math.max(...z); const e=z.map(v=>Math.exp((v-m)/T)); const S=e.reduce((a,b)=>a+b,0); const p=e.map(v=>v/S);
+  // truncations
+  const order=[...p.keys()].sort((a,b)=>p[b]-p[a]);
+  const keepK=new Set(order.slice(0,k));
+  let acc=0; const keepP=new Set(); for(const i of order){ keepP.add(i); acc+=p[i]; if(acc>=ptop-1e-12) break; }
+  const keep=[...keepK].filter(i=>keepP.has(i)); const Z=keep.reduce((a,i)=>a+p[i],0); const pt=p.map((v,i)=>keep.includes(i)?v/Z:0);
+  const Hb=-p.reduce((a,v)=>a+(v>0?v*Math.log2(v):0),0), Ht=-pt.reduce((a,v)=>a+(v>0?v*Math.log2(v):0),0);
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  const gw=W/5;
+  title('les scores z (après le décalage c)', 14, 18);
+  [0,1,2,3,4].forEach(i=>{ const cx=i*gw+gw/2; const h=z[i]*10; ctx.fillStyle='rgba(74,58,167,.6)'; ctx.fillRect(cx-22, h>=0?120-h:120, 44, Math.abs(h)); ctx.fillStyle='#0b0b0b'; ctx.font='12px system-ui'; ctx.fillText(fr(z[i],1), cx-12, h>=0?116-h:120+Math.abs(h)+12); });
+  ctx.strokeStyle='#9a9893'; ctx.beginPath(); ctx.moveTo(10,120); ctx.lineTo(W-10,120); ctx.stroke();
+  title(`softmax(z / T), T = ${fr(T,2)} : les probabilités`, 14, 205);
+  [0,1,2,3,4].forEach(i=>{ const cx=i*gw+gw/2; const h=p[i]*150; ctx.fillStyle='#2a78d6'; ctx.fillRect(cx-22, 365-h, 44, h); ctx.fillStyle='#0b0b0b'; ctx.font='12px system-ui'; ctx.fillText(fr(p[i],3), cx-16, 361-h); ctx.font='13px system-ui'; ctx.fillText(NAMES[i], cx-16, 382); });
+  ctx.strokeStyle='#9a9893'; ctx.beginPath(); ctx.moveTo(10,365); ctx.lineTo(W-10,365); ctx.stroke();
+  const trunc = k<5 || ptop<1;
+  title(trunc?`après troncature (top-k = ${k}, top-p = ${fr(ptop,2)}) et renormalisation`:'top-k et top-p : rien n\'est tronqué (k = 5, p = 1)', 14, 410);
+  if(trunc) [0,1,2,3,4].forEach(i=>{ const cx=i*gw+gw/2; const h=pt[i]*60; ctx.fillStyle=pt[i]>0?'#eb6834':'#ddd'; ctx.fillRect(cx-22, 485-h, 44, Math.max(h,2)); ctx.fillStyle='#0b0b0b'; ctx.font='11.5px system-ui'; ctx.fillText(pt[i]>0?fr(pt[i],3):'×', cx-14, 481-h); });
+  $('read').innerHTML=`Σ p = <b>1</b> · argmax = <b>${NAMES[order[0]]}</b><br>entropie H = <b>${fr(Hb,3)}</b> bit (max log₂ 5 = 2,322)<br>rapport p(chat)/p(chien) = <b>${fr(p[0]/p[1],3)}</b> = e^((z₁−z₂)/T)<br>log-sum-exp = T · ln Σ e^(z/T) = <b>${fr(m+T*Math.log(S),3)}</b> (≥ max z = ${fr(m,2)})` + (trunc?`<br>mots gardés : <b>${keep.length}</b>, entropie après troncature <b>${fr(Ht,3)}</b> bit`:'');
+}
+function title(t,x,y){ ctx.fillStyle='#52514e'; ctx.font='12.5px system-ui'; ctx.fillText(t,x,y); }
+['z0','z1','z2','z3','z4','T','shift','k','p'].forEach(id=>$(id).oninput=draw);
+draw();
+})();
+</script>
+</body>
+</html>

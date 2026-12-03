@@ -33,6 +33,8 @@
 
 Parcours essentiel : tout sauf M12a.Q8, M12a.R3, M12a.8, M12a.13, M12a.15, M12a.17, M12a.18, M12a.19, M12a.21 à M12a.24, M12a.E1, M12a.E2, M12a.28, M12a.31 et M12a.33 à M12a.35. La justification de $\operatorname{rg}(\mathbf{A}) = \operatorname{rg}(\mathbf{A}^\top)$ et le rang d'un produit (§4), la démonstration du théorème du rang (§6) et le changement de base entre deux espaces différents (fin du §7) se lisent en survol.
 
+🎞️ **Voir et manipuler.** Un explorateur interactif : [`visuels/matrice_2x2.html`](../../visuels/matrice_2x2.html) (l'image du quadrillage, le rang (2, 1 ou 0 selon la matrice), le noyau d'une matrice singulière). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("matrice_2x2")`. Règle une matrice de déterminant nul et observe où va tout le plan : c'est l'image, et le noyau est la direction qui s'écrase.
+
 ## Guide de lecture de MML
 
 *Mathematics for Machine Learning* (MML) consacre la seconde moitié de son chapitre 2, *Linear Algebra*, exactement aux notions de ce chapitre :

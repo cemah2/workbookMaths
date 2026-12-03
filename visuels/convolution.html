@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convolution 1D : glisser, multiplier, sommer — workbookMaths · M21</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+.kern{display:flex;gap:4px;flex-wrap:wrap}
+.kern input{width:52px;font:inherit;text-align:center;padding:3px;border:1px solid #cfcdc6;border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Convolution 1D : glisser, multiplier, sommer</h1>
+  <p class="lead">Un signal x (clique-glisse sur ses barres pour le redessiner) et un noyau w. À chaque position, on multiplie terme à terme et on somme : c'est <b>une</b> sortie. Déplace la fenêtre avec le curseur. Les noyaux tout faits montrent ce qu'un même geste produit : lisser, dériver, détecter un bord.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/m21_convolution/01_fiche.md">M21 §1 à §4</a> (convolution et corrélation, modes, matrice de Toeplitz) · <a href="../chapitres/r5_suites/01_fiche.md">R5</a> (moyennes mobiles) · <a href="../chapitres/m02b_variables_aleatoires/01_fiche.md">M02b</a> (somme de deux dés = convolution).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="560"></canvas></div>
+  <aside class="controls">
+    <div class="ctl"><label>Noyau w <span></span></label>
+      <select id="preset">
+        <option value="3,1,-2">w = (3, 1, −2) : l'exemple de la fiche</option>
+        <option value="0.333,0.333,0.333">moyenne mobile (1/3, 1/3, 1/3) : lisser</option>
+        <option value="0.2,0.2,0.2,0.2,0.2">moyenne mobile sur 5</option>
+        <option value="0.25,0.5,0.25">lissage « gaussien » (1/4, 1/2, 1/4)</option>
+        <option value="-1,1">différence (−1, 1) : une dérivée discrète</option>
+        <option value="-1,2,-1">(−1, 2, −1) : dérivée seconde, détecteur de bord</option>
+        <option value="0,0,1">(0, 0, 1) : un simple décalage</option>
+        <option value="1">(1) : l'identité</option>
+      </select></div>
+    <div class="kern" id="kern"></div>
+    <div class="ctl" style="margin-top:10px"><label>position de la fenêtre <output id="pos-out">0</output></label><input type="range" id="pos" min="0" max="10" step="1" value="0"></div>
+    <div class="row"><button class="primary" id="play">Faire glisser</button><button id="sig">Autre signal</button></div>
+    <div class="ctl" style="margin-top:8px"><label class="chk"><input type="checkbox" id="flip"> retourner le noyau (convolution des mathématiciens)</label></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="same"> mode « same » : remplir de zéros aux bords</label></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Avec (3, 1, −2) et le signal de départ, vérifie à la main les quatre sorties : 13, 8, 0, 1 (la fiche, §2). Puis coche « retourner » : la sortie devient (−2, −2, 5, 6). Les bibliothèques de deep learning ne retournent pas (corrélation croisée) ; <code>np.convolve</code> retourne.</li>
+    <li>Moyenne mobile : la sortie est plus lisse que l'entrée, et plus courte (mode « valide » : n − k + 1 valeurs). Coche « same » : des zéros sont ajoutés aux bords et la sortie retrouve la longueur n, mais les bords sont faussés.</li>
+    <li>Différence (−1, 1) : la sortie est positive là où le signal monte, négative où il descend, nulle sur les plateaux. Dessine un signal en escalier pour le voir.</li>
+    <li>(−1, 2, −1) : nul sur une droite (même en pente), fort aux coins. Un détecteur de « changement de pente ». Les filtres d'images (M21 §6) font la même chose en 2D.</li>
+    <li>Décalage (0, 0, 1) : la sortie est l'entrée décalée. La convolution <b>commute avec les translations</b> (équivariance, M21 §4) : décale le signal, la sortie se décale d'autant.</li>
+    <li>Un noyau symétrique donne la même sortie retourné ou non. Lequel des noyaux proposés change avec « retourner » ?</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=2)=>v.toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:d});
+const SIGNALS=[[2,5,-1,3,0,4],[0,0,0,3,3,3,3,0,0,0,0,0],[0,1,2,3,4,5,6,7,8,9,10,11],[1,4,2,6,3,7,2,5,1,4,2,6],[0,0,2,2,2,5,5,5,5,2,2,0]];
+let x=SIGNALS[0].slice(), w=[3,1,-2], pos=0, timer=null, drag=false, sigIdx=0;
+function kernelUsed(){ return $('flip').checked ? w.slice().reverse() : w.slice(); }
+function padded(){ if(!$('same').checked) return {xs:x.slice(), off:0}; const k=w.length, left=Math.floor((k-1)/2), right=k-1-left; return {xs:[...Array(left).fill(0),...x,...Array(right).fill(0)], off:left}; }
+function output(){ const {xs}=padded(); const kk=kernelUsed(); const out=[]; for(let i=0;i+kk.length<=xs.length;i++){ let s=0; for(let u=0;u<kk.length;u++) s+=kk[u]*xs[i+u]; out.push(s); } return out; }
+function draw(){
+  const {xs,off}=padded(); const kk=kernelUsed(), out=output(); const nOut=out.length; $('pos').max=Math.max(0,nOut-1); if(pos>nOut-1) pos=Math.max(0,nOut-1); $('pos').value=pos; $('pos-out').textContent=pos;
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  const n=xs.length, cw=Math.min(52,(W-60)/n), x0=30+(W-60-cw*n)/2;
+  const vmax=Math.max(3,...xs.map(Math.abs),...out.map(Math.abs));
+  // signal bars
+  const sig={y0:46,h:150}; label('signal x  (clique-glisse pour modifier les barres)', 30, 14);
+  bars(xs, x0, cw, sig, vmax, (i)=> i>=pos&&i<pos+kk.length ? 'rgba(42,120,214,.85)' : (i<off||i>=off+x.length?'rgba(150,150,150,.35)':'rgba(42,120,214,.4)'), true);
+  // kernel under the window
+  const ker={y0:240,h:80}; label(`noyau w${$('flip').checked?' retourné':''} = (${kk.map(v=>fr(v,2)).join(', ')})`, 30, ker.y0-8);
+  const kmax=Math.max(1,...kk.map(Math.abs));
+  kk.forEach((v,u)=>{ const i=pos+u; const h=Math.abs(v)/kmax*(ker.h/2-6); ctx.fillStyle='rgba(235,104,52,.8)'; ctx.fillRect(x0+i*cw+3, v>=0?ker.y0+ker.h/2-h:ker.y0+ker.h/2, cw-6, h); ctx.fillStyle='#0b0b0b'; ctx.font='12px system-ui'; ctx.fillText(fr(v,2), x0+i*cw+6, ker.y0+ker.h+12); });
+  // products
+  const prod=kk.map((v,u)=>v*xs[pos+u]); const sum=prod.reduce((a,b)=>a+b,0);
+  label('produits w[u] · x[i + u], puis la somme', 30, 352);
+  ctx.font='13px system-ui'; ctx.fillStyle='#0b0b0b';
+  const par=v=>v<0?`(${fr(v,2)})`:fr(v,2); const terms=prod.map((p,u)=>`${par(kk[u])}×${par(xs[pos+u])}`).join(' + ');
+  const eq=`${terms} = ${prod.map(par).join(' + ')} = `; ctx.fillText(eq, 30, 372); const wdt=ctx.measureText(eq).width; ctx.font='bold 14px system-ui'; ctx.fillStyle='#eb6834'; ctx.fillText(fr(sum,2), 30+wdt+4, 372);
+  // output bars
+  const ob={y0:400,h:130}; label(`sortie (${$('same').checked?'same':'valide'}) : ${nOut} valeur${nOut>1?'s':''}`, 30, ob.y0-8);
+  const shift = $('same').checked ? 0 : Math.floor((kk.length-1)/2);
+  const outPos = out.map((v,i)=>i);
+  out.forEach((v,i)=>{ const col=i*1+ (kk.length-1)/2; const h=Math.abs(v)/vmax*(ob.h/2-8); const cx=x0+(i+(kk.length-1)/2)*cw; ctx.fillStyle = i===pos?'rgba(235,104,52,.95)':'rgba(235,104,52,.45)'; ctx.fillRect(cx+3, v>=0?ob.y0+ob.h/2-h:ob.y0+ob.h/2, cw-6, h); ctx.fillStyle='#0b0b0b'; ctx.font='11.5px system-ui'; ctx.fillText(fr(v,2), cx+5, v>=0?ob.y0+ob.h/2-h-3:ob.y0+ob.h/2+h+11); });
+  ctx.strokeStyle='#9a9893'; ctx.beginPath(); ctx.moveTo(x0,ob.y0+ob.h/2); ctx.lineTo(x0+n*cw,ob.y0+ob.h/2); ctx.stroke();
+  // window frame
+  ctx.strokeStyle='#eb6834'; ctx.lineWidth=2; ctx.setLineDash([5,4]); ctx.strokeRect(x0+pos*cw+1, sig.y0-2, kk.length*cw-2, ker.y0+ker.h+16-sig.y0); ctx.setLineDash([]);
+  ctx.fillStyle='#eb6834'; ctx.font='12px system-ui'; ctx.fillText(`fenêtre i = ${pos}`, x0+pos*cw+4, sig.y0-14);
+  $('read').innerHTML=`n = <b>${x.length}</b>, k = <b>${w.length}</b> → sortie valide : n − k + 1 = <b>${x.length-w.length+1}</b> valeurs<br>sortie[${pos}] = <b>${fr(sum,3)}</b><br>Σ w = <b>${fr(w.reduce((a,b)=>a+b,0),3)}</b> ${Math.abs(w.reduce((a,b)=>a+b,0)-1)<1e-9?'(une moyenne pondérée)':Math.abs(w.reduce((a,b)=>a+b,0))<1e-9?'(somme nulle : un plateau donne 0)':''}`;
+  cv._geom={x0,cw,sig,vmax,n,off};
+}
+function bars(vals,x0,cw,R,vmax,color,labels){ ctx.strokeStyle='#9a9893'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x0,R.y0+R.h/2); ctx.lineTo(x0+vals.length*cw,R.y0+R.h/2); ctx.stroke(); vals.forEach((v,i)=>{ const h=Math.abs(v)/vmax*(R.h/2-8); ctx.fillStyle=color(i); ctx.fillRect(x0+i*cw+3, v>=0?R.y0+R.h/2-h:R.y0+R.h/2, cw-6, h); ctx.fillStyle='#0b0b0b'; ctx.font='11.5px system-ui'; ctx.fillText(fr(v,2), x0+i*cw+5, v>=0?R.y0+R.h/2-h-3:R.y0+R.h/2+h+11); ctx.fillStyle='#8a8884'; ctx.fillText(i, x0+i*cw+cw/2-3, R.y0+R.h+12); }); }
+function label(t,x,y){ ctx.fillStyle='#52514e'; ctx.font='12.5px system-ui'; ctx.fillText(t,x,y); }
+function renderKernelInputs(){ const box=$('kern'); box.innerHTML=''; w.forEach((v,i)=>{ const inp=document.createElement('input'); inp.type='number'; inp.step='0.25'; inp.value=v; inp.oninput=()=>{ w[i]=+inp.value||0; draw(); }; box.appendChild(inp); }); const plus=document.createElement('button'); plus.textContent='+'; plus.title='une case de plus'; plus.onclick=()=>{ if(w.length<7){ w.push(0); renderKernelInputs(); draw(); } }; const minus=document.createElement('button'); minus.textContent='−'; minus.onclick=()=>{ if(w.length>1){ w.pop(); renderKernelInputs(); draw(); } }; box.appendChild(plus); box.appendChild(minus); }
+$('preset').onchange=e=>{ w=e.target.value.split(',').map(Number); renderKernelInputs(); pos=0; draw(); };
+$('pos').oninput=e=>{ pos=+e.target.value; draw(); };
+$('play').onclick=()=>{ if(timer){clearInterval(timer);timer=null;return;} pos=0; draw(); timer=setInterval(()=>{ const m=+$('pos').max; if(pos>=m){ clearInterval(timer); timer=null; return; } pos++; draw(); }, 700); };
+$('sig').onclick=()=>{ sigIdx=(sigIdx+1)%SIGNALS.length; x=SIGNALS[sigIdx].slice(); pos=0; draw(); };
+$('flip').onchange=draw; $('same').onchange=draw;
+function ptr(e){ const r=cv.getBoundingClientRect(); const s=e.touches?e.touches[0]:e; return [(s.clientX-r.left)*W/r.width,(s.clientY-r.top)*H/r.height]; }
+function edit(e){ const g=cv._geom; const [px,py]=ptr(e); if(py<g.sig.y0-10||py>g.sig.y0+g.sig.h+10) return false; const i=Math.floor((px-g.x0)/g.cw)-g.off; if(i<0||i>=x.length) return false; const v=(g.sig.y0+g.sig.h/2-py)/(g.sig.h/2-8)*g.vmax; x[i]=Math.round(v*2)/2; draw(); return true; }
+cv.addEventListener('mousedown',e=>{ drag=edit(e); }); window.addEventListener('mousemove',e=>{ if(drag) edit(e); }); window.addEventListener('mouseup',()=>drag=false);
+cv.addEventListener('touchstart',e=>{ if(edit(e)){drag=true;e.preventDefault();} },{passive:false}); window.addEventListener('touchmove',e=>{ if(drag){edit(e);e.preventDefault();} },{passive:false}); window.addEventListener('touchend',()=>drag=false);
+renderKernelInputs(); draw();
+})();
+</script>
+</body>
+</html>

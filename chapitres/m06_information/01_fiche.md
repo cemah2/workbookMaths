@@ -33,6 +33,8 @@
 
 Parcours essentiel : tout sauf M06.Q4, M06.Q6, M06.R3, M06.2, M06.4, M06.7, M06.9 à M06.11, M06.13, M06.14, M06.E1, M06.18 à M06.20 et M06.22 à M06.26. L'inégalité de Jensen (§6) et la fin du §7 (longueur moyenne et entropie) se lisent en survol ; la divergence de Jensen-Shannon et les démonstrations sont hors parcours.
 
+🎞️ **Voir et manipuler.** Un explorateur interactif : [`visuels/entropie.html`](../../visuels/entropie.html) (deux lois p et q à régler : le coût en bits de chaque issue, H(p), H(p, q), KL(p‖q) et sa positivité). Ouvre-le dans ton navigateur depuis ta copie du dépôt (double-clic sur le fichier ; sur GitHub, le lien n'affiche que le code), ou dans le notebook : `wbm.visuel("entropie")`. Sa liste « À observer » se fait après le §4.
+
 ## Lecture conseillée : MacKay (facultatif)
 
 MML ne traite pas la théorie de l'information : cette fiche est le cours. Pour aller plus loin, le livre de référence, libre, est celui de David J. C. MacKay, *Information Theory, Inference, and Learning Algorithms* (Cambridge University Press, 2003), dont l'auteur met le PDF en ligne pour la lecture à l'écran (adresse et conditions dans `annexes/ressources.md`). Il est plus mathématique que cette fiche, et entièrement en anglais. Ce qui correspond à ce chapitre :

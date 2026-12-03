@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loi des grands nombres et théorème central limite — workbookMaths · M02c</title>
+<style>
+/* wbm-visuel : style commun des explorateurs (autonome, sans ressource externe) */
+:root{--blue:#2a78d6;--orange:#eb6834;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--violet:#4a3aa7;
+--text:#0b0b0b;--muted:#52514e;--grid:#e4e3df;--surface:#fcfcfb;--panel:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface)}
+header,main,section.observe,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:18px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+.chap{font-size:.85rem;color:var(--muted)}
+.chap a{color:var(--blue)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:820px){main.grid{grid-template-columns:1fr}}
+.canvas{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:8px}
+.canvas svg,.canvas canvas{width:100%;height:auto;display:block}
+aside.controls{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.ctl label.chk{justify-content:flex-start;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,button{font:inherit;padding:5px 9px;border-radius:7px;border:1px solid #cfcdc6;background:#fff;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{font-size:.9rem;margin-top:10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--grid)}
+.readout b{font-variant-numeric:tabular-nums}
+.observe ol{padding-left:20px}
+.observe li{margin:4px 0}
+.hint{font-size:.85rem;color:var(--muted)}
+footer{padding:14px 18px 26px;font-size:.8rem;color:var(--muted)}
+kbd{font:inherit;font-size:.85em;padding:0 5px;border:1px solid #cfcdc6;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>Moyenne de n tirages : elle se resserre (grands nombres) et devient une cloche (central limite)</h1>
+  <p class="lead">En haut, la loi d'<b>un</b> tirage (choisis-la : elle peut être très loin d'une cloche). En bas, l'histogramme des <b>moyennes de n tirages</b>, échantillon après échantillon, et la loi normale N(μ, σ²/n) que le théorème central limite annonce.</p>
+  <p class="chap">Chapitres : <a href="../chapitres/m02c_echantillons_estimation/01_fiche.md">M02c §3 et §4</a> (loi des grands nombres, TCL, erreur type) · <a href="../chapitres/r8_probabilites/01_fiche.md">R8</a> (espérance, variance) · <a href="../chapitres/m08_tests/01_fiche.md">M08</a> et <a href="../chapitres/m11_logique_concentration/01_fiche.md">M11</a> (ce qu'on en fait : intervalles, bornes).</p>
+</header>
+
+<main class="grid">
+  <div class="canvas"><canvas id="c" width="720" height="600"></canvas></div>
+  <aside class="controls">
+    <div class="ctl"><label>Loi d'un tirage <span></span></label>
+      <select id="law">
+        <option value="de">un dé à 6 faces (μ = 3,5 ; σ ≈ 1,71)</option>
+        <option value="skew">0 (90 %) ou 10 (10 %) : très asymétrique (μ = 1 ; σ = 3)</option>
+        <option value="piece">pièce : 0 ou 1 à 50 % (μ = 0,5 ; σ = 0,5)</option>
+        <option value="unif">uniforme sur [0, 1] (μ = 0,5 ; σ ≈ 0,289)</option>
+        <option value="expo">exponentielle de moyenne 1 (σ = 1)</option>
+        <option value="bimod">bimodale : 0 ou 1 … ou 9 ou 10</option>
+      </select></div>
+    <div class="ctl"><label>n, la taille de chaque échantillon <output id="n-out">1</output></label><input type="range" id="n" min="0" max="7" step="1" value="0"><div class="hint">n = 1, 2, 5, 10, 30, 100, 300, 1000</div></div>
+    <div class="row"><button class="primary" id="go">+ 1 000 échantillons</button><button id="go10">+ 20 000</button><button id="reset">Effacer</button></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="normal" checked> superposer N(μ, σ²/n)</label></div>
+    <div class="ctl"><label class="chk"><input type="checkbox" id="fixed"> garder l'échelle de n = 1</label></div>
+    <div class="readout" id="read"></div>
+  </aside>
+</main>
+
+<section class="observe">
+  <h2>À observer</h2>
+  <ol>
+    <li>Dé, n = 1 : l'histogramme des moyennes est… la loi du dé, plate. n = 2 : un triangle. n = 5 : déjà une cloche. La forme de départ s'oublie vite.</li>
+    <li>La loi « 0 ou 10 » est très asymétrique : avec n = 10 l'histogramme penche encore ; il faut n = 100 pour une cloche convenable. <b>Plus la loi de départ est asymétrique, plus n doit être grand.</b></li>
+    <li>Coche « garder l'échelle de n = 1 » et monte n : la cloche se resserre autour de μ. C'est la loi des grands nombres ; sa vitesse est σ/√n : pour diviser la largeur par 10, il faut 100 fois plus de tirages.</li>
+    <li>Lis l'écart type observé des moyennes dans le cadre : compare-le à σ/√n. Il tombe juste dès quelques milliers d'échantillons, quelle que soit la loi.</li>
+    <li>Pièce, n = 30 : la moyenne est une proportion ; la cloche a pour écart type √(0,25/30) ≈ 0,091. C'est l'« erreur type » d'un sondage de 30 personnes.</li>
+    <li>Ce que le théorème ne dit pas : pour n fixé, l'histogramme n'est <i>jamais</i> exactement normal, et les queues (les valeurs extrêmes) sont ce qui converge le plus lentement.</li>
+  </ol>
+</section>
+<footer>workbookMaths · visuel interactif autonome · le code est dans ce fichier, lisible et modifiable.</footer>
+
+<script>
+(() => {
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), W=cv.width, H=cv.height, $=id=>document.getElementById(id);
+const fr=(v,d=2)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const NS=[1,2,5,10,30,100,300,1000];
+let rs=98765; const rnd=()=>{ rs=(rs*1664525+1013904223)>>>0; return rs/4294967296; };
+const LAWS={
+  de:{draw:()=>1+Math.floor(rnd()*6), mu:3.5, sd:Math.sqrt(35/12), range:[0.5,6.5], discrete:[1,2,3,4,5,6], probs:[1/6,1/6,1/6,1/6,1/6,1/6]},
+  skew:{draw:()=>rnd()<0.1?10:0, mu:1, sd:3, range:[-1,11], discrete:[0,10], probs:[0.9,0.1]},
+  piece:{draw:()=>rnd()<0.5?1:0, mu:0.5, sd:0.5, range:[-0.2,1.2], discrete:[0,1], probs:[0.5,0.5]},
+  unif:{draw:()=>rnd(), mu:0.5, sd:Math.sqrt(1/12), range:[-0.1,1.1], pdf:x=>(x>=0&&x<=1)?1:0},
+  expo:{draw:()=>-Math.log(1-rnd()), mu:1, sd:1, range:[-0.2,6], pdf:x=>x>=0?Math.exp(-x):0},
+  bimod:{draw:()=>{ const u=rnd(); return u<0.25?0:u<0.5?1:u<0.75?9:10; }, mu:5, sd:Math.sqrt(0.25*(25+16+16+25)), range:[-1,11], discrete:[0,1,9,10], probs:[0.25,0.25,0.25,0.25]}
+};
+let law='de', ni=0, means=[];
+function n(){ return NS[ni]; }
+function sample(m){ const L=LAWS[law], k=n(); for(let i=0;i<m;i++){ let s=0; for(let j=0;j<k;j++) s+=L.draw(); means.push(s/k); } draw(); }
+function draw(){
+  const L=LAWS[law], k=n(); ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+  // top: the law of one draw
+  const T={y0:22,h:170}, Bt={y0:240,h:330};
+  const X1=x=>40+(x-L.range[0])/(L.range[1]-L.range[0])*(W-56);
+  ctx.fillStyle='#52514e'; ctx.font='12.5px system-ui'; ctx.fillText('La loi d\'un seul tirage', 40, T.y0-6);
+  axisLine(T);
+  if(L.discrete){ const pm=Math.max(...L.probs); L.discrete.forEach((v,i)=>{ const h=L.probs[i]/pm*(T.h-20); ctx.fillStyle='#2a78d6'; ctx.fillRect(X1(v)-9, T.y0+T.h-h, 18, h); ctx.fillStyle='#52514e'; ctx.fillText(fr(v,0), X1(v)-4, T.y0+T.h+14); ctx.fillText(fr(L.probs[i],2), X1(v)-12, T.y0+T.h-h-4); }); }
+  else { ctx.strokeStyle='#2a78d6'; ctx.lineWidth=2.4; ctx.beginPath(); let pen=false; const pm=Math.max(...Array.from({length:200},(_,i)=>L.pdf(L.range[0]+i/199*(L.range[1]-L.range[0])))); for(let i=0;i<=400;i++){ const x=L.range[0]+i/400*(L.range[1]-L.range[0]); const y=L.pdf(x)/pm*(T.h-20); pen?ctx.lineTo(X1(x),T.y0+T.h-y):ctx.moveTo(X1(x),T.y0+T.h-y); pen=true; } ctx.stroke(); for(let v=Math.ceil(L.range[0]); v<=L.range[1]; v++){ ctx.fillStyle='#52514e'; ctx.fillText(fr(v,0), X1(v)-4, T.y0+T.h+14); } }
+  ctx.strokeStyle='#4a3aa7'; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(X1(L.mu),T.y0); ctx.lineTo(X1(L.mu),T.y0+T.h); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle='#4a3aa7'; ctx.fillText(`μ = ${fr(L.mu,2)}`, X1(L.mu)+5, T.y0+12);
+  // bottom: histogram of means
+  const sdn=L.sd/Math.sqrt(k);
+  let lo,hi; if($('fixed').checked||k===1){ lo=L.range[0]; hi=L.range[1]; } else { lo=L.mu-4.5*sdn; hi=L.mu+4.5*sdn; }
+  const X2=x=>40+(x-lo)/(hi-lo)*(W-56);
+  ctx.fillStyle='#52514e'; ctx.font='12.5px system-ui'; ctx.fillText(`Les moyennes de n = ${k} tirage${k>1?'s':''} : ${means.length.toLocaleString('fr-FR')} échantillon${means.length>1?'s':''}`, 40, Bt.y0-6);
+  axisLine(Bt);
+  const nb = k===1&&L.discrete ? L.discrete.length : Math.min(80, Math.max(12, Math.round(Math.sqrt(means.length)/1.5)));
+  let edges=[], counts=new Array(nb).fill(0);
+  if(k===1&&L.discrete){ // exact bars at the values
+    const w=Math.min(...L.discrete.slice(1).map((v,i)=>v-L.discrete[i]).concat([1]))*0.8;
+    const tot=means.length||1; const cnt=L.discrete.map(v=>means.filter(m=>m===v).length);
+    const pm=Math.max(...cnt,1); L.discrete.forEach((v,i)=>{ const h=cnt[i]/pm*(Bt.h-30); ctx.fillStyle='rgba(235,104,52,.75)'; ctx.fillRect(X2(v-w/2), Bt.y0+Bt.h-h, X2(v+w/2)-X2(v-w/2), h); ctx.fillStyle='#52514e'; ctx.fillText(fr(v,0), X2(v)-4, Bt.y0+Bt.h+14); if(means.length) ctx.fillText(fr(cnt[i]/tot,3), X2(v)-14, Bt.y0+Bt.h-h-4); });
+  } else {
+    let bw=(hi-lo)/nb, lo0=lo;
+    if(L.discrete){ const vals=L.discrete; let g=0; for(let i=1;i<vals.length;i++){ let a=Math.round(vals[i]-vals[0]), b=g; while(b){ [a,b]=[b,a%b]; } g=a; } const lat=(g||1)/k; bw=lat*Math.max(1,Math.ceil(((hi-lo)/60)/lat)); lo0=(Math.floor(lo/lat)-0.5)*lat; }
+    counts=new Array(Math.ceil((hi-lo0)/bw)+1).fill(0); means.forEach(m=>{ const b=Math.floor((m-lo0)/bw); if(b>=0&&b<counts.length) counts[b]++; });
+    const dens=counts.map(c=>c/(means.length||1)/bw); let pm=Math.max(...dens, 1e-9);
+    const npk = 1/(sdn*Math.sqrt(2*Math.PI)); if($('normal').checked) pm=Math.max(pm, npk);
+    ctx.save(); ctx.beginPath(); ctx.rect(40,Bt.y0,W-56,Bt.h+1); ctx.clip();
+    counts.forEach((c,i)=>{ const h=dens[i]/pm*(Bt.h-30); ctx.fillStyle='rgba(235,104,52,.7)'; ctx.fillRect(X2(lo0+i*bw)+0.5, Bt.y0+Bt.h-h, Math.max(1,X2(lo0+bw)-X2(lo0)-1), h); });
+    ctx.restore();
+    if($('normal').checked){ ctx.strokeStyle='#0b0b0b'; ctx.lineWidth=2; ctx.beginPath(); for(let i=0;i<=400;i++){ const x=lo+i/400*(hi-lo); const y=Math.exp(-0.5*((x-L.mu)/sdn)**2)/(sdn*Math.sqrt(2*Math.PI)); const py=Bt.y0+Bt.h-y/pm*(Bt.h-30); i?ctx.lineTo(X2(x),py):ctx.moveTo(X2(x),py); } ctx.stroke(); ctx.fillStyle='#0b0b0b'; ctx.fillText(`— N(μ, σ²/n), écart type σ/√n = ${fr(sdn,3)}`, W-300, Bt.y0+14); }
+    const step=niceStep(hi-lo); for(let v=Math.ceil(lo/step)*step; v<=hi+1e-9; v+=step){ ctx.fillStyle='#52514e'; ctx.fillText(fr(v, step<0.1?3:step<1?2:0), X2(v)-8, Bt.y0+Bt.h+14); }
+  }
+  ctx.strokeStyle='#4a3aa7'; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(X2(L.mu),Bt.y0); ctx.lineTo(X2(L.mu),Bt.y0+Bt.h); ctx.stroke(); ctx.setLineDash([]);
+  // readout
+  let txt=`μ = <b>${fr(L.mu,3)}</b>, σ = <b>${fr(L.sd,3)}</b>, n = <b>${k}</b><br>σ/√n (prévu) = <b>${fr(sdn,4)}</b>`;
+  if(means.length>1){ const m=means.reduce((a,b)=>a+b,0)/means.length; const v=means.reduce((a,b)=>a+(b-m)**2,0)/(means.length-1); txt+=`<br>moyenne des moyennes = <b>${fr(m,4)}</b><br>écart type observé = <b>${fr(Math.sqrt(v),4)}</b>`; }
+  $('read').innerHTML=txt;
+}
+function axisLine(R){ ctx.strokeStyle='#9a9893'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(40,R.y0+R.h); ctx.lineTo(W-16,R.y0+R.h); ctx.stroke(); }
+function niceStep(span){ const raw=span/8, p=Math.pow(10,Math.floor(Math.log10(raw))); const c=raw/p; return (c<1.5?1:c<3.5?2:c<7.5?5:10)*p; }
+$('law').onchange=e=>{ law=e.target.value; means=[]; draw(); };
+$('n').oninput=e=>{ ni=+e.target.value; $('n-out').textContent=n(); means=[]; draw(); };
+$('go').onclick=()=>sample(1000); $('go10').onclick=()=>sample(20000); $('reset').onclick=()=>{means=[];draw();};
+$('normal').onchange=draw; $('fixed').onchange=draw;
+draw();
+})();
+</script>
+</body>
+</html>
